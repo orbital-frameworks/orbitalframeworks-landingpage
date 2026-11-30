@@ -13,6 +13,7 @@ export type BlogPostSlug =
   | 'mvp-para-software-interno-b2b-como-validar-sin-sobreingenieria'
   | 'automatizar-vs-redisenar-proceso-operativo-regla-proceso-roto'
   | 'cotizaciones-sin-seguimiento-control-comercial-b2b'
+  | 'conciliacion-cobranzas-pagos-b2b-control-flujo'
 
 
 export type BlogSection = {
@@ -63,6 +64,117 @@ export type BlogPost = {
 }
 
 export const blogPosts: Record<BlogPostSlug, BlogPost> = {
+  'conciliacion-cobranzas-pagos-b2b-control-flujo': {
+  "slug": "conciliacion-cobranzas-pagos-b2b-control-flujo",
+  "route": "/blog/conciliacion-cobranzas-pagos-b2b-control-flujo/",
+  "canonical": "https://orbitalframeworks.qzz.io/blog/conciliacion-cobranzas-pagos-b2b-control-flujo/",
+  "title": "Conciliación y cobranza B2B: cómo recuperar el control de tus flujos de pagos",
+  "metaTitle": "Conciliación y cobranza B2B: cuándo las hojas de cálculo se vuelven un riesgo operativo | Orbital Insights",
+  "metaDescription": "Criterios operativos y técnicos para evaluar cuándo un flujo de cobranzas B2B pone en riesgo la operación y qué alternativas graduales existen para sistematizar sin perder el control.",
+  "eyebrow": "Orbital Insights · Operaciones y Automatización",
+  "datePublished": "2026-11-30",
+  "dateModified": "2026-11-30",
+  "readingTime": "8 min de lectura",
+  "status": "PUBLISHED",
+  "statusLabel": "",
+  "statusNotice": "",
+  "prioritizedOwnerQuestion": "¿Qué caso específico de flujo de cobranzas B2B requirió migrar de hojas de cálculo a un sistema estructurado y qué validaciones evitaron errores humanos?",
+  "author": {
+    "name": "Orbital Frameworks",
+    "type": "Organization",
+    "url": "https://orbitalframeworks.qzz.io/sobre-orbital-frameworks/"
+  },
+  "lead": "Una empresa puede recibir pagos por WhatsApp, correo y transferencias bancarias sin un registro centralizado. Más tarde, alguien debe consolidar esos datos para saber quién pagó, cuándo y cuánto. Cuando el proceso depende de copias locales y anotaciones manuales, aparecen errores, desfases y trabajo adicional por corregir.",
+  "sections": [
+    {
+      "heading": "1. Síntomas concretos de que el flujo de cobranzas ha llegado a su límite",
+      "content": [
+        "El deterioro de un proceso basado en registros descentralizados no ocurre de golpe; es una degradación gradual marcada por fricciones que el equipo termina normalizando.",
+        "Consolidación manual de datos: múltiples personas o sucursales llenan libros individuales que un coordinador debe unificar al final del día mediante copiar y pegar, asumiendo el riesgo de omitir registros o duplicar datos.",
+        "Múltiples versiones en circulación: copias locales y archivos adjuntos por mensaje generan discrepancias constantes sobre cuál contiene los datos válidos para tomar decisiones.",
+        "Fórmulas rotas por digitación manual: una celda sobreescrita por descuido o una fila eliminada distorsiona los totales sin generar alertas visibles, comprometiendo decisiones de compras o despacho.",
+        "Permisos y privacidad insuficientes para ciertos flujos: aunque las plataformas ofrecen protecciones y controles de acceso, puede resultar difícil separar qué datos ve y edita cada rol dentro de un mismo proceso.",
+        "Conflictos de edición y concurrencia: si se intercambian copias locales o adjuntos, varios operadores pueden terminar trabajando sobre versiones distintas. En plataformas con coautoría bien configurada, este problema puede mitigarse.",
+        "Trazabilidad insuficiente para decisiones críticas: el historial de versiones y los cambios registrados son útiles, pero pueden no capturar la justificación y la secuencia exacta que exige una auditoría por operación.",
+        "Integraciones manuales: cuando el equipo exporta, copia y pega datos entre hojas, inventarios y facturación, aparecen oportunidades de automatizar. Power Query y conectores existentes pueden resolver algunos casos sin desarrollar una aplicación."
+      ]
+    },
+    {
+      "heading": "2. Cuándo las hojas de cálculo SÍ son la herramienta adecuada",
+      "content": [
+        "La honestidad técnica exige reconocer las fortalezas indiscutibles de las hojas de cálculo. Excel, Google Sheets y herramientas afines son idóneas para análisis exploratorios, modelado financiero ad-hoc y simulaciones de escenarios para uso exclusivo de la dirección.",
+        "También pueden ser una alternativa razonable para procesos individuales de bajo volumen a cargo de un responsable, cuando el nivel de control requerido es compatible con la configuración disponible.",
+        "Las versiones modernas de Excel en Microsoft 365 incorporan coautoría en la nube, historial de versiones y motores robustos como Power Query. El problema operativo no reside en las funciones de la herramienta, sino en forzar un modelo de archivo plano como si fuera un motor transaccional multiusuario."
+      ]
+    },
+    {
+      "heading": "3. La escala gradual de soluciones: de la optimización a la sistematización",
+      "content": [
+        "Sistematizar un flujo no es una decisión binaria entre resignarse a las hojas de cálculo o implementar un ERP costoso. Existen tres niveles progresivos de madurez:",
+        "Nivel 1: Estandarización en la hoja de cálculo. Bloquear rangos de fórmulas, aplicar validación de datos estricta en entradas, usar Power Query para vincular fuentes y alojar los libros en almacenamiento corporativo seguro.",
+        "Nivel 2: Automatización de flujos e integraciones. Conectar formularios digitales estructurados que eviten manipular tablas directamente, y configurar scripts o webhooks para sincronizar registros y disparar alertas de forma desasistida.",
+        "Nivel 3: Base de datos relacional y sistema web a medida. Implementar un modelo relacional con transacciones ACID, perfiles de usuario con permisos por rol, auditoría automática de cada cambio e integración por API con otros sistemas de la empresa."
+      ]
+    },
+    {
+      "heading": "4. Matriz de decisión operativa para gerentes",
+      "content": [
+        "Antes de invertir en software o continuar acumulando hojas de cálculo, conviene diagnosticar el flujo mediante cinco preguntas operativas clave:",
+        "• ¿Cuántas personas interactúan simultáneamente con el registro de cobranzas?",
+        "• ¿Cuál es el impacto operativo de un error en un registro de pago?",
+        "• ¿Se requiere trazabilidad histórica y auditoría de cambios por usuario?",
+        "• ¿El flujo exige permisos de acceso diferenciados según el cargo?",
+        "• ¿El proceso necesita comunicarse en tiempo real con otros sistemas (inventario, facturación, contabilidad)?"
+      ]
+    },
+    {
+      "heading": "5. Checklist de autodiagnóstico: ¿Tu flujo de cobranzas es un riesgo operativo?",
+      "content": [
+        "• El equipo dedica tiempo recurrente a consolidar registros o cruzar datos manualmente entre archivos.",
+        "• Se han presentado discrepancias de saldos o montos asociadas a errores de registro.",
+        "• Hay más personas editando registros críticos de las que permite supervisar el proceso con confianza.",
+        "• Existen dudas periódicas sobre cuál es la versión vigente de un archivo de control operativo.",
+        "• La información de un cliente o pedido debe ingresarse manualmente en más de un lugar.",
+        "• Si la persona que creó el sistema de registro no está presente, nadie más sabe corregir una fórmula rota.",
+        "• La configuración actual de permisos no separa adecuadamente los datos sensibles de quienes solo necesitan capturar registros.",
+        "• El equipo exporta e importa archivos CSV manualmente entre cobranzas, facturación e inventario porque los sistemas no comparten datos en tiempo real."
+      ]
+    },
+    {
+      "heading": "6. Casos de referencia y límites honestos de sistematización",
+      "content": [
+        "Sistematizar no exige crear plataformas desproporcionadas. Conviene comenzar por el proceso concreto: sus responsables, errores observados, reglas de validación y fuentes de datos.",
+        "Una alternativa gradual es conservar las hojas de cálculo para análisis y reportes, y usar formularios o flujos automatizados para la captura de datos operativos. Si los requisitos lo justifican, puede evaluarse después un sistema con base de datos, roles e integraciones.",
+        "Este artículo presenta criterios de decisión generales, no una historia documentada de migración desde hojas de cálculo ni un resultado comercial atribuido a clientes de Orbital Frameworks.",
+        "El objetivo de la sistematización no es erradicar las hojas de cálculo, sino devolverlas a su función natural de análisis y prototipado, protegiendo los flujos transaccionales críticos en sistemas robustos."
+      ]
+    }
+  ],
+  "decisionMatrix": [],
+  "internalLinks": [
+    {
+      "anchor": "Automatización de procesos operativos",
+      "url": "/servicios/automatizacion-procesos/",
+      "label": "Evaluar un flujo comercial y operativo antes de decidir el grado de automatización."
+    },
+    {
+      "anchor": "Caso público Wasy",
+      "url": "/casos/wasy/",
+      "label": "Catálogo web con carrito y continuación del pedido por WhatsApp, sin afirmar integración de almacén."
+    },
+    {
+      "anchor": "Desarrollo de software a medida",
+      "url": "/servicios/desarrollo-software-medida/",
+      "label": "Sistemas web y bases de datos transaccionales diseñadas para tu modelo operativo."
+    }
+  ],
+  "cta": {
+    "headline": "¿Tu equipo pierde tiempo consolidando cobranzas operativas?",
+    "description": "Evaluemos si tu proceso actual puede optimizarse con flujos automatizados o requiere un sistema web a medida antes de comprometer horas de desarrollo.",
+    "subject": "Consulta técnica sobre automatización de procesos y cobranzas - Orbital Insights",
+    "body": "Hola Orbital Frameworks,\n\nLeí el artículo sobre conciliación y cobranzas B2B y quisiera evaluar un caso en mi empresa:\n\n1. Proceso operativo que hoy gestionamos en cobranzas:\n2. Número de personas que interactúan con el registro:\n3. Principal problema o fricción observada (desfases, versiones, errores):\n4. Resultado que nos gustaría alcanzar:\n"
+  }
+},
   'cotizaciones-sin-seguimiento-control-comercial-b2b': {
   "slug": "cotizaciones-sin-seguimiento-control-comercial-b2b",
   "route": "/blog/cotizaciones-sin-seguimiento-control-comercial-b2b/",
