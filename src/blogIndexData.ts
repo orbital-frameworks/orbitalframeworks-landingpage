@@ -23,6 +23,7 @@ export const BLOG_CATEGORIES: readonly BlogCategory[] = [
 ]
 
 const SLUG_CATEGORIES: Record<string, BlogCategoryId> = {
+  'control-compras-internas-aprobaciones-b2b-trazables': 'automatizacion-y-operaciones',
   'conciliacion-cobranzas-pagos-b2b-control-flujo': 'automatizacion-y-operaciones',
   'cotizaciones-sin-seguimiento-control-comercial-b2b': 'automatizacion-y-operaciones',
   'automatizar-vs-redisenar-proceso-operativo-regla-proceso-roto': 'automatizacion-y-operaciones',
