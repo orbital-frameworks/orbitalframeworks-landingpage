@@ -15,6 +15,7 @@ export type BlogPostSlug =
   | 'cotizaciones-sin-seguimiento-control-comercial-b2b'
   | 'conciliacion-cobranzas-pagos-b2b-control-flujo'
   | 'control-compras-internas-aprobaciones-b2b-trazables'
+  | 'onboarding-clientes-b2b-traspaso-ventas-operaciones'
 
 
 export type BlogSection = {
@@ -65,6 +66,97 @@ export type BlogPost = {
 }
 
 export const blogPosts: Record<BlogPostSlug, BlogPost> = {
+  'onboarding-clientes-b2b-traspaso-ventas-operaciones': {
+  "slug": "onboarding-clientes-b2b-traspaso-ventas-operaciones",
+  "route": "/blog/onboarding-clientes-b2b-traspaso-ventas-operaciones/",
+  "canonical": "https://orbitalframeworks.qzz.io/blog/onboarding-clientes-b2b-traspaso-ventas-operaciones/",
+  "title": "Onboarding de clientes B2B: Traspaso de operaciones de ventas",
+  "metaTitle": "Onboarding de clientes B2B: Traspaso de operaciones de ventas | Orbital Insights",
+  "metaDescription": "Pasar del onboarding de clientes disperso a un flujo trazable usando checklist y reglas claras antes de invertir en software o automatización.",
+  "eyebrow": "Orbital Insights · Operaciones y Automatización",
+  "datePublished": "2026-12-04",
+  "dateModified": "2026-12-04",
+  "readingTime": "8 min de lectura",
+  "status": "PUBLISHED",
+  "statusLabel": "",
+  "statusNotice": "",
+  "prioritizedOwnerQuestion": "¿Qué pasos del onboarding de clientes y operaciones de ventas se están quedando fuera de un registro trazable y frenan la conversión?",
+  "author": {
+    "name": "Orbital Frameworks",
+    "type": "Organization",
+    "url": "https://orbitalframeworks.qzz.io/sobre-orbital-frameworks/"
+  },
+  "lead": "En muchas empresas B2B, la incorporación de nuevos clientes depende de mensajes de WhatsApp, correos reenviados y acuerdos verbales que nadie registra. Cuando el volumen crece, la gerencia concluye que hace falta un sistema para automatizar todo. Pero automatizar un flujo sin estructurar primero solo acelera el desorden. Esta guía muestra cómo auditar y estructurar el onboarding de clientes antes de escribir código o contratar licencias.",
+  "sections": [
+    {
+      "heading": "1. La anatomía del onboarding parcheado",
+      "content": [
+        "Los flujos de onboarding de clientes rara vez se diseñan desde cero; suelen acumular parches históricos ante incidentes puntuales que nadie vuelve a revisar.",
+        "En un trimestre se agrega una firma verbal de gerencia por una entrega urgente mal definida. Al siguiente trimestre, ventas pide copiar cada detalle en una hoja paralela por un descuadre con el CRM. Más adelante, alguien exige un resumen semanal que obliga a reescribir datos entre correo, Excel y el sistema.",
+        "Con el tiempo el cliente cambió y la contingencia desapareció, pero los pasos burocráticos siguen activos porque siempre se ha hecho así. Digitalizar esas firmas redundantes y cruces manuales tal como están solo congela el desperdicio dentro del software."
+      ]
+    },
+    {
+      "heading": "2. El filtro de tres pasos: Eliminar, Estructurar y Automatizar",
+      "content": [
+        "Antes de pedir una cotización de desarrollo o evaluar herramientas de onboarding, conviene pasar el flujo interno por tres filtros en orden estricto.",
+        "Paso 1 — Eliminar: cuestiona cada visto bueno y cada archivo intermedio preguntando qué fallaría realmente si se suprime hoy. Todo control que no protege presupuesto, cumplimiento legal ni éxito del cliente debe salir del flujo.",
+        "Paso 2 — Estructurar: define un formulario único con centro de costo, responsable, etapas del onboarding y evidencias mínimas. Si un área incorpora por WhatsApp, otra por correo y otra en un archivo propio, no existe un proceso único. Exige un formulario o plantilla única con datos completos durante al menos dos semanas.",
+        "Paso 3 — Automatizar: recién cuando el flujo manual es limpio y predecible conviene usar tecnología para asignar responsables, alertar vencimientos y notificar al equipo comercial sin redigitar."
+      ]
+    },
+    {
+      "heading": "3. Checklist de autodiagnóstico: tres señales de fricción en onboarding interno",
+      "content": [
+        "Revisa tu flujo actual de onboarding y operaciones frente a estos tres síntomas frecuentes:",
+        "Aprobaciones testimoniales: gerencia autoriza entregas en segundos sin revisar el detalle. Diagnóstico: ese paso no aporta control real y solo introduce demoras. Acción: reemplazar la firma rutinaria por reglas automáticas de tope y auditoría muestral.",
+        "Triple digitación del mismo cliente: el solicitante escribe los ítems en un mensaje, ventas los transcribe a la orden y operaciones los vuelve a cargar al sistema. Diagnóstico: falta de identificador único de solicitud. Acción: capturar los datos una sola vez con folio trazable que viaje hasta la entrega.",
+        "Excepciones resueltas según a quién se pregunte: cuando falta stock, cambia el precio o llega una urgencia, cada área aplica un criterio distinto. Diagnóstico: reglas de negocio ausentes. Acción: documentar una matriz breve de excepciones y topes antes de configurar cualquier herramienta."
+      ]
+    },
+    {
+      "heading": "4. Niveles progresivos de gestión antes de contratar software",
+      "content": [
+        "Ordenar el onboarding de clientes no obliga a dar un salto inmediato hacia un CRM complejo. Existen tres niveles progresivos según el volumen y el riesgo:",
+        "Nivel 1 — Onboarding operativo ligero: un formulario único de requerimiento, una hoja centralizada con validación de campos y una regla escrita de montos por responsable. Funciona bien en equipos pequeños con pocas incorporaciones semanales.",
+        "Nivel 2 — Flujo estructurado con trazabilidad: captura estructurada con folio automático, notificaciones al responsable correspondiente según etapa y monto, registro de fecha y usuario de cada decisión y alertas de onboarding estancados.",
+        "Nivel 3 — Sistema interno a medida o módulo integrado: base de datos relacional con permisos por rol, control en tiempo real, comparativo de proveedores, recepción parcial y seguimiento del ciclo de vida del cliente."
+      ]
+    },
+    {
+      "heading": "5. Por qué el software no impone orden por sí solo",
+      "content": [
+        "Comprar licencias mensuales esperando que la herramienta discipline automáticamente a las áreas suele terminar en baja adopción y trabajo paralelo por WhatsApp.",
+        "El software ejecuta con velocidad las reglas que la organización define. Cuando las responsabilidades, los umbrales y las excepciones están claros, incluso una automatización acotada genera trazabilidad inmediata y libera horas de seguimiento manual.",
+        "Este artículo reúne criterios operativos generales de diagnóstico y no atribuye resultados comerciales ni historias específicas a clientes de Orbital Frameworks."
+      ]
+    }
+  ],
+  "decisionMatrix": [],
+  "internalLinks": [
+    {
+      "anchor": "Automatización de procesos operativos",
+      "url": "/servicios/automatizacion-procesos/",
+      "label": "Evaluación y automatización de flujos internos, aprobaciones y traspasos sin doble digitación."
+    },
+    {
+      "anchor": "Desarrollo de software a medida",
+      "url": "/servicios/desarrollo-software-medida/",
+      "label": "Sistemas internos con base de datos relacional, roles y trazabilidad por operación."
+    },
+    {
+      "anchor": "Caso público Checkio",
+      "url": "/casos/checkio/",
+      "label": "Ejemplo de digitalización operativa con registro trazable y panel administrativo."
+    }
+  ],
+  "cta": {
+    "headline": "¿Tu onboarding de clientes y operaciones de ventas sigue disperso entre chats y hojas sueltas?",
+    "description": "Evaluamos tu flujo actual para detectar cuellos de botella, definir reglas trazables y decidir si basta con automatizar el enrutamiento o conviene un sistema interno a medida.",
+    "subject": "Consulta sobre onboarding de clientes B2B y traspaso de operaciones - Orbital Insights",
+    "body": "Hola Orbital Frameworks,\n\nLeí la guía sobre onboarding de clientes B2B y traspaso de operaciones y quiero evaluar nuestro flujo:\n\n1. Cómo incorporan hoy sus nuevos clientes:\n2. Cantidad aproximada de personas o áreas involucradas:\n3. Principal cuello de botella (demoras, falta de trazabilidad, doble digitación):\n4. Objetivo operativo que buscan resolver:\n"
+  }
+},
   'control-compras-internas-aprobaciones-b2b-trazables': {
   "slug": "control-compras-internas-aprobaciones-b2b-trazables",
   "route": "/blog/control-compras-internas-aprobaciones-b2b-trazables/",
