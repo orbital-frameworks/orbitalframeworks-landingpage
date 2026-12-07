@@ -23,6 +23,7 @@ export const BLOG_CATEGORIES: readonly BlogCategory[] = [
 ]
 
 const SLUG_CATEGORIES: Record<string, BlogCategoryId> = {
+  'digitalizacion-inventario-tiempos-reales-pyme': 'automatizacion-y-operaciones',
   'onboarding-clientes-b2b-traspaso-ventas-operaciones': 'automatizacion-y-operaciones',
   'control-compras-internas-aprobaciones-b2b-trazables': 'automatizacion-y-operaciones',
   'conciliacion-cobranzas-pagos-b2b-control-flujo': 'automatizacion-y-operaciones',

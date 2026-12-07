@@ -16,6 +16,7 @@ export type BlogPostSlug =
   | 'conciliacion-cobranzas-pagos-b2b-control-flujo'
   | 'control-compras-internas-aprobaciones-b2b-trazables'
   | 'onboarding-clientes-b2b-traspaso-ventas-operaciones'
+  | 'digitalizacion-inventario-tiempos-reales-pyme'
 
 
 export type BlogSection = {
@@ -66,6 +67,107 @@ export type BlogPost = {
 }
 
 export const blogPosts: Record<BlogPostSlug, BlogPost> = {
+  'digitalizacion-inventario-tiempos-reales-pyme': {
+  "slug": "digitalizacion-inventario-tiempos-reales-pyme",
+  "route": "/blog/digitalizacion-inventario-tiempos-reales-pyme/",
+  "canonical": "https://orbitalframeworks.qzz.io/blog/digitalizacion-inventario-tiempos-reales-pyme/",
+  "title": "Control de inventario en tiempo real para PYMEs B2B",
+  "metaTitle": "Control de inventario en tiempo real para PYMEs B2B | Orbital Insights",
+  "metaDescription": "Criterios operativos para eliminar stock fantasma, ordenar entradas, salidas y reservas de almacén y lograr control de inventario en tiempo real en PYMEs B2B.",
+  "eyebrow": "Orbital Insights · Operaciones y Automatización",
+  "datePublished": "2026-12-07",
+  "dateModified": "2026-12-07",
+  "readingTime": "7 min de lectura",
+  "status": "PUBLISHED",
+  "statusLabel": "",
+  "statusNotice": "",
+  "prioritizedOwnerQuestion": "¿Por qué el stock que figura en pantalla no coincide con el almacén físico y qué reglas operativas exige un inventario en tiempo real?",
+  "author": {
+    "name": "Orbital Frameworks",
+    "type": "Organization",
+    "url": "https://orbitalframeworks.qzz.io/sobre-orbital-frameworks/"
+  },
+  "lead": "En muchas PYMEs B2B, el equipo comercial compromete una entrega confiando en el saldo que aparece en pantalla, pero horas después almacén confirma que esas unidades ya salieron o estaban reservadas para otro cliente. Cuando el inventario se actualiza recién al final del día o al cierre de la semana, el negocio opera a ciegas entre quiebres inesperados y compras de emergencia. Esta guía detalla cómo diagnosticar el desfase de existencias y qué ordenar antes de implementar un sistema de control en tiempo real.",
+  "sections": [
+    {
+      "heading": "1. Por qué el saldo en pantalla deja de coincidir con el estante",
+      "content": [
+        "El desfase de inventario rara vez nace de un solo error grande; suele acumularse por decenas de microeventos que ocurren en almacén y no se registran en el momento en que pasan.",
+        "Un despacho urgente sale antes de emitirse la guía, una devolución parcial queda apartada en una esquina sin reingreso formal o un vendedor separa mercadería por mensaje para un cliente recurrente sin bloquear esas unidades para el resto del equipo.",
+        "Cuando esos movimientos se transcriben horas después o al cierre de jornada, el inventario visible deja de ser un reflejo del almacén físico y se convierte en una foto atrasada sobre la que nadie puede decidir con seguridad."
+      ]
+    },
+    {
+      "heading": "2. Tres costos ocultos de operar con stock diferido",
+      "content": [
+        "Stock fantasma y promesas incumplidas: ventas ofrece productos que figuran disponibles pero ya no existen en estantería. El resultado son reprogramaciones, compras urgentes con peor margen y pérdida de confianza con clientes B2B.",
+        "Sobrestock defensivo y capital inmovilizado: al no confiar en el saldo registrado, el área de reposición pide de más por precaución en artículos de baja rotación mientras los productos críticos siguen sufriendo quiebres.",
+        "Horas perdidas en conteos correctivos: en lugar de preparar pedidos y despachar a tiempo, el personal de almacén y operaciones detiene la jornada para caminar pasillos verificando físicamente cuánto queda de cada código."
+      ]
+    },
+    {
+      "heading": "3. Cuatro pasos previos antes de comprar software de inventario",
+      "content": [
+        "Contratar una herramienta nueva sobre un almacén sin disciplina de captura suele trasladar los mismos desfases a una interfaz más cara. Antes de elegir plataforma o desarrollo a medida, conviene ejecutar cuatro pasos en orden.",
+        "Paso 1 — Depurar el catálogo y las ubicaciones: elimina códigos duplicados, estandariza unidades de medida y asigna identificadores claros por almacén o zona. Si un mismo insumo existe con tres nombres distintos, ningún software podrá calcular su saldo real.",
+        "Paso 2 — Definir eventos obligatorios de movimiento: establece qué acciones modifican el saldo disponible y quién responde por cada una. Como mínimo deben distinguirse ingresos por recepción, reservas por pedido confirmado, salidas por despacho, transferencias internas, devoluciones y ajustes por merma.",
+        "Paso 3 — Registrar en el punto de operación: la captura debe ocurrir donde se mueve la mercadería, no al final del turno en una oficina aparte. Un registro breve desde móvil o escáner en recepción y despacho elimina el retraso entre el hecho físico y el dato.",
+        "Paso 4 — Automatizar alertas y sincronización: una vez que cada movimiento deja trazabilidad con fecha, usuario y motivo, la tecnología aporta valor inmediato con alertas de stock mínimo, separación automática entre stock físico y disponible, y visibilidad compartida para ventas y reposición."
+      ]
+    },
+    {
+      "heading": "4. Checklist de autodiagnóstico: cuatro señales de fricción en tu almacén",
+      "content": [
+        "Evalúa tu operación actual frente a estos cuatro síntomas frecuentes en PYMEs B2B:",
+        "Consultas constantes por chat o llamada para confirmar si hay mercadería: cuando el equipo comercial necesita pedir fotos del estante antes de cerrar un pedido, el registro actual perdió credibilidad operativa.",
+        "Diferencia entre stock físico y stock disponible sin separar reservas: un producto puede seguir físicamente en bodega pero ya estar comprometido para un despacho mañana. Si el sistema no descuenta reservas, se vende dos veces la misma unidad.",
+        "Ajustes manuales frecuentes sin motivo documentado: corregir saldos a fin de mes para que cuadre el conteo sin registrar si la diferencia fue por merma, devolución no ingresada o error de despacho impide corregir la causa raíz.",
+        "Reposiciones decididas por intuición o urgencia: sin puntos de reorden vinculados al consumo real y al tiempo de entrega del proveedor, las alertas llegan cuando el estante ya quedó vacío."
+      ]
+    },
+    {
+      "heading": "5. Niveles progresivos para digitalizar sin sobredimensionar",
+      "content": [
+        "Alcanzar visibilidad en tiempo real no obliga a desplegar desde el primer día un sistema complejo con decenas de módulos sin usar. Conviene avanzar según volumen de SKUs, número de almacenes y frecuencia de movimientos.",
+        "Nivel 1 — Captura estandarizada por movimiento: catálogo depurado de SKUs, formulario único de entradas, salidas y reservas con responsable y motivo, y separación explícita entre stock físico y disponible.",
+        "Nivel 2 — Registro en tiempo real con alertas operativas: captura ágil desde móvil o lector de códigos en el punto de despacho, historial auditable por usuario y fecha, y avisos automáticos cuando un ítem cruza su umbral mínimo.",
+        "Nivel 3 — Sistema de inventario integrado: base de datos relacional con permisos por rol, control multialmacén o por lotes, reservas vinculadas a pedidos comerciales y sincronización por API con facturación o canales de venta."
+      ]
+    },
+    {
+      "heading": "6. Tecnología al servicio de la disciplina de almacén",
+      "content": [
+        "El inventario en tiempo real no depende solo de instalar una pantalla llamativa, sino de acortar al mínimo la distancia entre el movimiento físico y su registro verificable.",
+        "Cuando las reglas de recepción, reserva, despacho y ajuste están claras, una herramienta bien ajustada al flujo de la empresa devuelve certidumbre comercial, protege el capital de trabajo y reduce los quiebres evitables.",
+        "Este artículo reúne criterios operativos generales de diagnóstico y no atribuye métricas comerciales ni casos específicos no documentados a clientes de Orbital Frameworks."
+      ]
+    }
+  ],
+  "decisionMatrix": [],
+  "internalLinks": [
+    {
+      "anchor": "Automatización de procesos operativos",
+      "url": "/servicios/automatizacion-procesos/",
+      "label": "Evaluación y automatización de movimientos de almacén, alertas de reposición y sincronización entre áreas."
+    },
+    {
+      "anchor": "Desarrollo de software a medida",
+      "url": "/servicios/desarrollo-software-medida/",
+      "label": "Sistemas internos de inventario con base de datos relacional, roles y trazabilidad en tiempo real."
+    },
+    {
+      "anchor": "Caso público Checkio",
+      "url": "/casos/checkio/",
+      "label": "Ejemplo de digitalización operativa con registro trazable y panel administrativo."
+    }
+  ],
+  "cta": {
+    "headline": "¿Tu inventario en pantalla dejó de coincidir con lo que realmente hay en almacén?",
+    "description": "Analizamos tu flujo de entradas, reservas y despachos para identificar dónde nace el desfase y definir si conviene automatizar la captura o construir un módulo de inventario a medida.",
+    "subject": "Consulta sobre control de inventario en tiempo real - Orbital Insights",
+    "body": "Hola Orbital Frameworks,\n\nLeí la guía sobre control de inventario en tiempo real para PYMEs B2B y quiero evaluar nuestra operación:\n\n1. Cómo registran hoy entradas, reservas y salidas de almacén:\n2. Cantidad aproximada de SKUs, ubicaciones y personas involucradas:\n3. Principal fricción actual (stock fantasma, quiebres, conteos manuales, reservas sin descontar):\n4. Objetivo operativo que buscan resolver:\n"
+  }
+},
   'onboarding-clientes-b2b-traspaso-ventas-operaciones': {
   "slug": "onboarding-clientes-b2b-traspaso-ventas-operaciones",
   "route": "/blog/onboarding-clientes-b2b-traspaso-ventas-operaciones/",
