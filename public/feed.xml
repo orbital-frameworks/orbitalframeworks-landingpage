@@ -5,8 +5,96 @@
     <link>https://orbitalframeworks.dev/blog/</link>
     <description>Artículos técnicos, marcos de decisión y evaluaciones de arquitectura de software y automatización para empresas en Perú.</description>
     <language>es-PE</language>
-    <lastBuildDate>Thu, 05 Nov 2026 18:50:00 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 10 Nov 2026 16:30:00 GMT</lastBuildDate>
     <atom:link href="https://orbitalframeworks.dev/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Control de inventario en tiempo real para PYMEs B2B</title>
+      <link>https://orbitalframeworks.dev/blog/digitalizacion-inventario-tiempos-reales-pyme/</link>
+      <guid isPermaLink="true">https://orbitalframeworks.dev/blog/digitalizacion-inventario-tiempos-reales-pyme/</guid>
+      <pubDate>Mon, 07 Dec 2026 13:15:01 GMT</pubDate>
+      <description>Criterios operativos para eliminar stock fantasma, ordenar entradas, salidas y reservas de almacén y lograr control de inventario en tiempo real en PYMEs B2B.</description>
+      <author>contact@orbitalframeworks.dev (Orbital Frameworks)</author>
+    </item>
+    <item>
+      <title>Onboarding de clientes B2B: Traspaso de operaciones de ventas</title>
+      <link>https://orbitalframeworks.dev/blog/onboarding-clientes-b2b-traspaso-ventas-operaciones/</link>
+      <guid isPermaLink="true">https://orbitalframeworks.dev/blog/onboarding-clientes-b2b-traspaso-ventas-operaciones/</guid>
+      <pubDate>Fri, 04 Dec 2026 13:15:01 GMT</pubDate>
+      <description>Pasar del onboarding de clientes disperso a un flujo trazable usando checklist y reglas claras antes de invertir en software o automatización.</description>
+      <author>contact@orbitalframeworks.dev (Orbital Frameworks)</author>
+    </item>
+    <item>
+      <title>Control de compras internas y aprobaciones B2B trazables</title>
+      <link>https://orbitalframeworks.dev/blog/control-compras-internas-aprobaciones-b2b-trazables/</link>
+      <guid isPermaLink="true">https://orbitalframeworks.dev/blog/control-compras-internas-aprobaciones-b2b-trazables/</guid>
+      <pubDate>Wed, 02 Dec 2026 13:55:06 GMT</pubDate>
+      <description>Criterios operativos para ordenar requerimientos, umbrales de aprobación y órdenes de compra internas B2B antes de contratar software o automatizar.</description>
+      <author>contact@orbitalframeworks.dev (Orbital Frameworks)</author>
+    </item>
+    <item>
+      <title>Conciliación y cobranza B2B: cómo recuperar el control de tus flujos de pagos</title>
+      <link>https://orbitalframeworks.dev/blog/conciliacion-cobranzas-pagos-b2b-control-flujo/</link>
+      <guid isPermaLink="true">https://orbitalframeworks.dev/blog/conciliacion-cobranzas-pagos-b2b-control-flujo/</guid>
+      <pubDate>Mon, 30 Nov 2026 13:15:01 GMT</pubDate>
+      <description>Criterios operativos y técnicos para evaluar cuándo un flujo de cobranzas B2B pone en riesgo la operación y qué alternativas graduales existen para sistematizar sin perder el control.</description>
+      <author>contact@orbitalframeworks.dev (Orbital Frameworks)</author>
+    </item>
+    <item>
+      <title>Cotizaciones en PDF y Excel sin seguimiento: por qué se pierden ventas después de enviar la propuesta</title>
+      <link>https://orbitalframeworks.dev/blog/cotizaciones-sin-seguimiento-control-comercial-b2b/</link>
+      <guid isPermaLink="true">https://orbitalframeworks.dev/blog/cotizaciones-sin-seguimiento-control-comercial-b2b/</guid>
+      <pubDate>Fri, 27 Nov 2026 20:15:00 GMT</pubDate>
+      <description>Por qué enviar propuestas comerciales en PDF y Excel sueltos genera fugas silenciosas de ventas y 4 reglas operativas para ordenar el seguimiento hasta el pedido.</description>
+      <author>contact@orbitalframeworks.dev (Orbital Frameworks)</author>
+    </item>
+    <item>
+      <title>Cuándo automatizar un proceso y cuándo rediseñarlo: la regla del proceso roto</title>
+      <link>https://orbitalframeworks.dev/blog/automatizar-vs-redisenar-proceso-operativo-regla-proceso-roto/</link>
+      <guid isPermaLink="true">https://orbitalframeworks.dev/blog/automatizar-vs-redisenar-proceso-operativo-regla-proceso-roto/</guid>
+      <pubDate>Thu, 26 Nov 2026 13:00:00 GMT</pubDate>
+      <description>Descubre la regla de oro de la automatización empresarial: por qué digitalizar un mal proceso magnifica el caos y cómo rediseñarlo antes de programar software.</description>
+      <author>contact@orbitalframeworks.dev (Orbital Frameworks)</author>
+    </item>
+    <item>
+      <title>MVP para software interno B2B: cómo validar una herramienta operativa sin sobreingeniería</title>
+      <link>https://orbitalframeworks.dev/blog/mvp-para-software-interno-b2b-como-validar-sin-sobreingenieria/</link>
+      <guid isPermaLink="true">https://orbitalframeworks.dev/blog/mvp-para-software-interno-b2b-como-validar-sin-sobreingenieria/</guid>
+      <pubDate>Mon, 23 Nov 2026 13:00:00 GMT</pubDate>
+      <description>Cómo construir un MVP para herramientas internas de tu empresa con la técnica Walking Skeleton. Valida adopción operativa sin sobreingeniería ni meses perdidos.</description>
+      <author>contact@orbitalframeworks.dev (Orbital Frameworks)</author>
+    </item>
+    <item>
+      <title>Datos operativos en silos: cómo construir una fuente única de verdad sin gastar una fortuna</title>
+      <link>https://orbitalframeworks.dev/blog/fuente-unica-de-verdad-datos-operativos-silos-empresariales/</link>
+      <guid isPermaLink="true">https://orbitalframeworks.dev/blog/fuente-unica-de-verdad-datos-operativos-silos-empresariales/</guid>
+      <pubDate>Thu, 19 Nov 2026 13:00:00 GMT</pubDate>
+      <description>Cómo unificar datos dispersos en silos operativos sin gastar en data lakes complejos. Principios de Master Data Management para empresas medianas.</description>
+      <author>contact@orbitalframeworks.dev (Orbital Frameworks)</author>
+    </item>
+    <item>
+      <title>Conectar sistemas antiguos con APIs modernas: cómo modernizar sin el riesgo del 'Big Bang'</title>
+      <link>https://orbitalframeworks.dev/blog/integracion-sistemas-legacy-con-apis-modernas-sin-rehacer-todo/</link>
+      <guid isPermaLink="true">https://orbitalframeworks.dev/blog/integracion-sistemas-legacy-con-apis-modernas-sin-rehacer-todo/</guid>
+      <pubDate>Mon, 16 Nov 2026 13:00:00 GMT</pubDate>
+      <description>Aprende a modernizar sistemas antiguos y ERPs locales con el patrón Strangler Fig y capas de API intermedias sin frenar la operación ni gastar en un Big Bang.</description>
+      <author>contact@orbitalframeworks.dev (Orbital Frameworks)</author>
+    </item>
+    <item>
+      <title>Cómo evaluar proveedores de software a medida: 5 preguntas técnicas más allá del precio</title>
+      <link>https://orbitalframeworks.dev/blog/criterios-evaluacion-seleccion-proveedores-software-a-medida/</link>
+      <guid isPermaLink="true">https://orbitalframeworks.dev/blog/criterios-evaluacion-seleccion-proveedores-software-a-medida/</guid>
+      <pubDate>Thu, 12 Nov 2026 13:00:00 GMT</pubDate>
+      <description>5 preguntas técnicas clave para seleccionar un proveedor de software a medida. Evalúa propiedad del código, arquitectura, pruebas y evita el vendor lock-in.</description>
+      <author>contact@orbitalframeworks.dev (Orbital Frameworks)</author>
+    </item>
+    <item>
+      <title>Cómo hacer un briefing técnico de software: la guía para líderes que no son programadores</title>
+      <link>https://orbitalframeworks.dev/blog/como-hacer-un-briefing-tecnico-de-software-b2b/</link>
+      <guid isPermaLink="true">https://orbitalframeworks.dev/blog/como-hacer-un-briefing-tecnico-de-software-b2b/</guid>
+      <pubDate>Tue, 10 Nov 2026 16:30:00 GMT</pubDate>
+      <description>Aprende a estructurar un brief técnico de software sin ser programador. Define objetivos, reglas de negocio y flujos para evitar sobrecostos y retrasos.</description>
+      <author>contact@orbitalframeworks.dev (Orbital Frameworks)</author>
+    </item>
     <item>
       <title>LISA: cuando ordenar la información importa tanto como construir el software</title>
       <link>https://orbitalframeworks.dev/blog/lisa-serums-mapa-datos-automatizacion/</link>

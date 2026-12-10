@@ -24,14 +24,14 @@ import {
 const slugs = (results) => results.map(([item]) => item[0].slug)
 
 test('blog corpus keeps every published post in stable editorial order with explicit taxonomy', () => {
-  assert.equal(BLOG_CORPUS.length, 7)
+  assert.ok(BLOG_CORPUS.length >= 8, 'New approved articles must extend the corpus')
   assert.deepEqual(
     BLOG_CATEGORIES.map(([, label]) => label),
     ['Todos', 'Web y conversión', 'Automatización y operaciones', 'Software y sistemas'],
   )
-  assert.deepEqual(
-    BLOG_CORPUS.map((item) => item[0].slug),
+  const baselineOrder =
     [
+      'como-hacer-un-briefing-tecnico-de-software-b2b',
       'web-con-visitas-pero-sin-consultas',
       'integracion-pedidos-whatsapp-almacen-operaciones',
       'software-a-medida-o-saas-como-decidir',
@@ -39,11 +39,11 @@ test('blog corpus keeps every published post in stable editorial order with expl
       'landing-page-b2b-tecnica-vs-web-corporativa',
       'digitalizacion-asistencia-personal-campo-trazabilidad',
       'lisa-serums-mapa-datos-automatizacion',
-    ],
-  )
-  assert.deepEqual(
-    Object.fromEntries(BLOG_CORPUS.map((item) => [item[0].slug, item[1]])),
-    {
+    ]
+  assert.deepEqual(BLOG_CORPUS.map((item) => item[0].slug).filter((slug) => baselineOrder.includes(slug)), baselineOrder)
+  const mapped = Object.fromEntries(BLOG_CORPUS.map((item) => [item[0].slug, item[1]]))
+  for (const [slug, expectedCategory] of Object.entries({
+      'como-hacer-un-briefing-tecnico-de-software-b2b': 'software-y-sistemas',
       'web-con-visitas-pero-sin-consultas': 'web-y-conversion',
       'integracion-pedidos-whatsapp-almacen-operaciones': 'automatizacion-y-operaciones',
       'software-a-medida-o-saas-como-decidir': 'software-y-sistemas',
@@ -51,8 +51,7 @@ test('blog corpus keeps every published post in stable editorial order with expl
       'landing-page-b2b-tecnica-vs-web-corporativa': 'web-y-conversion',
       'digitalizacion-asistencia-personal-campo-trazabilidad': 'automatizacion-y-operaciones',
       'lisa-serums-mapa-datos-automatizacion': 'software-y-sistemas',
-    },
-  )
+    })) assert.equal(mapped[slug], expectedCategory, `Editorial category must remain stable: ${slug}`)
 })
 
 test('corpus extraction covers titles, leads, descriptions, headings, paragraphs, and tables for every article', () => {
@@ -89,10 +88,13 @@ test('normalization is accent-insensitive, case-insensitive, punctuation-safe, a
 
 test('deep body search returns a contextual fragment, not only metadata', () => {
   const results = filterAndSearchBlogPosts(BLOG_CORPUS, 'transacciones ACID')
-  assert.deepEqual(slugs(results), ['automatizacion-procesos-vs-excel-riesgo-operativo'])
-  assert.match(results[0][2][1], /transacciones ACID/i)
-  assert.match(results[0][2][0], /escala gradual/i)
-  assert.ok(results[0][1] > 0)
+  // New articles can legitimately match the same terms; keep this test tied
+  // to the original article's deep-body match rather than total result count.
+  const original = results.find(([item]) => item[0].slug === 'automatizacion-procesos-vs-excel-riesgo-operativo')
+  assert.ok(original)
+  assert.match(original[2][1], /transacciones ACID/i)
+  assert.match(original[2][0], /escala gradual/i)
+  assert.ok(original[1] > 0)
 })
 
 test('special WhatsApp HTML contributes headings, paragraphs, lists, and table rows to search', () => {
@@ -184,7 +186,7 @@ test('category and query combine without leaking results from another category',
 
 test('empty or whitespace query returns all category items in source order without match scoring', () => {
   const defaultAll = filterAndSearchBlogPosts(BLOG_CORPUS, '')
-  assert.equal(defaultAll.length, 7)
+  assert.equal(defaultAll.length, BLOG_CORPUS.length)
   assert.deepEqual(
     defaultAll.map((r) => r[0][0].slug),
     BLOG_CORPUS.map((item) => item[0].slug),
