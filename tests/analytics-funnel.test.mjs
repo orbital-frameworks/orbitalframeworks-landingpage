@@ -15,9 +15,9 @@ test('Funnel Analytics unit contracts and PII sanitization', async (t) => {
   globalThis.window = {
     dataLayer,
     location: {
-      href: 'https://orbitalframeworks.qzz.io/blog/software-a-medida-o-saas-como-decidir/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=pilot_saas_vs_custom&email=leak%40empresa.pe',
+      href: 'https://orbitalframeworks.dev/blog/software-a-medida-o-saas-como-decidir/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=pilot_saas_vs_custom&email=leak%40empresa.pe',
       pathname: '/blog/software-a-medida-o-saas-como-decidir/',
-      origin: 'https://orbitalframeworks.qzz.io',
+      origin: 'https://orbitalframeworks.dev',
     },
   }
   globalThis.document = {

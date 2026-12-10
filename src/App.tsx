@@ -735,7 +735,7 @@ function ContactSection({ mode, sourcePage }: { mode: LandingMode; sourcePage: s
     let copied = false
     try {
       if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText('contact.orbitalframeworks@gmail.com')
+        await navigator.clipboard.writeText('contact@orbitalframeworks.dev')
         copied = true
       }
     } catch {
@@ -744,7 +744,7 @@ function ContactSection({ mode, sourcePage }: { mode: LandingMode; sourcePage: s
     if (!copied) {
       try {
         const textarea = document.createElement('textarea')
-        textarea.value = 'contact.orbitalframeworks@gmail.com'
+        textarea.value = 'contact@orbitalframeworks.dev'
         textarea.style.position = 'fixed'
         textarea.style.opacity = '0'
         document.body.appendChild(textarea)
@@ -787,7 +787,7 @@ function ContactSection({ mode, sourcePage }: { mode: LandingMode; sourcePage: s
           </div>
           <div className="contactBlock">
             <span>Canales verificables</span>
-            <a href="mailto:contact.orbitalframeworks@gmail.com">contact.orbitalframeworks@gmail.com</a>
+            <a href="mailto:contact@orbitalframeworks.dev">contact@orbitalframeworks.dev</a>
             <a href="https://www.linkedin.com/company/orbitalframeworks/" target="_blank" rel="noopener noreferrer">LinkedIn de Orbital Frameworks</a>
           </div>
         </div>

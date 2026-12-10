@@ -2,65 +2,65 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Orbital Insights | Orbital Frameworks</title>
-    <link>https://orbitalframeworks.qzz.io/blog/</link>
+    <link>https://orbitalframeworks.dev/blog/</link>
     <description>Artículos técnicos, marcos de decisión y evaluaciones de arquitectura de software y automatización para empresas en Perú.</description>
     <language>es-PE</language>
     <lastBuildDate>Thu, 05 Nov 2026 18:50:00 GMT</lastBuildDate>
-    <atom:link href="https://orbitalframeworks.qzz.io/feed.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="https://orbitalframeworks.dev/feed.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>LISA: cuando ordenar la información importa tanto como construir el software</title>
-      <link>https://orbitalframeworks.qzz.io/blog/lisa-serums-mapa-datos-automatizacion/</link>
-      <guid isPermaLink="true">https://orbitalframeworks.qzz.io/blog/lisa-serums-mapa-datos-automatizacion/</guid>
+      <link>https://orbitalframeworks.dev/blog/lisa-serums-mapa-datos-automatizacion/</link>
+      <guid isPermaLink="true">https://orbitalframeworks.dev/blog/lisa-serums-mapa-datos-automatizacion/</guid>
       <pubDate>Thu, 05 Nov 2026 18:50:00 GMT</pubDate>
       <description>Cómo médicos e ingenieros conectaron software y automatización de datos para facilitar la exploración territorial de plazas SERUMS con LISA.</description>
-      <author>contact.orbitalframeworks@gmail.com (Orbital Frameworks)</author>
+      <author>contact@orbitalframeworks.dev (Orbital Frameworks)</author>
     </item>
     <item>
       <title>Control de asistencia en campo: por qué registrar una marcación no basta para tener trazabilidad</title>
-      <link>https://orbitalframeworks.qzz.io/blog/digitalizacion-asistencia-personal-campo-trazabilidad/</link>
-      <guid isPermaLink="true">https://orbitalframeworks.qzz.io/blog/digitalizacion-asistencia-personal-campo-trazabilidad/</guid>
+      <link>https://orbitalframeworks.dev/blog/digitalizacion-asistencia-personal-campo-trazabilidad/</link>
+      <guid isPermaLink="true">https://orbitalframeworks.dev/blog/digitalizacion-asistencia-personal-campo-trazabilidad/</guid>
       <pubDate>Tue, 03 Nov 2026 16:00:00 GMT</pubDate>
       <description>Registro, incidencias y correcciones para personal en campo.</description>
-      <author>contact.orbitalframeworks@gmail.com (Orbital Frameworks)</author>
+      <author>contact@orbitalframeworks.dev (Orbital Frameworks)</author>
     </item>
     <item>
       <title>Tu web recibe visitas, pero nadie te contacta: cómo encontrar la fricción antes de rediseñar</title>
-      <link>https://orbitalframeworks.qzz.io/blog/web-con-visitas-pero-sin-consultas/</link>
-      <guid isPermaLink="true">https://orbitalframeworks.qzz.io/blog/web-con-visitas-pero-sin-consultas/</guid>
+      <link>https://orbitalframeworks.dev/blog/web-con-visitas-pero-sin-consultas/</link>
+      <guid isPermaLink="true">https://orbitalframeworks.dev/blog/web-con-visitas-pero-sin-consultas/</guid>
       <pubDate>Thu, 29 Oct 2026 14:00:00 GMT</pubDate>
       <description>Por qué una web B2B recibe visitas pero pocas consultas: diagnostica demanda, distribución, claridad de la propuesta y siguiente paso antes de rediseñar.</description>
-      <author>contact.orbitalframeworks@gmail.com (Orbital Frameworks)</author>
+      <author>contact@orbitalframeworks.dev (Orbital Frameworks)</author>
     </item>
     <item>
       <title>Del pedido por WhatsApp al almacén: cómo conectar ventas, inventario y operaciones sin duplicar datos</title>
-      <link>https://orbitalframeworks.qzz.io/blog/integracion-pedidos-whatsapp-almacen-operaciones/</link>
-      <guid isPermaLink="true">https://orbitalframeworks.qzz.io/blog/integracion-pedidos-whatsapp-almacen-operaciones/</guid>
+      <link>https://orbitalframeworks.dev/blog/integracion-pedidos-whatsapp-almacen-operaciones/</link>
+      <guid isPermaLink="true">https://orbitalframeworks.dev/blog/integracion-pedidos-whatsapp-almacen-operaciones/</guid>
       <pubDate>Tue, 27 Oct 2026 16:00:00 GMT</pubDate>
       <description>Cómo estructurar y conectar pedidos recibidos por WhatsApp con ventas, inventario y operaciones.</description>
-      <author>contact.orbitalframeworks@gmail.com (Orbital Frameworks)</author>
+      <author>contact@orbitalframeworks.dev (Orbital Frameworks)</author>
     </item>
     <item>
       <title>Landing page B2B o web corporativa: cuál necesita realmente tu empresa</title>
       <description>Guía para elegir entre una landing y una web corporativa.</description>
-      <guid isPermaLink="true">https://orbitalframeworks.qzz.io/blog/landing-page-b2b-tecnica-vs-web-corporativa/</guid>
-      <link>https://orbitalframeworks.qzz.io/blog/landing-page-b2b-tecnica-vs-web-corporativa/</link>
+      <guid isPermaLink="true">https://orbitalframeworks.dev/blog/landing-page-b2b-tecnica-vs-web-corporativa/</guid>
+      <link>https://orbitalframeworks.dev/blog/landing-page-b2b-tecnica-vs-web-corporativa/</link>
       <pubDate>Thu, 22 Oct 2026 12:00:00 GMT</pubDate>
     </item>
     <item>
       <title>Automatización de procesos vs hojas de cálculo: cuándo Excel se convierte en un riesgo operativo</title>
-      <link>https://orbitalframeworks.qzz.io/blog/automatizacion-procesos-vs-excel-riesgo-operativo/</link>
-      <guid isPermaLink="true">https://orbitalframeworks.qzz.io/blog/automatizacion-procesos-vs-excel-riesgo-operativo/</guid>
+      <link>https://orbitalframeworks.dev/blog/automatizacion-procesos-vs-excel-riesgo-operativo/</link>
+      <guid isPermaLink="true">https://orbitalframeworks.dev/blog/automatizacion-procesos-vs-excel-riesgo-operativo/</guid>
       <pubDate>Tue, 20 Oct 2026 12:00:00 GMT</pubDate>
       <description>Criterios operativos y técnicos para evaluar cuándo una hoja de cálculo pone en riesgo la operación de tu empresa y qué alternativas graduales existen.</description>
-      <author>contact.orbitalframeworks@gmail.com (Orbital Frameworks)</author>
+      <author>contact@orbitalframeworks.dev (Orbital Frameworks)</author>
     </item>
     <item>
       <title>Software a medida o SaaS: cómo decidir según el proceso de tu empresa</title>
-      <link>https://orbitalframeworks.qzz.io/blog/software-a-medida-o-saas-como-decidir/</link>
-      <guid isPermaLink="true">https://orbitalframeworks.qzz.io/blog/software-a-medida-o-saas-como-decidir/</guid>
+      <link>https://orbitalframeworks.dev/blog/software-a-medida-o-saas-como-decidir/</link>
+      <guid isPermaLink="true">https://orbitalframeworks.dev/blog/software-a-medida-o-saas-como-decidir/</guid>
       <pubDate>Sat, 17 Oct 2026 00:00:00 GMT</pubDate>
       <description>Criterios técnicos y operativos para evaluar cuándo adoptar un software SaaS comercial y cuándo construir software a medida para la operación de tu empresa.</description>
-      <author>contact.orbitalframeworks@gmail.com (Orbital Frameworks)</author>
+      <author>contact@orbitalframeworks.dev (Orbital Frameworks)</author>
     </item>
   </channel>
 </rss>

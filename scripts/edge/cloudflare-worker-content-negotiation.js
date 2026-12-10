@@ -2,18 +2,18 @@
  * Cloudflare Worker: Markdown Content Negotiation, Agent-Friendly 404,
  * First-Party Attention Telemetry & Triple-Intake Lead Pipeline.
  *
- * Deployed at the edge for orbitalframeworks.qzz.io (Cloudflare DNS proxy).
+ * Deployed at the edge for orbitalframeworks.dev (Cloudflare Pages Functions / Worker).
  * Features:
  * 1. Content Negotiation:
  *    - Accept: text/markdown on '/' -> serves /index.md with Vary: Accept
  *    - Accept: text/markdown on 404 -> serves /404.md with HTTP 404 and Vary: Accept
- *    - Accept: text/html -> passes through to static origin (Amplify / S3)
+ *    - Accept: text/html -> passes through to static origin (Cloudflare Pages / Amplify)
  * 2. Edge Shield Observability:
  *    - POST/GET /api/telemetry -> First-Party attention map endpoint without cookies or PII
  *    - Explicitly excludes and ignores /mcp, /healthz and /.well-known/* infrastructure routes
  * 3. Triple-Intake Lead Pipeline:
  *    - POST /api/lead-intake -> Schema validation, honeypot protection, rate-limiting, sanitization
- *    - Tri-destination dispatch: Telegram Relay, Email copy to contact.orbitalframeworks@gmail.com,
+ *    - Tri-destination dispatch: Telegram Relay, Email copy to contact@orbitalframeworks.dev,
  *      and structured opportunity format for Orbital Leads (acquisition/opportunity-inbox/external/).
  */
 
@@ -348,9 +348,12 @@ export async function handleLeadIntake(request, env) {
     '• *Estado:* `READY_FOR_REVIEW`',
   ].join('\n')
 
-  // 2. Destination 2: Email copy to contact.orbitalframeworks@gmail.com
+  const siteOrigin = (env?.SITE_ORIGIN || 'https://orbitalframeworks.dev').replace(/\/$/, '')
+  const contactEmail = env?.CONTACT_EMAIL || 'contact@orbitalframeworks.dev'
+
+  // 2. Destination 2: Email copy to verified contact mailbox (parameterizable post-cutover)
   const emailPayload = {
-    to: 'contact.orbitalframeworks@gmail.com',
+    to: contactEmail,
     subject: `[Lead Orbital] ${laneLabel} - ${sanitized.contact}`,
     text: [
       `Nuevo lead capturado desde la web:`,
@@ -358,7 +361,7 @@ export async function handleLeadIntake(request, env) {
       `Carril: ${laneLabel}`,
       `Contacto: ${sanitized.contact}`,
       `Detalle: ${sanitized.message || '(Sin detalle adicional)'}`,
-      `Origen: https://orbitalframeworks.qzz.io${sanitized.sourcePage}`,
+      `Origen: ${siteOrigin}${sanitized.sourcePage}`,
       `Fecha: ${sanitized.submittedAt}`,
       `Estado: READY_FOR_REVIEW`,
     ].join('\n'),
@@ -375,7 +378,7 @@ export async function handleLeadIntake(request, env) {
     lane: sanitized.lane,
     detected_at: sanitized.submittedAt,
     freshness_verified_at: sanitized.submittedAt,
-    source_url: `https://orbitalframeworks.qzz.io${sanitized.sourcePage}`,
+    source_url: `${siteOrigin}${sanitized.sourcePage}`,
     observed_fact: `Lead voluntario recibido desde ${sanitized.sourcePage}. Carril: ${laneLabel}. Contacto: ${sanitized.contact}. Mensaje: ${sanitized.message || '(Sin detalle adicional)'}`,
     commercial_hypothesis:
       sanitized.lane === 'b2b_ops'
@@ -390,7 +393,7 @@ export async function handleLeadIntake(request, env) {
       {
         kind: sanitized.contactType === 'email' ? 'email' : 'whatsapp',
         value: sanitized.contact,
-        evidence_url: `https://orbitalframeworks.qzz.io${sanitized.sourcePage}`,
+        evidence_url: `${siteOrigin}${sanitized.sourcePage}`,
       },
     ],
   }
@@ -511,9 +514,10 @@ export default {
 
     // Route 2: 404 Markdown negotiation
     if (originResponse.status === 404 && wantsMarkdown) {
+      const siteOrigin = (env?.SITE_ORIGIN || 'https://orbitalframeworks.dev').replace(/\/$/, '')
       const notFoundUrl = new URL('/404.md', request.url)
       const notFoundResponse = await fetch(notFoundUrl)
-      const body = notFoundResponse.ok ? await notFoundResponse.text() : '# 404 Not Found\n\nRecurso no encontrado. Ver https://orbitalframeworks.qzz.io/llms.txt'
+      const body = notFoundResponse.ok ? await notFoundResponse.text() : `# 404 Not Found\n\nRecurso no encontrado. Ver ${siteOrigin}/llms.txt`
       return new Response(body, {
         status: 404,
         statusText: 'Not Found',

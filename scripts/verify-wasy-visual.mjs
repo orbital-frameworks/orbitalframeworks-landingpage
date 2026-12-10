@@ -240,7 +240,7 @@ try {
         }
         const contactHref = await evaluate(`document.querySelector('.proofCta > a')?.href || ''`)
         assert.ok(contactHref.startsWith('https://mail.google.com/mail/?view=cm'), `${viewport.name}: evidence contact must use the Gmail compose flow`)
-        assert.ok(contactHref.includes('contact.orbitalframeworks%40gmail.com'), `${viewport.name}: evidence contact must preserve the official address`)
+        assert.ok(contactHref.includes('contact%40orbitalframeworks.dev'), `${viewport.name}: evidence contact must preserve the official address`)
       }
 
       if (route.name === 'home') {

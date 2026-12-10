@@ -76,7 +76,7 @@ export function createNegotiationServer(options = {}) {
     if (pathname === '/' || pathname === '/index.html') {
       res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate, s-maxage=300')
       if (wantsMarkdown) {
-        const mdBody = readContent('index.md') || '# Orbital Frameworks\n\nEmpresa peruana de desarrollo de software y soluciones digitales.\n\nVer https://orbitalframeworks.qzz.io/llms.txt'
+        const mdBody = readContent('index.md') || '# Orbital Frameworks\n\nEmpresa peruana de desarrollo de software y soluciones digitales.\n\nVer https://orbitalframeworks.dev/llms.txt'
         res.writeHead(200, { 'Content-Type': 'text/markdown; charset=utf-8' })
         return res.end(mdBody)
       } else {
@@ -114,7 +114,7 @@ export function createNegotiationServer(options = {}) {
     // Route 3: 404 Not Found
     res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate')
     if (wantsMarkdown) {
-      const md404 = readContent('404.md') || '# 404 Not Found\n\nEl recurso solicitado no fue encontrado.\n\n- [llms.txt](https://orbitalframeworks.qzz.io/llms.txt)\n- [sitemap.xml](https://orbitalframeworks.qzz.io/sitemap.xml)\n- Contacto: contact.orbitalframeworks@gmail.com\n'
+      const md404 = readContent('404.md') || '# 404 Not Found\n\nEl recurso solicitado no fue encontrado.\n\n- [llms.txt](https://orbitalframeworks.dev/llms.txt)\n- [sitemap.xml](https://orbitalframeworks.dev/sitemap.xml)\n- Contacto: contact@orbitalframeworks.dev\n'
       res.writeHead(404, { 'Content-Type': 'text/markdown; charset=utf-8' })
       return res.end(md404)
     } else {

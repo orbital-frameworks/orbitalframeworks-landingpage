@@ -99,11 +99,11 @@ test('Suite 1: Dual Funnel & Unified ContactCapturePanel in 5 Page Families', as
 
       // Direct communication channels
       assert.ok(
-        html.includes('contact.orbitalframeworks@gmail.com'),
+        html.includes('contact@orbitalframeworks.dev'),
         `${label} must include official contact email`
       )
       assert.ok(
-        html.includes('mailto:contact.orbitalframeworks@gmail.com'),
+        html.includes('mailto:contact@orbitalframeworks.dev'),
         `${label} must provide neutral mailto action`
       )
       assert.ok(
@@ -325,13 +325,13 @@ test('Suite 4: Edge Worker Shield, Tunnel Exclusion, and Endpoints', async (t) =
     assert.equal(typeof handleTelemetry, 'function', 'handleTelemetry must be exported')
 
     // OPTIONS preflight
-    const optReq = new Request('https://orbitalframeworks.qzz.io/api/telemetry', { method: 'OPTIONS' })
+    const optReq = new Request('https://orbitalframeworks.dev/api/telemetry', { method: 'OPTIONS' })
     const optRes = await handleTelemetry(optReq)
     assert.equal(optRes.status, 204)
     assert.equal(optRes.headers.get('Access-Control-Allow-Origin'), '*')
 
     // GET health check
-    const getReq = new Request('https://orbitalframeworks.qzz.io/api/telemetry', { method: 'GET' })
+    const getReq = new Request('https://orbitalframeworks.dev/api/telemetry', { method: 'GET' })
     const getRes = await handleTelemetry(getReq)
     assert.equal(getRes.status, 200)
     const getBody = await getRes.json()
@@ -339,7 +339,7 @@ test('Suite 4: Edge Worker Shield, Tunnel Exclusion, and Endpoints', async (t) =
     assert.equal(getBody.service, 'orbital-attention-telemetry')
 
     // POST telemetry event
-    const postReq = new Request('https://orbitalframeworks.qzz.io/api/telemetry', {
+    const postReq = new Request('https://orbitalframeworks.dev/api/telemetry', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -404,7 +404,7 @@ test('Suite 4: Edge Worker Shield, Tunnel Exclusion, and Endpoints', async (t) =
         return new Response(JSON.stringify({ ok: true }), { status: 200 })
       }
 
-      const req = new Request('https://orbitalframeworks.qzz.io/api/lead-intake', {
+      const req = new Request('https://orbitalframeworks.dev/api/lead-intake', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'cf-connecting-ip': '190.222.10.5' },
         body: JSON.stringify({
@@ -481,7 +481,7 @@ test('Suite 5: Triple Intake Utility & Orbital Leads Schema (scripts/process-inb
 
     // Email payload formatting
     const em = formatEmailPayload(val.sanitized, opp.opportunity_id)
-    assert.equal(em.to, 'contact.orbitalframeworks@gmail.com')
+    assert.equal(em.to, 'contact@orbitalframeworks.dev')
     assert.ok(em.subject.includes('[Lead Orbital] Nueva Idea / Producto Digital'))
     assert.ok(em.text.includes(opp.opportunity_id))
     assert.ok(em.html.includes('ceo@startup.pe'))
@@ -507,14 +507,14 @@ test('Suite 6: Audit V2 P2 & P3 Technical Debt Closures', async (t) => {
 
       // Must NOT contain homepage canonical
       assert.ok(
-        !html.includes('<link rel="canonical" href="https://orbitalframeworks.qzz.io/" />') &&
-        !html.includes('<link rel="canonical" href="https://orbitalframeworks.qzz.io" />'),
+        !html.includes('<link rel="canonical" href="https://orbitalframeworks.dev/" />') &&
+        !html.includes('<link rel="canonical" href="https://orbitalframeworks.dev" />'),
         `${p} must NOT contain canonical pointing to Home`
       )
 
       // Must declare canonical to /404
       assert.ok(
-        html.includes('<link rel="canonical" href="https://orbitalframeworks.qzz.io/404" />'),
+        html.includes('<link rel="canonical" href="https://orbitalframeworks.dev/404" />'),
         `${p} must declare canonical /404`
       )
 

@@ -52,16 +52,16 @@ test('1. Blog index and pilot article are prerendered in dist', () => {
 
 test('2. Canonical, hreflang, and RSS metadata in blog pages', () => {
   const blogHtml = readFileSync(join(distDir, 'blog/index.html'), 'utf8')
-  assert.ok(blogHtml.includes('<link rel="canonical" href="https://orbitalframeworks.qzz.io/blog/" />'))
-  assert.ok(blogHtml.includes('<link rel="alternate" hreflang="es-PE" href="https://orbitalframeworks.qzz.io/blog/" />'))
+  assert.ok(blogHtml.includes('<link rel="canonical" href="https://orbitalframeworks.dev/blog/" />'))
+  assert.ok(blogHtml.includes('<link rel="alternate" hreflang="es-PE" href="https://orbitalframeworks.dev/blog/" />'))
   assert.ok(blogHtml.includes('<link rel="alternate" type="application/rss+xml"'))
 
   const articleHtml = readFileSync(join(distDir, 'blog/software-a-medida-o-saas-como-decidir/index.html'), 'utf8')
-  assert.ok(articleHtml.includes('<link rel="canonical" href="https://orbitalframeworks.qzz.io/blog/software-a-medida-o-saas-como-decidir/" />'))
-  assert.ok(articleHtml.includes('<link rel="alternate" hreflang="es-PE" href="https://orbitalframeworks.qzz.io/blog/software-a-medida-o-saas-como-decidir/" />'))
+  assert.ok(articleHtml.includes('<link rel="canonical" href="https://orbitalframeworks.dev/blog/software-a-medida-o-saas-como-decidir/" />'))
+  assert.ok(articleHtml.includes('<link rel="alternate" hreflang="es-PE" href="https://orbitalframeworks.dev/blog/software-a-medida-o-saas-como-decidir/" />'))
   assert.ok(articleHtml.includes('<meta property="og:type" content="article" />'))
   const b2b02Html = readFileSync(join(distDir, 'blog/automatizacion-procesos-vs-excel-riesgo-operativo/index.html'), 'utf8')
-  assert.ok(b2b02Html.includes('<link rel="canonical" href="https://orbitalframeworks.qzz.io/blog/automatizacion-procesos-vs-excel-riesgo-operativo/" />'))
+  assert.ok(b2b02Html.includes('<link rel="canonical" href="https://orbitalframeworks.dev/blog/automatizacion-procesos-vs-excel-riesgo-operativo/" />'))
   assert.ok(b2b02Html.includes('<meta property="og:type" content="article" />'))
 })
 
@@ -72,7 +72,7 @@ test('3. Blog and Article Schema.org JSON-LD structured data', () => {
   const blogLd = JSON.parse(blogLdMatch[1])
   const blogEntity = blogLd['@graph'].find((item) => item['@type'] === 'Blog')
   assert.ok(blogEntity, 'Blog entity must exist in blog JSON-LD')
-  assert.equal(blogEntity.url, 'https://orbitalframeworks.qzz.io/blog/')
+  assert.equal(blogEntity.url, 'https://orbitalframeworks.dev/blog/')
 
   const articleHtml = readFileSync(join(distDir, 'blog/software-a-medida-o-saas-como-decidir/index.html'), 'utf8')
   const articleLdMatch = articleHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)
@@ -80,7 +80,7 @@ test('3. Blog and Article Schema.org JSON-LD structured data', () => {
   const articleLd = JSON.parse(articleLdMatch[1])
   const articleEntity = articleLd['@graph'].find((item) => item['@type'] === 'BlogPosting')
   assert.ok(articleEntity, 'BlogPosting entity must exist in article JSON-LD')
-  assert.equal(articleEntity.url, 'https://orbitalframeworks.qzz.io/blog/software-a-medida-o-saas-como-decidir/')
+  assert.equal(articleEntity.url, 'https://orbitalframeworks.dev/blog/software-a-medida-o-saas-como-decidir/')
   assert.equal(articleEntity.author.name, 'Orbital Frameworks')
   assert.equal(articleEntity.datePublished, '2026-10-17')
 
@@ -89,14 +89,14 @@ test('3. Blog and Article Schema.org JSON-LD structured data', () => {
   assert.equal(breadcrumb.itemListElement.length, 3)
   assert.equal(breadcrumb.itemListElement[0].name, 'Inicio')
   assert.equal(breadcrumb.itemListElement[1].name, 'Blog')
-  assert.equal(breadcrumb.itemListElement[2].item, 'https://orbitalframeworks.qzz.io/blog/software-a-medida-o-saas-como-decidir/')
+  assert.equal(breadcrumb.itemListElement[2].item, 'https://orbitalframeworks.dev/blog/software-a-medida-o-saas-como-decidir/')
 
   const b2b02Html = readFileSync(join(distDir, 'blog/automatizacion-procesos-vs-excel-riesgo-operativo/index.html'), 'utf8')
   const b2b02LdMatch = b2b02Html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)
   assert.ok(b2b02LdMatch, 'B2B-02 must include BlogPosting schema')
   const b2b02Ld = JSON.parse(b2b02LdMatch[1])
   const b2b02Entity = b2b02Ld['@graph'].find((item) => item['@type'] === 'BlogPosting')
-  assert.equal(b2b02Entity.url, 'https://orbitalframeworks.qzz.io/blog/automatizacion-procesos-vs-excel-riesgo-operativo/')
+  assert.equal(b2b02Entity.url, 'https://orbitalframeworks.dev/blog/automatizacion-procesos-vs-excel-riesgo-operativo/')
   assert.equal(b2b02Entity.datePublished, '2026-10-20')
 })
 
@@ -119,14 +119,14 @@ test('4. Editorial publication guardrails and verified links', () => {
   assert.ok(articleHtml.includes('/casos/checkio/'), 'Must link to Checkio case')
 
   // Official contact channel without hallucinated phone numbers
-  assert.ok(articleHtml.includes('contact.orbitalframeworks@gmail.com'), 'Must contain official email')
+  assert.ok(articleHtml.includes('contact@orbitalframeworks.dev'), 'Must contain official email')
   assert.ok(!articleHtml.includes('+51 9'), 'Must not contain fake phone numbers')
 
   const b2b02Html = readFileSync(join(distDir, 'blog/automatizacion-procesos-vs-excel-riesgo-operativo/index.html'), 'utf8')
   assert.ok(!b2b02Html.includes('blogDraftBanner'))
   assert.ok(b2b02Html.includes('Pregunta de diagnóstico operativo'))
   assert.ok(b2b02Html.includes('/servicios/automatizacion-procesos/'))
-  assert.ok(b2b02Html.includes('contact.orbitalframeworks@gmail.com'))
+  assert.ok(b2b02Html.includes('contact@orbitalframeworks.dev'))
 
 })
 
@@ -137,8 +137,8 @@ test('5. RSS feed.xml is published, valid XML, and contains pilot article', () =
   assert.ok(feedXml.includes('<?xml version="1.0" encoding="UTF-8"?>'))
   assert.ok(feedXml.includes('<rss version="2.0"'))
   assert.ok(feedXml.includes('<title>Orbital Insights | Orbital Frameworks</title>'))
-  assert.ok(feedXml.includes('https://orbitalframeworks.qzz.io/blog/software-a-medida-o-saas-como-decidir/'))
-  assert.ok(feedXml.includes('https://orbitalframeworks.qzz.io/blog/automatizacion-procesos-vs-excel-riesgo-operativo/'))
+  assert.ok(feedXml.includes('https://orbitalframeworks.dev/blog/software-a-medida-o-saas-como-decidir/'))
+  assert.ok(feedXml.includes('https://orbitalframeworks.dev/blog/automatizacion-procesos-vs-excel-riesgo-operativo/'))
 })
 
 test('6. Discovery, sitemap, llms.txt, and LinkedIn handoff pack', () => {
@@ -146,12 +146,12 @@ test('6. Discovery, sitemap, llms.txt, and LinkedIn handoff pack', () => {
   assert.ok(homeHtml.includes('href="/blog/"'), 'Home must visibly link to blog')
 
   const sitemap = readFileSync(join(root, 'public/sitemap.xml'), 'utf8')
-  assert.ok(sitemap.includes('https://orbitalframeworks.qzz.io/blog/'))
-  assert.ok(sitemap.includes('https://orbitalframeworks.qzz.io/blog/software-a-medida-o-saas-como-decidir/'))
-  assert.ok(sitemap.includes('https://orbitalframeworks.qzz.io/blog/automatizacion-procesos-vs-excel-riesgo-operativo/'))
+  assert.ok(sitemap.includes('https://orbitalframeworks.dev/blog/'))
+  assert.ok(sitemap.includes('https://orbitalframeworks.dev/blog/software-a-medida-o-saas-como-decidir/'))
+  assert.ok(sitemap.includes('https://orbitalframeworks.dev/blog/automatizacion-procesos-vs-excel-riesgo-operativo/'))
 
   const llms = readFileSync(join(root, 'public/llms.txt'), 'utf8')
-  assert.ok(llms.includes('https://orbitalframeworks.qzz.io/blog/'))
+  assert.ok(llms.includes('https://orbitalframeworks.dev/blog/'))
 
   const linkedinDocPath = join(root, 'docs/linkedin-pilot-handoff-2026-10-17.md')
   assert.ok(existsSync(linkedinDocPath), 'LinkedIn handoff doc must exist')

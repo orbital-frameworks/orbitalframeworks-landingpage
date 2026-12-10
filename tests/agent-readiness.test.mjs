@@ -54,8 +54,8 @@ test('1. Organization JSON-LD completeness & truthfulness', () => {
   const primaryContact = org.contactPoint[0]
   assert.equal(primaryContact['@type'], 'ContactPoint')
   assert.equal(primaryContact.contactType, 'customer service')
-  assert.equal(primaryContact.email, 'contact.orbitalframeworks@gmail.com')
-  assert.equal(primaryContact.url, 'https://orbitalframeworks.qzz.io/')
+  assert.equal(primaryContact.email, 'contact@orbitalframeworks.dev')
+  assert.equal(primaryContact.url, 'https://orbitalframeworks.dev/')
   assert.equal(primaryContact.telephone, undefined, 'Must NOT invent a phone number')
 
   // The company's public identity confirms Peru, not a street/postal location.
@@ -86,7 +86,7 @@ test('2. Agent instructions & when-to-use in public/llms.txt', () => {
   assert.ok(llmsTxt.includes('## When to Use This / Cuándo recurrir a Orbital Frameworks'), 'Must contain When to Use section')
   assert.ok(llmsTxt.includes('Casos de uso recomendados (Best-fit use cases)'), 'Must list best-fit use cases')
   assert.ok(llmsTxt.includes('Cuándo no recurrir (When not to use)'), 'Must list boundary/when not to use cases')
-  assert.ok(llmsTxt.includes('contact.orbitalframeworks@gmail.com'), 'Must declare official email')
+  assert.ok(llmsTxt.includes('contact@orbitalframeworks.dev'), 'Must declare official email')
   assert.ok(llmsTxt.includes('https://www.linkedin.com/company/orbitalframeworks/'), 'Must declare official LinkedIn')
   assert.ok(llmsTxt.includes('Orbital Frameworks Software Development'), 'Must mention brand search terms')
 
@@ -100,11 +100,11 @@ test('2. Agent instructions & when-to-use in public/llms.txt', () => {
   assert.ok(!llmsTxt.includes('atención presencial'), 'Must not claim lack of in-person presence')
 
   // Verify all declared URLs exist in sitemap or repository
-  const internalUrls = [...llmsTxt.matchAll(/https:\/\/orbitalframeworks\.qzz\.io([^\s)]+)/g)].map((m) => m[1])
+  const internalUrls = [...llmsTxt.matchAll(/https:\/\/orbitalframeworks\.dev([^\s)]+)/g)].map((m) => m[1])
   assert.ok(internalUrls.length >= 6, 'Must list all official internal pages')
   for (const urlPath of internalUrls) {
     if (urlPath === '/' || urlPath === '/llms.txt' || urlPath === '/sitemap.xml' || urlPath === '/feed.xml') continue
-    const inSitemap = sitemapXml.includes(`https://orbitalframeworks.qzz.io${urlPath}`)
+    const inSitemap = sitemapXml.includes(`https://orbitalframeworks.dev${urlPath}`)
     assert.ok(inSitemap, `Declared URL ${urlPath} must be present in sitemap.xml`)
   }
 })
@@ -119,9 +119,9 @@ test('3. Markdown representation for Home (public/index.md)', () => {
   assert.ok(indexMd.includes('Wasy'), 'Must list verified projects')
   assert.ok(indexMd.includes('Localisa'), 'Must list verified projects')
   assert.ok(indexMd.includes('PeruLog Pallets'), 'Must list verified projects')
-  assert.ok(indexMd.includes('contact.orbitalframeworks@gmail.com'), 'Must list contact email')
-  assert.ok(indexMd.includes('https://orbitalframeworks.qzz.io/llms.txt'), 'Must link to llms.txt')
-  assert.ok(indexMd.includes('https://orbitalframeworks.qzz.io/sitemap.xml'), 'Must link to sitemap.xml')
+  assert.ok(indexMd.includes('contact@orbitalframeworks.dev'), 'Must list contact email')
+  assert.ok(indexMd.includes('https://orbitalframeworks.dev/llms.txt'), 'Must link to llms.txt')
+  assert.ok(indexMd.includes('https://orbitalframeworks.dev/sitemap.xml'), 'Must link to sitemap.xml')
   assert.ok(!indexMd.includes('<html') && !indexMd.includes('<!doctype html>'), 'Must be pure markdown, not HTML')
 
   // Check absence of unverified remote-only and office claims (F3)
@@ -132,9 +132,9 @@ test('3. Markdown representation for Home (public/index.md)', () => {
 test('4. Agent-friendly 404 Markdown error body (public/404.md)', () => {
   assert.ok(notFoundMd.length >= 20, '404.md must be at least 20 characters')
   assert.ok(notFoundMd.includes('404'), 'Must mention 404 error')
-  assert.ok(notFoundMd.includes('orbitalframeworks.qzz.io/llms.txt'), 'Must contain valid link to llms.txt')
-  assert.ok(notFoundMd.includes('orbitalframeworks.qzz.io/sitemap.xml'), 'Must contain valid link to sitemap.xml')
-  assert.ok(notFoundMd.includes('contact.orbitalframeworks@gmail.com'), 'Must provide contact info')
+  assert.ok(notFoundMd.includes('orbitalframeworks.dev/llms.txt'), 'Must contain valid link to llms.txt')
+  assert.ok(notFoundMd.includes('orbitalframeworks.dev/sitemap.xml'), 'Must contain valid link to sitemap.xml')
+  assert.ok(notFoundMd.includes('contact@orbitalframeworks.dev'), 'Must provide contact info')
 })
 
 test('5. customHttp.yml configuration for Content-Type and Vary: Accept', () => {
@@ -187,7 +187,7 @@ test('6. Cloudflare Worker simulation (scripts/edge/cloudflare-worker-content-ne
     }
 
     // Simulation A: GET / with Accept: text/markdown
-    const reqHomeMd = new Request('https://orbitalframeworks.qzz.io/', {
+    const reqHomeMd = new Request('https://orbitalframeworks.dev/', {
       headers: { Accept: 'text/markdown' },
     })
     const resHomeMd = await worker.fetch(reqHomeMd)
@@ -200,7 +200,7 @@ test('6. Cloudflare Worker simulation (scripts/edge/cloudflare-worker-content-ne
     assert.ok(bodyHomeMd.includes('desarrollo de software'))
 
     // Simulation B: GET / with Accept: text/html
-    const reqHomeHtml = new Request('https://orbitalframeworks.qzz.io/', {
+    const reqHomeHtml = new Request('https://orbitalframeworks.dev/', {
       headers: { Accept: 'text/html' },
     })
     const resHomeHtml = await worker.fetch(reqHomeHtml)
@@ -212,14 +212,14 @@ test('6. Cloudflare Worker simulation (scripts/edge/cloudflare-worker-content-ne
     assert.ok(bodyHomeHtml.includes('<!doctype html>') || bodyHomeHtml.includes('<html'))
 
     // A browser that explicitly prefers HTML must never receive Markdown.
-    const reqPreferHtml = new Request('https://orbitalframeworks.qzz.io/', {
+    const reqPreferHtml = new Request('https://orbitalframeworks.dev/', {
       headers: { Accept: 'text/html;q=1, text/markdown;q=0.5' },
     })
     const resPreferHtml = await worker.fetch(reqPreferHtml)
     assert.ok(resPreferHtml.headers.get('Content-Type').includes('text/html'))
 
     // Non-document methods must pass through, even when requesting Markdown.
-    const reqPostMd = new Request('https://orbitalframeworks.qzz.io/', {
+    const reqPostMd = new Request('https://orbitalframeworks.dev/', {
       method: 'POST',
       headers: { Accept: 'text/markdown' },
       body: 'test',
@@ -228,7 +228,7 @@ test('6. Cloudflare Worker simulation (scripts/edge/cloudflare-worker-content-ne
     assert.ok(resPostMd.headers.get('Content-Type').includes('text/html'))
 
     // Simulation C: GET /non-existent-probe-404 with Accept: text/markdown
-    const req404Md = new Request('https://orbitalframeworks.qzz.io/non-existent-probe-404', {
+    const req404Md = new Request('https://orbitalframeworks.dev/non-existent-probe-404', {
       headers: { Accept: 'text/markdown' },
     })
     const res404Md = await worker.fetch(req404Md)
@@ -241,7 +241,7 @@ test('6. Cloudflare Worker simulation (scripts/edge/cloudflare-worker-content-ne
     assert.ok(body404Md.includes('sitemap.xml'))
 
     // Simulation D: GET /non-existent-probe-404 with Accept: text/html
-    const req404Html = new Request('https://orbitalframeworks.qzz.io/non-existent-probe-404', {
+    const req404Html = new Request('https://orbitalframeworks.dev/non-existent-probe-404', {
       headers: { Accept: 'text/html' },
     })
     const res404Html = await worker.fetch(req404Html)
@@ -261,17 +261,17 @@ test('7. Brand search consistency & dateModified synchronization across assets',
   assert.ok(homepageSource.includes('Software a medida · Automatización · IA aplicada / Perú'), 'Brand services must be visible in the home hero')
 
   // Robots & Sitemap match
-  assert.ok(robotsTxt.includes('Sitemap: https://orbitalframeworks.qzz.io/sitemap.xml'))
-  assert.ok(sitemapXml.includes('<loc>https://orbitalframeworks.qzz.io/</loc>'))
-  assert.ok(sitemapXml.includes('<loc>https://orbitalframeworks.qzz.io/sobre-orbital-frameworks/</loc>'))
-  assert.ok(sitemapXml.includes('<loc>https://orbitalframeworks.qzz.io/evidencia/</loc>'))
+  assert.ok(robotsTxt.includes('Sitemap: https://orbitalframeworks.dev/sitemap.xml'))
+  assert.ok(sitemapXml.includes('<loc>https://orbitalframeworks.dev/</loc>'))
+  assert.ok(sitemapXml.includes('<loc>https://orbitalframeworks.dev/sobre-orbital-frameworks/</loc>'))
+  assert.ok(sitemapXml.includes('<loc>https://orbitalframeworks.dev/evidencia/</loc>'))
 
   // dateModified / lastmod coherence (F5)
-  assert.ok(sitemapXml.includes('<loc>https://orbitalframeworks.qzz.io/</loc>\n    <lastmod>2026-10-17</lastmod>'))
-  assert.ok(sitemapXml.includes('<loc>https://orbitalframeworks.qzz.io/sobre-orbital-frameworks/</loc>\n    <lastmod>2026-10-16</lastmod>'))
-  assert.ok(sitemapXml.includes('<loc>https://orbitalframeworks.qzz.io/evidencia/</loc>\n    <lastmod>2026-10-16</lastmod>'))
-  assert.ok(sitemapXml.includes('<loc>https://orbitalframeworks.qzz.io/privacy</loc>\n    <lastmod>2026-10-16</lastmod>'))
-  assert.ok(sitemapXml.includes('<loc>https://orbitalframeworks.qzz.io/terms</loc>\n    <lastmod>2026-08-28</lastmod>'))
+  assert.ok(sitemapXml.includes('<loc>https://orbitalframeworks.dev/</loc>\n    <lastmod>2026-10-17</lastmod>'))
+  assert.ok(sitemapXml.includes('<loc>https://orbitalframeworks.dev/sobre-orbital-frameworks/</loc>\n    <lastmod>2026-10-16</lastmod>'))
+  assert.ok(sitemapXml.includes('<loc>https://orbitalframeworks.dev/evidencia/</loc>\n    <lastmod>2026-10-16</lastmod>'))
+  assert.ok(sitemapXml.includes('<loc>https://orbitalframeworks.dev/privacy</loc>\n    <lastmod>2026-10-16</lastmod>'))
+  assert.ok(sitemapXml.includes('<loc>https://orbitalframeworks.dev/terms</loc>\n    <lastmod>2026-08-28</lastmod>'))
 
   // Case studies consistency
   for (const caseName of ['checkio', 'wasy', 'localisa', 'perulog-pallets']) {
@@ -330,7 +330,7 @@ test('9. verify-build strictly requires index.md and 404.md in dist without sile
     const wasyCaseHtml = existsSync(realWasyPath)
       ? readFileSync(realWasyPath, 'utf8')
       : checkioCaseHtml
-          .replaceAll('https://orbitalframeworks.qzz.io/casos/checkio/', 'https://orbitalframeworks.qzz.io/casos/wasy/')
+          .replaceAll('https://orbitalframeworks.dev/casos/checkio/', 'https://orbitalframeworks.dev/casos/wasy/')
           .replaceAll('https://checkio-frontend.onrender.com/landing', 'https://wasy.store/')
           .replaceAll('Checkio', 'Wasy')
           .replaceAll('VetERP', 'Wasy')
@@ -356,7 +356,7 @@ test('9. verify-build strictly requires index.md and 404.md in dist without sile
     // Ensure testDist has prerendered 404.html and 404/index.html required by verify-build
     const notFoundHtml = baseHtml
       .replace(/<title>[\s\S]*?<\/title>/, '<title>Página no encontrada | Orbital Frameworks</title>')
-      .replace(/<link rel="canonical" href="[^"]*" \/>/, '<link rel="canonical" href="https://orbitalframeworks.qzz.io/404" />')
+      .replace(/<link rel="canonical" href="[^"]*" \/>/, '<link rel="canonical" href="https://orbitalframeworks.dev/404" />')
       .replace(/<meta name="robots" content="[^"]*" \/>/, '<meta name="robots" content="noindex, follow" />')
       .replace(/\s*<script type="application\/ld\+json">[\s\S]*?<\/script>/, '')
       .replace(/<div id="root">[\s\S]*?<\/div>/, '<div id="root"><main><h1>404</h1><p>Página no encontrada</p><a href="/">Volver al inicio</a></main></div>')
@@ -649,29 +649,29 @@ test('17. Webmaster and analytics platform verification: GSC token, sitemap inde
 
   // Verify public canonical routes, including the 5 November LISA release.
   const sitemapContent = readFileSync(join(root, 'public/sitemap.xml'), 'utf8')
-  const locMatches = [...sitemapContent.matchAll(/<loc>(https:\/\/orbitalframeworks\.qzz.io[^<]*)<\/loc>/g)].map(m => m[1])
+  const locMatches = [...sitemapContent.matchAll(/<loc>(https:\/\/orbitalframeworks\.dev[^<]*)<\/loc>/g)].map(m => m[1])
   assert.equal(locMatches.length, 20, 'Sitemap must contain exactly 20 canonical routes')
 
   const expectedUrls = [
-    'https://orbitalframeworks.qzz.io/',
-    'https://orbitalframeworks.qzz.io/privacy',
-    'https://orbitalframeworks.qzz.io/terms',
-    'https://orbitalframeworks.qzz.io/sobre-orbital-frameworks/',
-    'https://orbitalframeworks.qzz.io/evidencia/',
-    'https://orbitalframeworks.qzz.io/casos/checkio/',
-    'https://orbitalframeworks.qzz.io/casos/wasy/',
-    'https://orbitalframeworks.qzz.io/casos/localisa/',
-    'https://orbitalframeworks.qzz.io/casos/perulog-pallets/',
-    'https://orbitalframeworks.qzz.io/servicios/desarrollo-software-medida/',
-    'https://orbitalframeworks.qzz.io/servicios/automatizacion-procesos/',
-    'https://orbitalframeworks.qzz.io/servicios/landing-pages-b2b/',
-    'https://orbitalframeworks.qzz.io/blog/',
-    'https://orbitalframeworks.qzz.io/blog/software-a-medida-o-saas-como-decidir/',
-    'https://orbitalframeworks.qzz.io/blog/automatizacion-procesos-vs-excel-riesgo-operativo/',
-    'https://orbitalframeworks.qzz.io/blog/integracion-pedidos-whatsapp-almacen-operaciones/',
-    'https://orbitalframeworks.qzz.io/blog/web-con-visitas-pero-sin-consultas/',
-    'https://orbitalframeworks.qzz.io/blog/digitalizacion-asistencia-personal-campo-trazabilidad/',
-    'https://orbitalframeworks.qzz.io/blog/lisa-serums-mapa-datos-automatizacion/',
+    'https://orbitalframeworks.dev/',
+    'https://orbitalframeworks.dev/privacy',
+    'https://orbitalframeworks.dev/terms',
+    'https://orbitalframeworks.dev/sobre-orbital-frameworks/',
+    'https://orbitalframeworks.dev/evidencia/',
+    'https://orbitalframeworks.dev/casos/checkio/',
+    'https://orbitalframeworks.dev/casos/wasy/',
+    'https://orbitalframeworks.dev/casos/localisa/',
+    'https://orbitalframeworks.dev/casos/perulog-pallets/',
+    'https://orbitalframeworks.dev/servicios/desarrollo-software-medida/',
+    'https://orbitalframeworks.dev/servicios/automatizacion-procesos/',
+    'https://orbitalframeworks.dev/servicios/landing-pages-b2b/',
+    'https://orbitalframeworks.dev/blog/',
+    'https://orbitalframeworks.dev/blog/software-a-medida-o-saas-como-decidir/',
+    'https://orbitalframeworks.dev/blog/automatizacion-procesos-vs-excel-riesgo-operativo/',
+    'https://orbitalframeworks.dev/blog/integracion-pedidos-whatsapp-almacen-operaciones/',
+    'https://orbitalframeworks.dev/blog/web-con-visitas-pero-sin-consultas/',
+    'https://orbitalframeworks.dev/blog/digitalizacion-asistencia-personal-campo-trazabilidad/',
+    'https://orbitalframeworks.dev/blog/lisa-serums-mapa-datos-automatizacion/',
   ]
   for (const expectedUrl of expectedUrls) {
     assert.ok(locMatches.includes(expectedUrl), `Sitemap must include ${expectedUrl}`)

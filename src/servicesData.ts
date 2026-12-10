@@ -43,7 +43,7 @@ export const servicesData: Record<ServiceSlug, ServicePageData> = {
   'desarrollo-software-medida': {
     slug: 'desarrollo-software-medida',
     route: '/servicios/desarrollo-software-medida/',
-    canonical: 'https://orbitalframeworks.qzz.io/servicios/desarrollo-software-medida/',
+    canonical: 'https://orbitalframeworks.dev/servicios/desarrollo-software-medida/',
     serviceType: 'Desarrollo de software a medida',
     title: 'Desarrollo de software a medida en Perú | Orbital Frameworks',
     metaDescription: 'Desarrollo de software a medida y sistemas de gestión para empresas en Perú. Procesos trazables, integraciones y soluciones adaptadas a la operación.',
@@ -129,7 +129,7 @@ export const servicesData: Record<ServiceSlug, ServicePageData> = {
   'automatizacion-procesos': {
     slug: 'automatizacion-procesos',
     route: '/servicios/automatizacion-procesos/',
-    canonical: 'https://orbitalframeworks.qzz.io/servicios/automatizacion-procesos/',
+    canonical: 'https://orbitalframeworks.dev/servicios/automatizacion-procesos/',
     serviceType: 'Automatización de procesos',
     title: 'Automatización de procesos y WhatsApp para empresas | Orbital Frameworks',
     metaDescription: 'Automatización de procesos operativos y flujos de WhatsApp para empresas en Perú. Conecte pedidos, cotizaciones y atención con supervisión humana.',
@@ -215,7 +215,7 @@ export const servicesData: Record<ServiceSlug, ServicePageData> = {
   'landing-pages-b2b': {
     slug: 'landing-pages-b2b',
     route: '/servicios/landing-pages-b2b/',
-    canonical: 'https://orbitalframeworks.qzz.io/servicios/landing-pages-b2b/',
+    canonical: 'https://orbitalframeworks.dev/servicios/landing-pages-b2b/',
     serviceType: 'Landing pages y presencia digital',
     title: 'Landing pages para empresas B2B en Perú | Orbital Frameworks',
     metaDescription: 'Landing pages comerciales de alta velocidad para empresas B2B e industriales en Perú. Explicación técnica de ofertas, SEO estructurado y cotizaciones directas.',

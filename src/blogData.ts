@@ -59,7 +59,7 @@ export const blogPosts: Record<BlogPostSlug, BlogPost> = {
   'web-con-visitas-pero-sin-consultas': {
   "slug": "web-con-visitas-pero-sin-consultas",
   "route": "/blog/web-con-visitas-pero-sin-consultas/",
-  "canonical": "https://orbitalframeworks.qzz.io/blog/web-con-visitas-pero-sin-consultas/",
+  "canonical": "https://orbitalframeworks.dev/blog/web-con-visitas-pero-sin-consultas/",
   "title": "Tu web recibe visitas, pero nadie te contacta: cómo encontrar la fricción antes de rediseñar",
   "metaTitle": "Tu web recibe visitas, pero no consultas | Orbital Insights",
   "metaDescription": "Por qué una web B2B recibe visitas pero pocas consultas: diagnostica demanda, distribución, claridad de la propuesta y siguiente paso antes de rediseñar.",
@@ -74,7 +74,7 @@ export const blogPosts: Record<BlogPostSlug, BlogPost> = {
   "author": {
     "name": "Orbital Frameworks",
     "type": "Organization",
-    "url": "https://orbitalframeworks.qzz.io/sobre-orbital-frameworks/"
+    "url": "https://orbitalframeworks.dev/sobre-orbital-frameworks/"
   },
   "lead": "Una empresa puede invertir en su sitio web, recibir visitas y aun así no conseguir nuevas conversaciones comerciales. La reacción habitual es cambiar el diseño, agregar formularios o comprar más tráfico. Pero antes conviene entender qué se rompe en el recorrido: la demanda, la expectativa con la que llega alguien o el siguiente paso que encuentra en la página.",
   "sections": [
@@ -168,7 +168,7 @@ export const blogPosts: Record<BlogPostSlug, BlogPost> = {
   'integracion-pedidos-whatsapp-almacen-operaciones': {
     slug: 'integracion-pedidos-whatsapp-almacen-operaciones',
     route: '/blog/integracion-pedidos-whatsapp-almacen-operaciones/',
-    canonical: 'https://orbitalframeworks.qzz.io/blog/integracion-pedidos-whatsapp-almacen-operaciones/',
+    canonical: 'https://orbitalframeworks.dev/blog/integracion-pedidos-whatsapp-almacen-operaciones/',
     title: 'Del pedido por WhatsApp al almacén: cómo conectar ventas, inventario y operaciones sin duplicar datos',
     metaTitle: 'Del pedido por WhatsApp al almacén | Orbital Insights',
     metaDescription: 'Cómo transformar pedidos recibidos por WhatsApp en un flujo estructurado de ventas, validación, preparación y despacho sin duplicar datos.',
@@ -180,7 +180,7 @@ export const blogPosts: Record<BlogPostSlug, BlogPost> = {
     statusLabel: '',
     statusNotice: '',
     prioritizedOwnerQuestion: '¿Está validado el recorrido de pedido y la fuente pública del ejemplo Wasy?',
-    author: {name: 'Orbital Frameworks',type:'Organization',url:'https://orbitalframeworks.qzz.io/sobre-orbital-frameworks/'},
+    author: {name: 'Orbital Frameworks',type:'Organization',url:'https://orbitalframeworks.dev/sobre-orbital-frameworks/'},
     lead: 'Un cliente escribe por WhatsApp para confirmar una compra. Alguien anota los productos, consulta si hay stock, reenvía un mensaje al almacén y vuelve al chat para aclarar la dirección. Más tarde, otra persona pregunta si el pedido está listo. Cada paso parece pequeño, pero el trabajo de coordinar todos puede convertirse en un problema.',
     sections: [],
     decisionMatrix: [],
@@ -198,7 +198,7 @@ export const blogPosts: Record<BlogPostSlug, BlogPost> = {
   'software-a-medida-o-saas-como-decidir': {
     slug: 'software-a-medida-o-saas-como-decidir',
     route: '/blog/software-a-medida-o-saas-como-decidir/',
-    canonical: 'https://orbitalframeworks.qzz.io/blog/software-a-medida-o-saas-como-decidir/',
+    canonical: 'https://orbitalframeworks.dev/blog/software-a-medida-o-saas-como-decidir/',
     title: 'Software a medida o SaaS: cómo decidir según el proceso de tu empresa',
     metaTitle: 'Software a medida o SaaS: cómo decidir según el proceso de tu empresa | Orbital Insights',
     metaDescription: 'Criterios técnicos y operativos para evaluar cuándo adoptar un software SaaS comercial y cuándo construir software a medida para la operación de tu empresa.',
@@ -213,7 +213,7 @@ export const blogPosts: Record<BlogPostSlug, BlogPost> = {
     author: {
       name: 'Orbital Frameworks',
       type: 'Organization',
-      url: 'https://orbitalframeworks.qzz.io/sobre-orbital-frameworks/',
+      url: 'https://orbitalframeworks.dev/sobre-orbital-frameworks/',
     },
     lead: 'La disyuntiva entre contratar una herramienta comercial en la nube (SaaS) o desarrollar software a medida no es una cuestión de dogma técnico ni de preferencia estética. Es una decisión de asignación de capital, riesgo operativo y soberanía sobre los datos del negocio.',
     sections: [
@@ -318,7 +318,7 @@ export const blogPosts: Record<BlogPostSlug, BlogPost> = {
   'automatizacion-procesos-vs-excel-riesgo-operativo': {
     slug: 'automatizacion-procesos-vs-excel-riesgo-operativo',
     route: '/blog/automatizacion-procesos-vs-excel-riesgo-operativo/',
-    canonical: 'https://orbitalframeworks.qzz.io/blog/automatizacion-procesos-vs-excel-riesgo-operativo/',
+    canonical: 'https://orbitalframeworks.dev/blog/automatizacion-procesos-vs-excel-riesgo-operativo/',
     title: 'Automatización de procesos vs hojas de cálculo: cuándo Excel se convierte en un riesgo operativo',
     metaTitle: 'Automatización vs Excel: cuándo las hojas de cálculo son un riesgo | Orbital Insights',
     metaDescription: 'Criterios operativos y técnicos para evaluar cuándo una hoja de cálculo pone en riesgo la operación de tu empresa y qué alternativas graduales existen.',
@@ -333,7 +333,7 @@ export const blogPosts: Record<BlogPostSlug, BlogPost> = {
     author: {
       name: 'Orbital Frameworks',
       type: 'Organization',
-      url: 'https://orbitalframeworks.qzz.io/sobre-orbital-frameworks/',
+      url: 'https://orbitalframeworks.dev/sobre-orbital-frameworks/',
     },
     lead: 'Las hojas de cálculo son herramientas flexibles para organizar datos y responder a necesidades operativas sin desarrollar un sistema desde cero. Sin embargo, cuando una organización depende de múltiples copias, consolidaciones manuales o controles insuficientes para procesos críticos, pueden aparecer errores, desfases y trabajo adicional.',
     sections: [
@@ -455,7 +455,7 @@ export const blogPosts: Record<BlogPostSlug, BlogPost> = {
   'landing-page-b2b-tecnica-vs-web-corporativa': {
     slug: 'landing-page-b2b-tecnica-vs-web-corporativa',
     route: '/blog/landing-page-b2b-tecnica-vs-web-corporativa/',
-    canonical: 'https://orbitalframeworks.qzz.io/blog/landing-page-b2b-tecnica-vs-web-corporativa/',
+    canonical: 'https://orbitalframeworks.dev/blog/landing-page-b2b-tecnica-vs-web-corporativa/',
     title: 'Landing page B2B o web corporativa: cuál necesita realmente tu empresa',
     metaTitle: 'Landing page B2B vs web corporativa: cómo elegir | Orbital Insights',
     metaDescription: 'Cuándo conviene una landing enfocada en captar consultas B2B y cuándo necesitas un sitio corporativo completo. Criterios de decisión sin promesas de conversión.',
@@ -467,7 +467,7 @@ export const blogPosts: Record<BlogPostSlug, BlogPost> = {
     statusLabel: '',
     statusNotice: '',
     prioritizedOwnerQuestion: '¿Qué ejemplo verificable de una web B2B de Orbital podemos mostrar sin atribuirle tasas de conversión, clientes o resultados no medidos?',
-    author: { name: 'Orbital Frameworks', type: 'Organization', url: 'https://orbitalframeworks.qzz.io/sobre-orbital-frameworks/' },
+    author: { name: 'Orbital Frameworks', type: 'Organization', url: 'https://orbitalframeworks.dev/sobre-orbital-frameworks/' },
     lead: 'Una empresa que vende servicios a otras empresas no siempre necesita empezar por una web de muchas secciones. Tampoco debería reducir toda su presencia digital a un formulario. La decisión depende de la oferta, del tráfico, de la información que el comprador necesita y de cómo avanza una oportunidad comercial.',
     sections: [
       {
@@ -535,7 +535,7 @@ export const blogPosts: Record<BlogPostSlug, BlogPost> = {
   'digitalizacion-asistencia-personal-campo-trazabilidad': {
   "slug": "digitalizacion-asistencia-personal-campo-trazabilidad",
   "route": "/blog/digitalizacion-asistencia-personal-campo-trazabilidad/",
-  "canonical": "https://orbitalframeworks.qzz.io/blog/digitalizacion-asistencia-personal-campo-trazabilidad/",
+  "canonical": "https://orbitalframeworks.dev/blog/digitalizacion-asistencia-personal-campo-trazabilidad/",
   "title": "Control de asistencia en campo: por qué registrar una marcación no basta para tener trazabilidad",
   "metaTitle": "Control de asistencia en campo y trazabilidad | Orbital Insights",
   "metaDescription": "Registro de asistencia, incidencias y correcciones: cómo conectar contexto, revisión e historial antes de digitalizar los procesos de personal en campo.",
@@ -550,7 +550,7 @@ export const blogPosts: Record<BlogPostSlug, BlogPost> = {
   "author": {
     "name": "Orbital Frameworks",
     "type": "Organization",
-    "url": "https://orbitalframeworks.qzz.io/sobre-orbital-frameworks/"
+    "url": "https://orbitalframeworks.dev/sobre-orbital-frameworks/"
   },
   "lead": "Una persona marca su entrada. El sistema confirma la operación. En apariencia, el proceso está resuelto. Pero cuando RRHH necesita explicar una ausencia, verificar un cambio de turno o atender una corrección, el registro inicial puede ser solo la primera pieza de la historia. En empresas con personal distribuido, varios horarios o equipos que trabajan fuera de la oficina, digitalizar la asistencia no consiste únicamente en reemplazar una planilla por un botón. Consiste en diseñar un recorrido verificable desde el registro hasta la resolución de una incidencia.",
   "sections": [
@@ -606,7 +606,7 @@ export const blogPosts: Record<BlogPostSlug, BlogPost> = {
       "content": [
         "Antes de implementar tecnología, responde tres preguntas: ¿qué dato se registra? ¿quién resuelve una diferencia? ¿cómo se explica después la decisión?",
         "Si esas respuestas no están definidas, la digitalización puede trasladar las mismas dudas a una pantalla nueva. En cambio, cuando el proceso está claro, es más fácil decidir si conviene ajustar una rutina, crear un registro compartido o construir una solución especializada.",
-        "En Orbital Frameworks podemos revisar un caso operativo concreto y evaluar cuál es el siguiente paso razonable. Contacto: contact.orbitalframeworks@gmail.com. También puedes consultar nuestro servicio de desarrollo de software a medida."
+        "En Orbital Frameworks podemos revisar un caso operativo concreto y evaluar cuál es el siguiente paso razonable. Contacto: contact@orbitalframeworks.dev. También puedes consultar nuestro servicio de desarrollo de software a medida."
       ]
     }
   ],
@@ -638,7 +638,7 @@ export const blogPosts: Record<BlogPostSlug, BlogPost> = {
   'lisa-serums-mapa-datos-automatizacion': {
     slug: 'lisa-serums-mapa-datos-automatizacion',
     route: '/blog/lisa-serums-mapa-datos-automatizacion/',
-    canonical: 'https://orbitalframeworks.qzz.io/blog/lisa-serums-mapa-datos-automatizacion/',
+    canonical: 'https://orbitalframeworks.dev/blog/lisa-serums-mapa-datos-automatizacion/',
     title: 'LISA: cuando ordenar la información importa tanto como construir el software',
     metaTitle: 'LISA, SERUMS y automatización de datos | Orbital Insights',
     metaDescription: 'Cómo médicos e ingenieros conectaron software y automatización de datos para facilitar la exploración territorial de plazas SERUMS con LISA.',
@@ -653,7 +653,7 @@ export const blogPosts: Record<BlogPostSlug, BlogPost> = {
     author: {
       name: 'Orbital Frameworks',
       type: 'Organization',
-      url: 'https://orbitalframeworks.qzz.io/sobre-orbital-frameworks/',
+      url: 'https://orbitalframeworks.dev/sobre-orbital-frameworks/',
     },
     lead: 'Elegir una plaza del Servicio Rural y Urbano Marginal de Salud (SERUMS) exige más que consultar una fila en una hoja de cálculo. Un profesional necesita contrastar ubicación, establecimiento, modalidad y condiciones del proceso. LISA busca facilitar esa exploración mediante una plataforma que reúne trabajo de médicos e ingenieros, con participación de Orbital Frameworks en desarrollo de software y organización de datos.',
     sections: [
@@ -695,7 +695,7 @@ export const blogPosts: Record<BlogPostSlug, BlogPost> = {
         content: [
           'El proyecto se puede explorar públicamente en https://www.localisa.pe/. La explicación de fuentes y limitaciones de precisión está disponible en https://www.localisa.pe/sobre-los-datos.',
           'LISA es una herramienta de apoyo. Las ubicaciones, condiciones de plaza y fuentes relevantes deben contrastarse con las entidades competentes antes de tomar una decisión de postulación. No se afirma convenio ni respaldo institucional del MINSA.',
-          'En Orbital Frameworks presentamos Localisa como caso de trabajo en desarrollo de software, automatización y organización de información. Consulta la ficha: https://orbitalframeworks.qzz.io/casos/localisa/.',
+          'En Orbital Frameworks presentamos Localisa como caso de trabajo en desarrollo de software, automatización y organización de información. Consulta la ficha: https://orbitalframeworks.dev/casos/localisa/.',
         ],
       },
     ],

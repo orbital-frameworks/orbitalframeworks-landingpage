@@ -98,11 +98,11 @@ check('GSC verification token has canonical content', gscToken.trim() === 'googl
 
 check('Prerendered root is not empty', !html.includes('<div id="root"></div>'))
 check('Primary B2B heading is prerendered', html.includes('class="heroTitle"') && ['SOFTWARE', 'PARA TU'].every((word) => html.includes(`>${word}<`)) && html.includes('>EMPRESA'))
-check('Canonical URL is present', html.includes('<link rel="canonical" href="https://orbitalframeworks.qzz.io/"'))
+check('Canonical URL is present', html.includes('<link rel="canonical" href="https://orbitalframeworks.dev/"'))
 check('Search crawlers are allowed', robots.includes('User-agent: *') && robots.includes('Allow: /'))
-check('Sitemap is declared in robots', robots.includes('Sitemap: https://orbitalframeworks.qzz.io/sitemap.xml'))
-check('Sitemap contains canonical URL', sitemap.includes('<loc>https://orbitalframeworks.qzz.io/</loc>'))
-check('Sitemap contains legal pages', sitemap.includes('<loc>https://orbitalframeworks.qzz.io/privacy</loc>') && sitemap.includes('<loc>https://orbitalframeworks.qzz.io/terms</loc>'))
+check('Sitemap is declared in robots', robots.includes('Sitemap: https://orbitalframeworks.dev/sitemap.xml'))
+check('Sitemap contains canonical URL', sitemap.includes('<loc>https://orbitalframeworks.dev/</loc>'))
+check('Sitemap contains legal pages', sitemap.includes('<loc>https://orbitalframeworks.dev/privacy</loc>') && sitemap.includes('<loc>https://orbitalframeworks.dev/terms</loc>'))
 check('Sitemap contains institutional page', sitemap.includes('/sobre-orbital-frameworks/'))
 check('Sitemap contains proof hub', sitemap.includes('/evidencia/'))
 check('Sitemap contains case studies', ['/casos/checkio/', '/casos/wasy/', '/casos/localisa/', '/casos/perulog-pallets/'].every((path) => sitemap.includes(path)))
@@ -110,15 +110,15 @@ check('Sitemap contains service pages', ['/servicios/desarrollo-software-medida/
 check('Sitemap contains blog index', sitemap.includes('/blog/'))
 check('Sitemap contains pilot article', sitemap.includes('/blog/software-a-medida-o-saas-como-decidir/'))
 check('Sitemap contains B2B-03 article', sitemap.includes('/blog/landing-page-b2b-tecnica-vs-web-corporativa/'))
-check('Privacy page is prerendered and distinct', privacy.includes('Política de privacidad') && privacy.includes('Google API Services User Data Policy') && privacy.includes('Limited Use') && privacy.includes('https://orbitalframeworks.qzz.io/privacy') && !privacy.includes('class="heroTitle"'))
-check('Terms page is prerendered and distinct', terms.includes('Términos de uso') && terms.includes('Orbital Leads') && terms.includes('https://orbitalframeworks.qzz.io/terms') && !terms.includes('class="heroTitle"'))
+check('Privacy page is prerendered and distinct', privacy.includes('Política de privacidad') && privacy.includes('Google API Services User Data Policy') && privacy.includes('Limited Use') && privacy.includes('https://orbitalframeworks.dev/privacy') && !privacy.includes('class="heroTitle"'))
+check('Terms page is prerendered and distinct', terms.includes('Términos de uso') && terms.includes('Orbital Leads') && terms.includes('https://orbitalframeworks.dev/terms') && !terms.includes('class="heroTitle"'))
 check('Privacy and Terms are different documents', privacy !== terms)
 check('OAuth app homepage is prerendered', oauthApp.includes('<h1>Orbital Leads Gmail</h1>') && oauthApp.includes('Aplicación OAuth interna / Orbital Frameworks'))
 check('OAuth app homepage is excluded from search indexing', oauthApp.includes('<meta name="robots" content="noindex, follow" />'))
 check('Home links visibly to legal pages', html.includes('href="/privacy"') && html.includes('href="/terms"') && html.includes('Orbital Leads'))
 check('Home links visibly to blog', html.includes('href="/blog/"'))
-check('About page is prerendered', about.includes('Qué es Orbital Frameworks.') && about.includes('Orbital Frameworks es una empresa peruana de desarrollo de software y soluciones digitales.') && about.includes('https://orbitalframeworks.qzz.io/sobre-orbital-frameworks/'))
-check('Proof hub is prerendered', proof.includes('Trabajo que se puede revisar antes de conversar.') && proof.includes('https://orbitalframeworks.qzz.io/evidencia/'))
+check('About page is prerendered', about.includes('Qué es Orbital Frameworks.') && about.includes('Orbital Frameworks es una empresa peruana de desarrollo de software y soluciones digitales.') && about.includes('https://orbitalframeworks.dev/sobre-orbital-frameworks/'))
+check('Proof hub is prerendered', proof.includes('Trabajo que se puede revisar antes de conversar.') && proof.includes('https://orbitalframeworks.dev/evidencia/'))
 const expectedPortfolioOrder = ['/casos/localisa/', '/casos/wasy/', '/casos/checkio/', '/casos/perulog-pallets/']
 const portfolioMarkup = html.slice(html.indexOf('class="workGrid"'), html.indexOf('class="portfolioCta"'))
 const actualPortfolioOrder = [...portfolioMarkup.matchAll(/<a class="workCard[^"]*"[^>]*href="([^"]+)"/g)].map((match) => match[1])
@@ -126,17 +126,17 @@ check('Project cards follow approved priority', JSON.stringify(actualPortfolioOr
 const proofMarkup = proof.slice(proof.indexOf('class="proofList"'), proof.indexOf('class="proofCriteria"'))
 const actualProofOrder = [...proofMarkup.matchAll(/<article class="proofItem">[\s\S]*?<h3>([^<]+)<\/h3>/g)].map((match) => match[1])
 check('Proof hub follows approved project priority', JSON.stringify(actualProofOrder) === JSON.stringify(['Localisa', 'Wasy', 'Checkio', 'PeruLog Pallets']), actualProofOrder.join(' → '))
-check('Checkio case is prerendered', checkioCase.includes('Qué existe dentro del producto.') && checkioCase.includes('https://orbitalframeworks.qzz.io/casos/checkio/'))
-check('Wasy case is prerendered', !wasyCase.includes('caseCapabilities') && wasyCase.includes('Cómo se conecta el trabajo.') && wasyCase.includes('https://orbitalframeworks.qzz.io/casos/wasy/') && wasyCase.includes('https://wasy.store/'))
-check('Localisa case is prerendered', localisaCase.includes('Qué existe dentro del producto.') && localisaCase.includes('https://orbitalframeworks.qzz.io/casos/localisa/'))
-check('PeruLog case is prerendered', perulogCase.includes('Qué existe dentro del producto.') && perulogCase.includes('https://orbitalframeworks.qzz.io/casos/perulog-pallets/'))
+check('Checkio case is prerendered', checkioCase.includes('Qué existe dentro del producto.') && checkioCase.includes('https://orbitalframeworks.dev/casos/checkio/'))
+check('Wasy case is prerendered', !wasyCase.includes('caseCapabilities') && wasyCase.includes('Cómo se conecta el trabajo.') && wasyCase.includes('https://orbitalframeworks.dev/casos/wasy/') && wasyCase.includes('https://wasy.store/'))
+check('Localisa case is prerendered', localisaCase.includes('Qué existe dentro del producto.') && localisaCase.includes('https://orbitalframeworks.dev/casos/localisa/'))
+check('PeruLog case is prerendered', perulogCase.includes('Qué existe dentro del producto.') && perulogCase.includes('https://orbitalframeworks.dev/casos/perulog-pallets/'))
 check('Case pages expose primary product CTA', [checkioCase, wasyCase, localisaCase, perulogCase].every((page) => page.includes('Abrir producto público')))
 check('Retired VetERP is absent from built public content', !html.includes('VetERP') && !sitemap.includes('/casos/veterp/') && !wasyCase.includes('VetERP'))
-check('Service pages are prerendered and distinct', [devSoftware, autoProcesos, landingB2b].every((page) => !page.includes('<div id="root"></div>') && page.includes('Cuándo NO recomendamos este servicio') && page.includes('contact.orbitalframeworks@gmail.com')))
+check('Service pages are prerendered and distinct', [devSoftware, autoProcesos, landingB2b].every((page) => !page.includes('<div id="root"></div>') && page.includes('Cuándo NO recomendamos este servicio') && page.includes('contact@orbitalframeworks.dev')))
 check('Service pages expose distinct canonicals', Boolean(
-  devSoftware.includes('<link rel="canonical" href="https://orbitalframeworks.qzz.io/servicios/desarrollo-software-medida/"') &&
-  autoProcesos.includes('<link rel="canonical" href="https://orbitalframeworks.qzz.io/servicios/automatizacion-procesos/"') &&
-  landingB2b.includes('<link rel="canonical" href="https://orbitalframeworks.qzz.io/servicios/landing-pages-b2b/"')
+  devSoftware.includes('<link rel="canonical" href="https://orbitalframeworks.dev/servicios/desarrollo-software-medida/"') &&
+  autoProcesos.includes('<link rel="canonical" href="https://orbitalframeworks.dev/servicios/automatizacion-procesos/"') &&
+  landingB2b.includes('<link rel="canonical" href="https://orbitalframeworks.dev/servicios/landing-pages-b2b/"')
 ))
 check('Service pages link to verified cases', Boolean(
   devSoftware.includes('/casos/checkio/') &&
@@ -157,15 +157,15 @@ check('Pilot article is approved for publication, without false draft banner or 
 check('Pilot article links to verified services and case studies', pilotArticle.includes('/servicios/desarrollo-software-medida/') && pilotArticle.includes('/casos/checkio/'))
 check('Pilot article emits BlogPosting schema and BreadcrumbList', pilotArticle.includes('"@type": "BlogPosting"') && pilotArticle.includes('"@type": "BreadcrumbList"') && pilotArticle.includes('"name": "Orbital Frameworks"'))
 check('RSS feed is valid XML and contains pilot article', feed.includes('<rss version="2.0"') && feed.includes('<title>Orbital Insights | Orbital Frameworks</title>') && feed.includes('/blog/software-a-medida-o-saas-como-decidir/'))
-check('B2B-03 is published with SSR, canonical, indexability and structured data', b2b03Article.includes('Landing page B2B o web corporativa: cuál necesita realmente tu empresa') && !b2b03Article.includes('<div id="root"></div>') && !b2b03Article.includes('BORRADOR EN REVISIÓN EDITORIAL [NO PUBLICABLE]') && b2b03Article.includes('https://orbitalframeworks.qzz.io/blog/landing-page-b2b-tecnica-vs-web-corporativa/') && b2b03Article.includes('"@type": "BlogPosting"') && b2b03Article.includes('"@type": "BreadcrumbList"') && !b2b03Article.includes('noindex'))
+check('B2B-03 is published with SSR, canonical, indexability and structured data', b2b03Article.includes('Landing page B2B o web corporativa: cuál necesita realmente tu empresa') && !b2b03Article.includes('<div id="root"></div>') && !b2b03Article.includes('BORRADOR EN REVISIÓN EDITORIAL [NO PUBLICABLE]') && b2b03Article.includes('https://orbitalframeworks.dev/blog/landing-page-b2b-tecnica-vs-web-corporativa/') && b2b03Article.includes('"@type": "BlogPosting"') && b2b03Article.includes('"@type": "BreadcrumbList"') && !b2b03Article.includes('noindex'))
 check('B2B-03 is discoverable from blog and RSS', blog.includes('landing-page-b2b-tecnica-vs-web-corporativa') && feed.includes('/blog/landing-page-b2b-tecnica-vs-web-corporativa/'))
 
 const notFoundPath = requireFile('404.html')
 requireFile('404/index.html')
 const notFoundHtml = existsSync(notFoundPath) ? readFileSync(notFoundPath, 'utf8') : ''
 check('404 error page is prerendered with noindex', Boolean(notFoundHtml) && notFoundHtml.includes('noindex') && (notFoundHtml.includes('noindex, nofollow') || notFoundHtml.includes('noindex, follow')))
-check('404 error page does not contain homepage canonical', Boolean(notFoundHtml) && !notFoundHtml.includes('<link rel="canonical" href="https://orbitalframeworks.qzz.io/" />'))
-check('404 error page has canonical /404', Boolean(notFoundHtml) && notFoundHtml.includes('<link rel="canonical" href="https://orbitalframeworks.qzz.io/404" />'))
+check('404 error page does not contain homepage canonical', Boolean(notFoundHtml) && !notFoundHtml.includes('<link rel="canonical" href="https://orbitalframeworks.dev/" />'))
+check('404 error page has canonical /404', Boolean(notFoundHtml) && notFoundHtml.includes('<link rel="canonical" href="https://orbitalframeworks.dev/404" />'))
 check('404 error page does not contain contradictory homepage schema', Boolean(notFoundHtml) && !notFoundHtml.includes('"@type": "WebSite"') && !notFoundHtml.includes('"@type": "WebPage"'))
 
 const pedidosDistPath = join(dist, 'pedidos/index.html')
@@ -190,16 +190,16 @@ try {
 }
 
 const structuredTypes = structuredData?.['@graph']?.map((item) => item['@type']) ?? []
-const portfolioList = structuredData?.['@graph']?.find((item) => item['@type'] === 'ItemList' && item['@id'] === 'https://orbitalframeworks.qzz.io/#portfolio')
+const portfolioList = structuredData?.['@graph']?.find((item) => item['@type'] === 'ItemList' && item['@id'] === 'https://orbitalframeworks.dev/#portfolio')
 check('SEO project list follows approved priority', JSON.stringify(portfolioList?.itemListElement?.map((item) => item.name)) === JSON.stringify(['Localisa', 'Wasy', 'Checkio', 'PeruLog Pallets']))
 check('Structured data graph is complete', ['Organization', 'WebSite', 'WebPage', 'ItemList', 'Service', 'Person'].every((type) => structuredTypes.includes(type)), structuredTypes.join(', '))
 check('Identity metadata is explicit', html.includes('<meta name="application-name" content="Orbital Frameworks"') && html.includes('"alternateName": [') && html.includes('Orbital Frameworks Perú'))
 check('Team entities are structured', html.includes('"name": "Angel Reaño"') && html.includes('"name": "Mathias Javier Murillo"'))
 check('About page uses AboutPage schema', about.includes('"@type": "AboutPage"') && about.includes('"mainEntity": {') && about.includes('#organization'))
-check('Structured logo uses published asset', html.includes('https://orbitalframeworks.qzz.io/favicon-192.png') && !html.includes('Logo_favicon.png'))
+check('Structured logo uses published asset', html.includes('https://orbitalframeworks.dev/favicon-192.png') && !html.includes('Logo_favicon.png'))
 
 const orgEntity = structuredData?.['@graph']?.find((item) => item['@type'] === 'Organization')
-check('Organization schema includes contactPoint', Boolean(orgEntity?.contactPoint && orgEntity.contactPoint.length > 0 && orgEntity.contactPoint[0].email === 'contact.orbitalframeworks@gmail.com'))
+check('Organization schema includes contactPoint', Boolean(orgEntity?.contactPoint && orgEntity.contactPoint.length > 0 && orgEntity.contactPoint[0].email === 'contact@orbitalframeworks.dev'))
 check('Organization schema has a country-only PostalAddress', Boolean(
   orgEntity?.address?.['@type'] === 'PostalAddress' &&
   orgEntity.address.addressCountry === 'PE' &&
@@ -231,6 +231,35 @@ check('index.md has substantial content and brand positioning', mdIndexContent.l
 const customHttpPath = join(root, 'customHttp.yml')
 const customHttpContent = existsSync(customHttpPath) ? readFileSync(customHttpPath, 'utf8') : ''
 check('customHttp.yml declares Vary: Accept and markdown content type', customHttpContent.includes('Vary') && customHttpContent.includes('Accept') && customHttpContent.includes('text/markdown'))
+
+const cfHeadersPath = requireFile('_headers')
+const cfHeadersContent = existsSync(cfHeadersPath) ? readFileSync(cfHeadersPath, 'utf8') : ''
+check('Cloudflare Pages _headers declares security headers, Vary: Accept, and markdown content type', Boolean(
+  cfHeadersContent.includes('Strict-Transport-Security: max-age=31536000; includeSubDomains') &&
+  cfHeadersContent.includes('X-Content-Type-Options: nosniff') &&
+  cfHeadersContent.includes('X-Frame-Options: SAMEORIGIN') &&
+  cfHeadersContent.includes('Referrer-Policy: strict-origin-when-cross-origin') &&
+  cfHeadersContent.includes('Permissions-Policy: camera=(), microphone=(), geolocation=()') &&
+  cfHeadersContent.includes('Vary: Accept') &&
+  cfHeadersContent.includes('Content-Type: text/markdown; charset=utf-8') &&
+  cfHeadersContent.includes('/assets/*') &&
+  cfHeadersContent.includes('/llms.txt')
+))
+
+const cfRoutesPath = requireFile('_routes.json')
+let cfRoutes = null
+try {
+  cfRoutes = existsSync(cfRoutesPath) ? JSON.parse(readFileSync(cfRoutesPath, 'utf8')) : null
+} catch {
+  cfRoutes = null
+}
+check('Cloudflare Pages _routes.json is valid and excludes static assets and infra paths', Boolean(
+  cfRoutes?.version === 1 &&
+  Array.isArray(cfRoutes?.include) &&
+  cfRoutes.include.includes('/*') &&
+  Array.isArray(cfRoutes?.exclude) &&
+  ['/assets/*', '/portfolio/*', '/fonts/*', '/mcp', '/mcp/*', '/healthz', '/.well-known/*'].every((p) => cfRoutes.exclude.includes(p))
+))
 
 const assetsDir = join(dist, 'assets')
 const assetFiles = existsSync(assetsDir) ? readdirSync(assetsDir) : []

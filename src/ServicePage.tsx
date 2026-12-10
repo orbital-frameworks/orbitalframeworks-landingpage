@@ -9,7 +9,7 @@ export default function ServicePage({ slug }: { slug: ServiceSlug }) {
     .filter((s) => s !== slug)
     .map((s) => servicesData[s])
 
-  const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=contact.orbitalframeworks%40gmail.com&su=${encodeURIComponent(
+  const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=contact%40orbitalframeworks.dev&su=${encodeURIComponent(
     service.cta.subject,
   )}&body=${encodeURIComponent(service.cta.body)}`
 

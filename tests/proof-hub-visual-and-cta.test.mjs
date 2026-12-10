@@ -26,7 +26,7 @@ test('1. Evidence page prerendered HTML exists and exposes official Gmail compos
 
   const html = readFileSync(evidencePath, 'utf8')
   assert.ok(html.includes('Trabajo que se puede revisar antes de conversar.'), 'Hero heading must be present')
-  assert.ok(html.includes('https://orbitalframeworks.qzz.io/evidencia/'), 'Canonical URL must be present')
+  assert.ok(html.includes('https://orbitalframeworks.dev/evidencia/'), 'Canonical URL must be present')
 
   // Verify primary CTA: direct Gmail compose flow with business parameters
   const ctaMatch = html.match(/<a class="btn btnPrimary" href="([^"]+)" target="_blank" rel="noopener noreferrer">Plantear una situación<\/a>/)
@@ -34,7 +34,7 @@ test('1. Evidence page prerendered HTML exists and exposes official Gmail compos
 
   const ctaUrl = ctaMatch[1]
   assert.ok(ctaUrl.startsWith('https://mail.google.com/mail/?view=cm'), 'CTA must use the Gmail compose flow')
-  assert.ok(ctaUrl.includes('contact.orbitalframeworks%40gmail.com'), 'CTA must preserve official contact email')
+  assert.ok(ctaUrl.includes('contact%40orbitalframeworks.dev'), 'CTA must preserve official contact email')
   assert.ok(ctaUrl.includes('su=Revisar%20una%20situaci%C3%B3n%20-%20Orbital%20Frameworks'), 'CTA must include encoded subject')
   assert.ok(ctaUrl.includes('body='), 'CTA must include structured template body')
 

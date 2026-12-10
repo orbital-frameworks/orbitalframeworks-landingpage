@@ -6,7 +6,7 @@
  * Validates and transforms inbound contact leads captured by Orbital Frameworks
  * landing page into:
  * 1. Immediate Telegram alert payload for Orbital Relay.
- * 2. Notification / copy payload for contact.orbitalframeworks@gmail.com.
+ * 2. Notification / copy payload for contact@orbitalframeworks.dev.
  * 3. Canonical opportunity record for Orbital Leads (acquisition/opportunity-inbox/external/).
  *
  * Supports both programmatic module usage and CLI execution (stdin, file or flags).
@@ -93,8 +93,9 @@ export function transformToOpportunity(sanitized, options = {}) {
       ? 'Empresas y Operación (B2B)'
       : 'Nueva Idea / Producto Digital'
 
+  const siteOrigin = (options.siteOrigin || process.env.ORBITAL_PUBLIC_URL || 'https://orbitalframeworks.dev').replace(/\/$/, '')
   const observedFact = [
-    `Lead voluntario recibido desde ${sanitized.sourcePage} en https://orbitalframeworks.qzz.io.`,
+    `Lead voluntario recibido desde ${sanitized.sourcePage} en ${siteOrigin}.`,
     `Carril de consulta: ${laneLabel}.`,
     `Vía de contacto provista: ${sanitized.contact} (${sanitized.contactType === 'email' ? 'Correo electrónico' : 'WhatsApp / Teléfono'}).`,
     `Resumen o idea expresada: ${sanitized.message || '(Sin detalle adicional registrado)'}.`,
@@ -125,7 +126,7 @@ export function transformToOpportunity(sanitized, options = {}) {
     lane: sanitized.lane,
     detected_at: sanitized.submittedAt,
     freshness_verified_at: sanitized.submittedAt,
-    source_url: `https://orbitalframeworks.qzz.io${sanitized.sourcePage}`,
+    source_url: `${siteOrigin}${sanitized.sourcePage}`,
     observed_fact: observedFact,
     commercial_hypothesis: commercialHypothesis,
     entry_offer: entryOffer,
@@ -134,7 +135,7 @@ export function transformToOpportunity(sanitized, options = {}) {
       {
         kind: routeKind,
         value: sanitized.contact,
-        evidence_url: `https://orbitalframeworks.qzz.io${sanitized.sourcePage}`,
+        evidence_url: `${siteOrigin}${sanitized.sourcePage}`,
       },
     ],
     metadata: {
@@ -164,7 +165,9 @@ export function formatTelegramMessage(sanitized, opportunityId) {
   ].join('\n')
 }
 
-export function formatEmailPayload(sanitized, opportunityId) {
+export function formatEmailPayload(sanitized, opportunityId, options = {}) {
+  const siteOrigin = (options.siteOrigin || process.env.ORBITAL_PUBLIC_URL || 'https://orbitalframeworks.dev').replace(/\/$/, '')
+  const contactEmail = options.contactEmail || process.env.ORBITAL_CONTACT_EMAIL || 'contact@orbitalframeworks.dev'
   const laneLabel =
     sanitized.lane === 'b2b_ops'
       ? 'Empresas y Operación (B2B)'
@@ -178,7 +181,7 @@ export function formatEmailPayload(sanitized, opportunityId) {
     `Carril: ${laneLabel}`,
     `Contacto: ${sanitized.contact} (${sanitized.contactType})`,
     `Detalle / Idea: ${sanitized.message || '(Sin detalle adicional)'}`,
-    `Página de origen: https://orbitalframeworks.qzz.io${sanitized.sourcePage}`,
+    `Página de origen: ${siteOrigin}${sanitized.sourcePage}`,
     `Fecha y hora: ${sanitized.submittedAt}`,
     `Estado inicial: READY_FOR_REVIEW`,
     ``,
@@ -200,7 +203,7 @@ export function formatEmailPayload(sanitized, opportunityId) {
   `
 
   return {
-    to: 'contact.orbitalframeworks@gmail.com',
+    to: contactEmail,
     subject,
     text,
     html,

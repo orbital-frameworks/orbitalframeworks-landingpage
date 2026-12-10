@@ -34,7 +34,7 @@ export interface ContactCapturePanelProps {
   onCopyEmail?: () => Promise<boolean> | boolean
 }
 
-const EMAIL = 'contact.orbitalframeworks@gmail.com'
+const EMAIL = 'contact@orbitalframeworks.dev'
 const enc = encodeURIComponent
 
 const LANE_INFO: Record<LaneId, { tag: string; title: string; desc: string; subj: string; body: string }> = {
@@ -341,7 +341,7 @@ export default function ContactCapturePanel({
       </div>
 
       <footer className="contactGuidanceFooter">
-        <span>Canal voluntario · Sin cookies · contact.orbitalframeworks@gmail.com</span>
+        <span>Canal voluntario · Sin cookies · contact@orbitalframeworks.dev</span>
       </footer>
     </div>
   )

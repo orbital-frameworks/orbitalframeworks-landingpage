@@ -21,21 +21,21 @@ const distDir = resolveDistDir()
 const services = [
   {
     slug: 'desarrollo-software-medida',
-    canonical: 'https://orbitalframeworks.qzz.io/servicios/desarrollo-software-medida/',
+    canonical: 'https://orbitalframeworks.dev/servicios/desarrollo-software-medida/',
     title: 'Desarrollo de software a medida en Perú | Orbital Frameworks',
     expectedCaseUrl: '/casos/checkio/',
     serviceType: 'Desarrollo de software a medida',
   },
   {
     slug: 'automatizacion-procesos',
-    canonical: 'https://orbitalframeworks.qzz.io/servicios/automatizacion-procesos/',
+    canonical: 'https://orbitalframeworks.dev/servicios/automatizacion-procesos/',
     title: 'Automatización de procesos y WhatsApp para empresas | Orbital Frameworks',
     expectedCaseUrl: '/casos/wasy/',
     serviceType: 'Automatización de procesos',
   },
   {
     slug: 'landing-pages-b2b',
-    canonical: 'https://orbitalframeworks.qzz.io/servicios/landing-pages-b2b/',
+    canonical: 'https://orbitalframeworks.dev/servicios/landing-pages-b2b/',
     title: 'Landing pages para empresas B2B en Perú | Orbital Frameworks',
     expectedCaseUrl: '/casos/perulog-pallets/',
     serviceType: 'Landing pages y presencia digital',
@@ -87,7 +87,7 @@ test('4. Service pages emit valid Schema.org JSON-LD Service & Breadcrumbs', () 
     assert.equal(serviceEntity.url, svc.canonical)
     assert.equal(serviceEntity.serviceType, svc.serviceType)
     assert.deepEqual(serviceEntity.areaServed, { '@type': 'Country', name: 'Perú' })
-    assert.deepEqual(serviceEntity.provider, { '@id': 'https://orbitalframeworks.qzz.io/#organization' })
+    assert.deepEqual(serviceEntity.provider, { '@id': 'https://orbitalframeworks.dev/#organization' })
 
     const breadcrumb = jsonLd['@graph'].find((item) => item['@type'] === 'BreadcrumbList')
     assert.ok(breadcrumb, `BreadcrumbList must exist in ${svc.slug}`)
@@ -112,7 +112,7 @@ test('5. Factual guardrails, boundary honesty, and contact channels', () => {
     assert.ok(html.includes(svc.expectedCaseUrl), `Must link to verified proof case ${svc.expectedCaseUrl} in ${svc.slug}`)
 
     // Must have official contact email and no invented phones
-    assert.ok(html.includes('contact.orbitalframeworks@gmail.com'), `Official email missing in ${svc.slug}`)
+    assert.ok(html.includes('contact@orbitalframeworks.dev'), `Official email missing in ${svc.slug}`)
     assert.ok(!html.includes('+51 9'), `Must not contain fake phone numbers in ${svc.slug}`)
   }
 })

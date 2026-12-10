@@ -73,7 +73,7 @@ export default function OAuthAppPage() {
             <h2>Contacto</h2>
             <p>
               Para consultas sobre Orbital Leads Gmail o su uso de Google APIs, escribe a{' '}
-              <a href="mailto:contact.orbitalframeworks@gmail.com">contact.orbitalframeworks@gmail.com</a>.
+              <a href="mailto:contact@orbitalframeworks.dev">contact@orbitalframeworks.dev</a>.
             </p>
           </article>
         </section>
@@ -83,7 +83,7 @@ export default function OAuthAppPage() {
         <a href="/">Home</a>
         <a href="/privacy">Privacy</a>
         <a href="/terms">Terms</a>
-        <a href="mailto:contact.orbitalframeworks@gmail.com">contact.orbitalframeworks@gmail.com</a>
+        <a href="mailto:contact@orbitalframeworks.dev">contact@orbitalframeworks.dev</a>
       </footer>
     </div>
   )

@@ -57,12 +57,12 @@ test('1. Backlog topics and pilot article metadata alignment', () => {
 })
 
 test('2. Deterministic UTM link generation and strict PII rejection', () => {
-  const canonical = 'https://orbitalframeworks.qzz.io/blog/software-a-medida-o-saas-como-decidir/'
+  const canonical = 'https://orbitalframeworks.dev/blog/software-a-medida-o-saas-como-decidir/'
   const utmUrl = generateUtmUrl(canonical, 'pilot_saas_vs_custom')
 
   assert.equal(
     utmUrl,
-    'https://orbitalframeworks.qzz.io/blog/software-a-medida-o-saas-como-decidir/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=pilot_saas_vs_custom',
+    'https://orbitalframeworks.dev/blog/software-a-medida-o-saas-como-decidir/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=pilot_saas_vs_custom',
     'UTM URL must be deterministically formatted',
   )
 
@@ -95,7 +95,7 @@ test('3. Positive Gate Verification on prerendered pilot article HTML', () => {
   const result = validateArticleHtml(html, {
     slug: 'software-a-medida-o-saas-como-decidir',
     expectedTitle: 'Software a medida o SaaS: cómo decidir según el proceso de tu empresa',
-    expectedCanonical: 'https://orbitalframeworks.qzz.io/blog/software-a-medida-o-saas-como-decidir/',
+    expectedCanonical: 'https://orbitalframeworks.dev/blog/software-a-medida-o-saas-como-decidir/',
     sitemapXml,
     httpStatus: 200,
   })
@@ -126,7 +126,7 @@ test('3b. B2B-03 accepts verified PeruLog case and landing-page service links', 
   const result = validateArticleHtml(html, {
     slug,
     expectedTitle: 'Landing page B2B o web corporativa: cuál necesita realmente tu empresa',
-    expectedCanonical: 'https://orbitalframeworks.qzz.io/blog/landing-page-b2b-tecnica-vs-web-corporativa/',
+    expectedCanonical: 'https://orbitalframeworks.dev/blog/landing-page-b2b-tecnica-vs-web-corporativa/',
     sitemapXml: readFileSync(join(root, 'public/sitemap.xml'), 'utf8'),
     httpStatus: 200,
   })
@@ -167,7 +167,7 @@ test('4. Gate Fail-Closed: Draft articles reject publication handoff', async () 
           <p>${'Contenido sustancial '.repeat(200)}</p>
           <a href="/servicios/desarrollo-software-medida/">Servicios</a>
           <a href="/casos/checkio/">Checkio</a>
-          <a href="mailto:contact.orbitalframeworks@gmail.com">Contacto</a>
+          <a href="mailto:contact@orbitalframeworks.dev">Contacto</a>
         </article>
       </body>
     </html>
@@ -282,7 +282,7 @@ test('7. Gate Fail-Closed: Robots noindex directive detection', () => {
           <p>${'Contenido indexable de prueba '.repeat(200)}</p>
           <a href="/servicios/desarrollo-software-medida/">Servicios</a>
           <a href="/casos/checkio/">Checkio</a>
-          <a href="mailto:contact.orbitalframeworks@gmail.com">Contacto</a>
+          <a href="mailto:contact@orbitalframeworks.dev">Contacto</a>
         </article>
       </body>
     </html>
@@ -317,7 +317,7 @@ test('8. Gate Fail-Closed: Factual integrity (No fake phone numbers or false ROI
           <p>${'Párrafo de relleno '.repeat(200)}</p>
           <a href="/servicios/desarrollo-software-medida/">Servicios</a>
           <a href="/casos/checkio/">Checkio</a>
-          <a href="mailto:contact.orbitalframeworks@gmail.com">Contacto</a>
+          <a href="mailto:contact@orbitalframeworks.dev">Contacto</a>
         </article>
       </body>
     </html>
@@ -442,7 +442,7 @@ test('10. Manifest and Duplicate Policy: preserves historic post and blocks dupl
 
 test('11. LinkedIn Handoff Pack Generator: produces verified, zero-token markdown review package', () => {
   const utmUrl =
-    'https://orbitalframeworks.qzz.io/blog/software-a-medida-o-saas-como-decidir/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=pilot_saas_vs_custom'
+    'https://orbitalframeworks.dev/blog/software-a-medida-o-saas-como-decidir/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=pilot_saas_vs_custom'
 
   const pack = generateLinkedInPack({
     slug: 'software-a-medida-o-saas-como-decidir',
@@ -463,13 +463,13 @@ test('11. LinkedIn Handoff Pack Generator: produces verified, zero-token markdow
   assert.ok(pack.includes('urn:li:share:7516883410074836992'), 'Must cite historic LinkedIn post preservation')
   assert.ok(pack.includes('Google Consent Mode v2'), 'Must mention Consent Mode v2')
   assert.ok(pack.includes('article_to_service'), 'Must mention article_to_service event')
-  assert.ok(pack.includes('contact.orbitalframeworks@gmail.com'), 'Must mention official contact email')
+  assert.ok(pack.includes('contact@orbitalframeworks.dev'), 'Must mention official contact email')
   assert.ok(!pack.includes('generate_lead en el navegador'), 'Must forbid browser-side generate_lead')
 })
 
 test('12. B2B-02 LinkedIn Pack Generator: produces verified pack with approved copy', () => {
   const utmUrl =
-    'https://orbitalframeworks.qzz.io/blog/automatizacion-procesos-vs-excel-riesgo-operativo/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=camp_excel_vs_automation'
+    'https://orbitalframeworks.dev/blog/automatizacion-procesos-vs-excel-riesgo-operativo/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=camp_excel_vs_automation'
 
   const pack = generateLinkedInPack({
     slug: 'automatizacion-procesos-vs-excel-riesgo-operativo',

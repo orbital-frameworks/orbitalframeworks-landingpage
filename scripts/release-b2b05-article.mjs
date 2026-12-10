@@ -164,7 +164,7 @@ function prepareReleaseFiles(){
     '      <link>'+canonical+'</link>\n      <guid isPermaLink="true">'+canonical+'</guid>\n'+
     '      <pubDate>Tue, 27 Oct 2026 16:00:00 GMT</pubDate>\n'+
     '      <description>Cómo estructurar y conectar pedidos recibidos por WhatsApp con ventas, inventario y operaciones.</description>\n'+
-    '      <author>contact.orbitalframeworks@gmail.com (Orbital Frameworks)</author>\n    </item>\n'
+    '      <author>contact@orbitalframeworks.dev (Orbital Frameworks)</author>\n    </item>\n'
   let updated=rss.replace('    <item>',item+'    <item>').replace(/<lastBuildDate>[^<]*<\/lastBuildDate>/,
     '<lastBuildDate>Tue, 27 Oct 2026 16:00:00 GMT</lastBuildDate>')
   if(updated===rss)throw Error('RSS_INSERT_FAILED')

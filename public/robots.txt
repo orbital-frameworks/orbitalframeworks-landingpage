@@ -4,4 +4,4 @@ Allow: /
 User-agent: OAI-SearchBot
 Allow: /
 
-Sitemap: https://orbitalframeworks.qzz.io/sitemap.xml
+Sitemap: https://orbitalframeworks.dev/sitemap.xml

@@ -67,7 +67,7 @@ const proofItems = [
   },
 ]
 
-const evidenceEmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=contact.orbitalframeworks%40gmail.com&su=${encodeURIComponent('Revisar una situación - Orbital Frameworks')}&body=${encodeURIComponent('Hola, equipo de Orbital Frameworks.\n\nEmpresa / actividad:\nSituación o proceso a revisar:\nObjetivo o resultado esperado:\n\nGracias.')}`
+const evidenceEmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=contact%40orbitalframeworks.dev&su=${encodeURIComponent('Revisar una situación - Orbital Frameworks')}&body=${encodeURIComponent('Hola, equipo de Orbital Frameworks.\n\nEmpresa / actividad:\nSituación o proceso a revisar:\nObjetivo o resultado esperado:\n\nGracias.')}`
 
 export default function ProofHubPage() {
   return (

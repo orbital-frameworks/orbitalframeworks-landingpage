@@ -3,7 +3,7 @@ import './LegalPage.css'
 
 type LegalPageKind = 'privacy' | 'terms'
 
-const CONTACT_EMAIL = 'contact.orbitalframeworks@gmail.com'
+const CONTACT_EMAIL = 'contact@orbitalframeworks.dev'
 
 function LegalHeader() {
   return (
