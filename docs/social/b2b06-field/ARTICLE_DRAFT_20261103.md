@@ -48,7 +48,7 @@ Es un **escenario conceptual**, no una descripción de resultados obtenidos en u
 
 ## 6. Una referencia funcional: Checkio
 
-El caso público [Checkio](https://orbitalframeworks.qzz.io/casos/checkio/) presenta una plataforma en fase beta para gestión de personal y asistencia. Su alcance documentado incluye marcaciones de entrada y salida, historial, ubicación asociada a registros, gestión de colaboradores, incidencias, solicitudes de corrección y experiencias separadas para colaborador y administración.
+El caso público [Checkio](https://orbitalframeworks.dev/casos/checkio/) presenta una plataforma en fase beta para gestión de personal y asistencia. Su alcance documentado incluye marcaciones de entrada y salida, historial, ubicación asociada a registros, gestión de colaboradores, incidencias, solicitudes de corrección y experiencias separadas para colaborador y administración.
 
 Checkio es una referencia de **alcance funcional verificable**. No es evidencia de ahorros, adopción, reducción de ausencias ni cumplimiento normativo de una operación específica. Su ejemplo sirve para observar por qué registro, revisión y contexto son partes distintas del diseño de un sistema.
 
@@ -58,4 +58,4 @@ Antes de implementar tecnología, responde tres preguntas: **¿qué dato se regi
 
 Si esas respuestas no están definidas, la digitalización puede trasladar las mismas dudas a una pantalla nueva. En cambio, cuando el proceso está claro, es más fácil decidir si conviene ajustar una rutina, crear un registro compartido o construir una solución especializada.
 
-En Orbital Frameworks podemos revisar un caso operativo concreto y evaluar cuál es el siguiente paso razonable. **Contacto:** contact.orbitalframeworks@gmail.com. También puedes consultar nuestro servicio de [desarrollo de software a medida](https://orbitalframeworks.qzz.io/servicios/desarrollo-software-medida/).
+En Orbital Frameworks podemos revisar un caso operativo concreto y evaluar cuál es el siguiente paso razonable. **Contacto:** contact@orbitalframeworks.dev. También puedes consultar nuestro servicio de [desarrollo de software a medida](https://orbitalframeworks.dev/servicios/desarrollo-software-medida/).

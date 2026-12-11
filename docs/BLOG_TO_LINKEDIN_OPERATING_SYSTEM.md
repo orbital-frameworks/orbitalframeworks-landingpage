@@ -9,9 +9,9 @@ classification: INTERNAL_OPERATING_MANUAL
 status: ACTIVE
 write_scope: docs/
 target_channels:
-  - blog: "https://orbitalframeworks.qzz.io/blog/"
+  - blog: "https://orbitalframeworks.dev/blog/"
   - social: "LinkedIn Orgánico (Empresa y Socios)"
-official_contact: "contact.orbitalframeworks@gmail.com"
+official_contact: "contact@orbitalframeworks.dev"
 lead_policy: "Intent-only (Zero client-side generate_lead)"
 factuality_policy: "Zero hallucinations / Strict local verifiable evidence"
 ```
@@ -62,7 +62,7 @@ El sistema operativo editorial de **Orbital Frameworks** articula un recorrido c
    • Canales: `mailto:`, redacción de Gmail o copia de dirección oficial al portapapeles
                     │
                     ▼
-[Bandeja Oficial: contact.orbitalframeworks@gmail.com]
+[Bandeja Oficial: contact@orbitalframeworks.dev]
    • Recepción humana del correo con requerimiento operativo.
    • ÚNICA evidencia aceptada de lead calificado real.
 ```
@@ -120,7 +120,9 @@ Para evitar la publicación de enlaces rotos, páginas en borrador o metadatos i
 - **Hecho técnico objetivo**: La ventana de 2 a 4 horas responde estrictamente a factores de infraestructura:
   - Generación de la previsualización del Open Graph (`og:image`, `og:title`) en la infraestructura de LinkedIn (LinkedIn Scraping Bot). Si la página no responde HTTP 200 inmediato con cabeceras `image/png` o `image/webp` optimizadas, LinkedIn almacena un caché vacío de la tarjeta (*card*) durante semanas.
   - Verificación humana y técnica de que la landing page y el formulario/mailto responden con cero errores de consola.
-  - No se realizan afirmaciones esotéricas sobre "trucos de algoritmo" ni se recurre a colocar enlaces en el primer comentario (lo cual degrada la experiencia de usuario y reduce la trazabilidad de UTMs).
+- **Estándar vigente (Actualización 12/11/2026 — Optimización de Alcance y Conversión B2B):**
+  - El cuerpo del post de LinkedIn (`copyText`) **NO debe contener enlaces externos** (`https://...`), para evitar penalización de alcance orgánico en el feed. Las 2 primeras líneas deben atacar el dolor comercial u operativo antes de mencionar software.
+  - El enlace UTM oficial se publica **inmediatamente después en el primer comentario** (`firstCommentText` + `firstCommentSha256` en `linkedin.json` y `CALENDAR_STATE.json`), ejecutado **exclusivamente desde la página de empresa Orbital Frameworks** (`company_id: 134014070` vía `?actorCompanyId=134014070` en `linkedin-unified-api.mjs`), nunca desde la cuenta personal del fundador.
 
 ---
 
@@ -138,7 +140,7 @@ Antes de autorizar cualquier post para LinkedIn, se ejecuta una verificación t�
 ├── 4. Presencia de marcado prerenderizado:
 │      ├── Tag <h1 class="blogPostTitle"> coincide con el título del artículo
 │      └── NO es una plantilla SPA en blanco esperando hidratación de cliente
-├── 5. Tag <link rel="canonical" href="https://orbitalframeworks.qzz.io/blog/[slug]/"> exacto
+├── 5. Tag <link rel="canonical" href="https://orbitalframeworks.dev/blog/[slug]/"> exacto
 ├── 6. Metatags Open Graph completos:
 │      ├── og:title no vacío
 │      ├── og:description conciso
@@ -146,7 +148,7 @@ Antes de autorizar cualquier post para LinkedIn, se ejecuta una verificación t�
 │      └── og:image apunta a asset absoluto existente (HTTP 200)
 ├── 7. Ausencia de directiva noindex (<meta name="robots" content="noindex"> ausente)
 ├── 8. Enlaces internos hacia /servicios/ y /casos/ presentes y válidos en el DOM
-├── 9. Bloque CTA presente con mailto estructurado hacia contact.orbitalframeworks@gmail.com
+├── 9. Bloque CTA presente con mailto estructurado hacia contact@orbitalframeworks.dev
 └── 10. URL de campaña UTM única y sanitizada (sin caracteres de escape erróneos)
 ```
 
@@ -171,7 +173,7 @@ Antes de autorizar cualquier post para LinkedIn, se ejecuta una verificación t�
   - Un único `<h1>` en la vista que contiene el título principal.
   - `<h2>` numerados para las secciones principales.
   - `<h3>` para subtemas, tablas o bloques de diagnóstico.
-- [ ] **URL Canonical**: Formato absoluto con trailing slash: `https://orbitalframeworks.qzz.io/blog/[slug]/`.
+- [ ] **URL Canonical**: Formato absoluto con trailing slash: `https://orbitalframeworks.dev/blog/[slug]/`.
 - [ ] **Prerenderizado e Inclusión en Sitemap**:
   - Compilación verificada mediante `npm run build`.
   - Inclusión automática en `dist/blog/[slug]/index.html` con HTML legible sin JavaScript.
@@ -194,7 +196,7 @@ Antes de autorizar cualquier post para LinkedIn, se ejecuta una verificación t�
 - [ ] **Enlaces a casos de estudio**: Al menos 1 o 2 enlaces hacia casos reales del portafolio.
 - [ ] **Tarjeta de llamada a la acción (CTA) al pie**:
   - Titular claro y no agresivo (ej. *"¿Tu empresa evalúa sistematizar un flujo operativo?"*).
-  - Enlace directo `mailto:contact.orbitalframeworks@gmail.com` con `subject` y `body` predefinidos que inviten a describir el problema del negocio.
+  - Enlace directo `mailto:contact@orbitalframeworks.dev` con `subject` y `body` predefinidos que inviten a describir el problema del negocio.
   - Canal alternativo: Redacción de Gmail web y botón accesible para copiar la dirección al portapapeles.
 
 ### 5.5 Checklist de Analítica GA4 y Privacidad Consent-Aware
@@ -229,5 +231,5 @@ Cada 30 días, el equipo técnico y editorial debe ejecutar una auditoría integ
 3. **Auditoría de Conversión y Salud de Medición (GA4)**:
    - Ratio de lectura profunda y navegación de artículo hacia páginas de servicio (`article_to_service` / sesiones de blog).
    - Ratio de intención de contacto (`contact_intent` / sesiones totales).
-   - Comparación estricta entre número de eventos `contact_intent` y correos reales entrantes en `contact.orbitalframeworks@gmail.com`.
+   - Comparación estricta entre número de eventos `contact_intent` y correos reales entrantes en `contact@orbitalframeworks.dev`.
    - Detección de posibles anomalías de red o peticiones rechazadas por el colector.

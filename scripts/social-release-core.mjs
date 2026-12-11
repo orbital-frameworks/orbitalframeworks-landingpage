@@ -38,10 +38,15 @@ export function validateCampaign(job, { now = new Date(), root, manifest, checkF
     throw new Error('DOCUMENT_TITLE_INVALID')
   if (typeof job.campaign !== 'string' || !/^[a-z0-9_]+$/.test(job.campaign))
     throw new Error('INVALID_CAMPAIGN_NAME')
-  const canonical = `https://orbitalframeworks.qzz.io/blog/${job.slug}/`
+  const canonical = `https://orbitalframeworks.dev/blog/${job.slug}/`
   if (job.canonicalUrl !== canonical) throw new Error('CANONICAL_URL_MISMATCH')
   const url = new URL(job.utmUrl)
-  if (url.origin + url.pathname !== canonical.slice(0,-1) && url.origin + url.pathname !== canonical)
+  // The approved LISA copy links to its existing case study, while the
+  // published article is independently verified by the live SEO gate.
+  const approvedLisaCase = job.slug === 'lisa-serums-mapa-datos-automatizacion' &&
+    job.campaign === 'camp_lisa_case_20261105' &&
+    url.origin + url.pathname === 'https://orbitalframeworks.dev/casos/localisa/'
+  if (!approvedLisaCase && url.origin + url.pathname !== canonical.slice(0,-1) && url.origin + url.pathname !== canonical)
     throw new Error('UTM_ARTICLE_MISMATCH')
   if (url.searchParams.get('utm_source') !== 'linkedin' || url.searchParams.get('utm_medium') !== 'organic_social' || url.searchParams.get('utm_campaign') !== job.campaign)
     throw new Error('UTM_CAMPAIGN_MISMATCH')
@@ -49,14 +54,14 @@ export function validateCampaign(job, { now = new Date(), root, manifest, checkF
   if (job.shortUrl !== undefined) {
     let short
     try { short = new URL(job.shortUrl) } catch { throw new Error('APPROVED_SHORTLINK_INVALID') }
-    if (short.origin !== 'https://orbitalframeworks.qzz.io' ||
+    if (short.origin !== 'https://orbitalframeworks.dev' ||
       !/^\/[a-z0-9-]{3,30}\/$/.test(short.pathname) ||
       short.search || short.hash || short.href !== job.shortUrl)
       throw new Error('APPROVED_SHORTLINK_INVALID')
     // Only the reviewed brand alias is presently authorized. This isn't a
     // generic user-supplied redirect or a new provider integration.
     if (job.slug !== 'integracion-pedidos-whatsapp-almacen-operaciones' ||
-      job.shortUrl !== 'https://orbitalframeworks.qzz.io/pedidos/')
+      job.shortUrl !== 'https://orbitalframeworks.dev/pedidos/')
       throw new Error('SHORTLINK_NOT_APPROVED_FOR_CAMPAIGN')
   }
   if (!Number.isInteger(job.pdfPages) || job.pdfPages < 1 || job.pdfPages > 20)

@@ -19,9 +19,9 @@ const PDF='docs/social/b2b05/v3/orbital-b2b05-carousel-v3.pdf'
 const COPY='docs/social/b2b05/v3/linkedin-copy-approved.txt'
 const SHORT_SOURCE='docs/social/b2b05/v3/redirect-pedidos.html'
 const SHORT_PUBLIC='public/pedidos/index.html'
-const shortUrl='https://orbitalframeworks.qzz.io/pedidos/'
+const shortUrl='https://orbitalframeworks.dev/pedidos/'
 const ARTICLE='docs/social/b2b05/v1/article.md'
-const canonical='https://orbitalframeworks.qzz.io/blog/'+SLUG+'/'
+const canonical='https://orbitalframeworks.dev/blog/'+SLUG+'/'
 const utm=canonical+'?utm_source=linkedin&utm_medium=organic_social&utm_campaign='+CAMPAIGN
 const approved={
   article:'d727b141071da46d9f7cbf5f727746164bb60db746ef0cd0b1f1a86470be075f',
@@ -177,8 +177,8 @@ function prepareReleaseFiles(){
 async function verifyPublic(){
   const timeout=AbortSignal.timeout(17000)
   const [page,sitemap,rss]=await Promise.all([
-    fetch(canonical,{signal:timeout}),fetch('https://orbitalframeworks.qzz.io/sitemap.xml',{signal:timeout}),
-    fetch('https://orbitalframeworks.qzz.io/feed.xml',{signal:timeout})
+    fetch(canonical,{signal:timeout}),fetch('https://orbitalframeworks.dev/sitemap.xml',{signal:timeout}),
+    fetch('https://orbitalframeworks.dev/feed.xml',{signal:timeout})
   ])
   if(!page.ok||!sitemap.ok||!rss.ok)throw Error('B2B05_PUBLIC_RESPONSE_NOT_OK')
   const [html,xml,feed]=await Promise.all([page.text(),sitemap.text(),rss.text()])

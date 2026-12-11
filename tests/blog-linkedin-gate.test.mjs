@@ -154,10 +154,10 @@ test('4. Gate Fail-Closed: Draft articles reject publication handoff', async () 
     <html>
       <head>
         <title>Test</title>
-        <link rel="canonical" href="https://orbitalframeworks.qzz.io/blog/test/">
+        <link rel="canonical" href="https://orbitalframeworks.dev/blog/test/">
         <meta property="og:title" content="Test">
         <meta property="og:description" content="Test description for evaluating draft detection">
-        <meta property="og:url" content="https://orbitalframeworks.qzz.io/blog/test/">
+        <meta property="og:url" content="https://orbitalframeworks.dev/blog/test/">
         <meta property="og:type" content="article">
       </head>
       <body>
@@ -176,7 +176,7 @@ test('4. Gate Fail-Closed: Draft articles reject publication handoff', async () 
   const draftHtmlResult = validateArticleHtml(mockDraftHtml, {
     slug: 'test',
     expectedTitle: 'Test Article Title',
-    expectedCanonical: 'https://orbitalframeworks.qzz.io/blog/test/',
+    expectedCanonical: 'https://orbitalframeworks.dev/blog/test/',
     httpStatus: 200,
   })
 
@@ -237,10 +237,10 @@ test('6. Gate Fail-Closed: Blank SPA shell fallback detection', () => {
     <html lang="es">
       <head>
         <title>Orbital Frameworks</title>
-        <link rel="canonical" href="https://orbitalframeworks.qzz.io/blog/software-a-medida-o-saas-como-decidir/">
+        <link rel="canonical" href="https://orbitalframeworks.dev/blog/software-a-medida-o-saas-como-decidir/">
         <meta property="og:title" content="Software a medida o SaaS">
         <meta property="og:description" content="Criterios técnicos para evaluar cuándo adoptar SaaS">
-        <meta property="og:url" content="https://orbitalframeworks.qzz.io/blog/software-a-medida-o-saas-como-decidir/">
+        <meta property="og:url" content="https://orbitalframeworks.dev/blog/software-a-medida-o-saas-como-decidir/">
         <meta property="og:type" content="article">
       </head>
       <body>
@@ -269,11 +269,11 @@ test('7. Gate Fail-Closed: Robots noindex directive detection', () => {
     <html>
       <head>
         <title>Software a medida o SaaS: cómo decidir según el proceso de tu empresa</title>
-        <link rel="canonical" href="https://orbitalframeworks.qzz.io/blog/software-a-medida-o-saas-como-decidir/">
+        <link rel="canonical" href="https://orbitalframeworks.dev/blog/software-a-medida-o-saas-como-decidir/">
         <meta name="robots" content="noindex, nofollow" />
         <meta property="og:title" content="Software a medida o SaaS">
         <meta property="og:description" content="Criterios técnicos para evaluar cuándo adoptar SaaS">
-        <meta property="og:url" content="https://orbitalframeworks.qzz.io/blog/software-a-medida-o-saas-como-decidir/">
+        <meta property="og:url" content="https://orbitalframeworks.dev/blog/software-a-medida-o-saas-como-decidir/">
         <meta property="og:type" content="article">
       </head>
       <body>
@@ -304,10 +304,10 @@ test('8. Gate Fail-Closed: Factual integrity (No fake phone numbers or false ROI
     <html>
       <head>
         <title>Software a medida o SaaS</title>
-        <link rel="canonical" href="https://orbitalframeworks.qzz.io/blog/software-a-medida-o-saas-como-decidir/">
+        <link rel="canonical" href="https://orbitalframeworks.dev/blog/software-a-medida-o-saas-como-decidir/">
         <meta property="og:title" content="Software a medida o SaaS">
         <meta property="og:description" content="Criterios técnicos para evaluar cuándo adoptar SaaS">
-        <meta property="og:url" content="https://orbitalframeworks.qzz.io/blog/software-a-medida-o-saas-como-decidir/">
+        <meta property="og:url" content="https://orbitalframeworks.dev/blog/software-a-medida-o-saas-como-decidir/">
         <meta property="og:type" content="article">
       </head>
       <body>

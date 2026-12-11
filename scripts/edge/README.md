@@ -2,7 +2,7 @@
 
 ## 1. Arquitectura de Hosting y Capa Edge (Cloudflare Pages)
 
-Orbital Frameworks migra de AWS Amplify (`orbitalframeworks.qzz.io`) a **Cloudflare Pages** bajo el dominio canónico `https://orbitalframeworks.dev/` (conservando `amplify.yml` y `customHttp.yml` intactos hasta completar el cutover DNS).
+Orbital Frameworks migra de AWS Amplify (`orbitalframeworks.dev`) a **Cloudflare Pages** bajo el dominio canónico `https://orbitalframeworks.dev/` (conservando `amplify.yml` y `customHttp.yml` intactos hasta completar el cutover DNS).
 
 - **Headers estáticos (`public/_headers` -> `dist/_headers`)**: mantiene paridad completa de seguridad (`HSTS`, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`), `Cache-Control`, `Vary: Accept` y `Content-Type` (`text/markdown; charset=utf-8` para `/*.md`, `text/plain; charset=utf-8` para `/llms.txt`, `application/rss+xml; charset=utf-8` para `/feed.xml`).
 - **Exclusión de invocaciones (`public/_routes.json` -> `dist/_routes.json`)**: sirve assets estáticos (`/assets/*`, `/portfolio/*`, `/fonts/*`, favicons, `robots.txt`, `sitemap.xml`, `llms.txt`, `feed.xml`, `index.md`, `404.md`) y rutas de infraestructura (`/mcp/*`, `/healthz/*`, `/.well-known/*`) directamente sin consumir invocaciones de Pages Functions.

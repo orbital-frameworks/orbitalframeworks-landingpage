@@ -7,7 +7,7 @@ import { sha256, JOB_SCHEMA, COMPANY_ID, validateCampaign, nextReleaseAction } f
 
 const now = new Date('2026-10-23T15:10:00.000Z')
 const slug = 'prueba-de-publicacion-autorizada'
-const url = `https://orbitalframeworks.qzz.io/blog/${slug}/`
+const url = `https://orbitalframeworks.dev/blog/${slug}/`
 const utm = `${url}?utm_source=linkedin&utm_medium=organic_social&utm_campaign=camp_publication_test`
 const make = () => {
   const root = mkdtempSync(join(tmpdir(), 'orbital-social-release-'))

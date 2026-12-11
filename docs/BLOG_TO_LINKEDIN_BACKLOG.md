@@ -10,7 +10,7 @@ status: ACTIVE
 write_scope: docs/
 cadence: "2 artículos técnicos por semana (sostenible a 4 semanas)"
 distribution_gate: "docs/BLOG_TO_LINKEDIN_OPERATING_SYSTEM.md"
-official_contact: "contact.orbitalframeworks@gmail.com"
+official_contact: "contact@orbitalframeworks.dev"
 ```
 
 ---
@@ -40,7 +40,7 @@ Cada artículo en estado `DRAFT_NO_PUBLICABLE` requiere que el equipo o propieta
 
 ### Tema B2B-01 (Piloto Activo en Producción)
 - **Título**: Software a medida o SaaS: cómo decidir según el proceso de tu empresa
-- **Ruta y Canonical**: `https://orbitalframeworks.qzz.io/blog/software-a-medida-o-saas-como-decidir/`
+- **Ruta y Canonical**: `https://orbitalframeworks.dev/blog/software-a-medida-o-saas-como-decidir/`
 - **Intención de Búsqueda**: Directores evaluando si contratar un ERP/CRM comercial o desarrollar un sistema a medida para su flujo clave.
 - **Problema de Negocio**: Tarifas por usuario en dólares que escalan agresivamente y plataformas rígidas que deforman el flujo de trabajo operativo.
 - **Servicios Conectados**: `/servicios/desarrollo-software-medida/`, `/servicios/automatizacion-procesos/`.
@@ -53,7 +53,7 @@ Cada artículo en estado `DRAFT_NO_PUBLICABLE` requiere que el equipo o propieta
 
 ### Tema B2B-02
 - **Título**: Automatización de procesos vs hojas de cálculo: cuándo Excel se convierte en un riesgo operativo
-- **Ruta y Canonical**: `https://orbitalframeworks.qzz.io/blog/automatizacion-procesos-vs-excel-riesgo-operativo/`
+- **Ruta y Canonical**: `https://orbitalframeworks.dev/blog/automatizacion-procesos-vs-excel-riesgo-operativo/`
 - **Intención de Búsqueda**: Empresas donde la operación depende de múltiples libros de Excel compartidos por correo o carpetas locales, sufriendo desfases de inventario y errores de digitación.
 - **Problema de Negocio**: Falta de auditoría de cambios, fórmulas corrompidas por error humano y cuellos de botella en la consolidación manual de información.
 - **Servicios Conectados**: `/servicios/automatizacion-procesos/`, `/servicios/desarrollo-software-medida/`.
@@ -195,16 +195,16 @@ A continuación se documenta el comportamiento determinista del Gate Editorial c
 ### 4.1 Caso Positivo: Artículo Piloto en Producción
 - **Entrada al Gate**:
   - Slug: `software-a-medida-o-saas-como-decidir`
-  - URL Objetivo: `https://orbitalframeworks.qzz.io/blog/software-a-medida-o-saas-como-decidir/`
+  - URL Objetivo: `https://orbitalframeworks.dev/blog/software-a-medida-o-saas-como-decidir/`
   - Campaña UTM: `utm_source=linkedin&utm_medium=organic_social&utm_campaign=pilot_saas_vs_custom`
 - **Resultados de las Comprobaciones**:
   1. `HTTP Status`: `200 OK` (Recibido cabecera `content-type: text/html; charset=utf-8`).
   2. `Prerender H1`: Contiene `<h1 class="blogPostTitle">Software a medida o SaaS: cómo decidir según el proceso de tu empresa</h1>`.
-  3. `Canonical`: `<link rel="canonical" href="https://orbitalframeworks.qzz.io/blog/software-a-medida-o-saas-como-decidir/">` verificado.
+  3. `Canonical`: `<link rel="canonical" href="https://orbitalframeworks.dev/blog/software-a-medida-o-saas-como-decidir/">` verificado.
   4. `Open Graph Tags`: `og:title`, `og:description`, `og:url` coinciden con la canonical.
   5. `Directiva Robots`: No existe `<meta name="robots" content="noindex">`.
   6. `Enlaces de Servicio`: Presentes `/servicios/desarrollo-software-medida/` y `/servicios/automatizacion-procesos/`.
-  7. `CTA Contacto`: Enlace `mailto:contact.orbitalframeworks@gmail.com` presente en el DOM.
+  7. `CTA Contacto`: Enlace `mailto:contact@orbitalframeworks.dev` presente en el DOM.
 - **Dictamen del Gate**: **`PASS`**
 - **Estado de LinkedIn**: `LISTO_PARA_DISTRIBUCION_EXTERNA`. Paquete documentado en `docs/linkedin-pilot-handoff-2026-10-17.md`.
 
@@ -213,7 +213,7 @@ A continuación se documenta el comportamiento determinista del Gate Editorial c
 ### 4.2 Caso Negativo A: Artículo en Borrador (`DRAFT_NO_PUBLICABLE`)
 - **Entrada al Gate**:
   - Slug: `automatizacion-procesos-vs-excel-riesgo-operativo`
-  - URL Objetivo: `https://orbitalframeworks.qzz.io/blog/automatizacion-procesos-vs-excel-riesgo-operativo/`
+  - URL Objetivo: `https://orbitalframeworks.dev/blog/automatizacion-procesos-vs-excel-riesgo-operativo/`
 - **Resultados de las Comprobaciones**:
   1. `Inspección de Estado`: En `src/blogData.ts`, el estado es `DRAFT_NO_PUBLICABLE`.
   2. `Directiva Robots`: El prerender inyecta `<meta name="robots" content="noindex, nofollow">` y banner de borrador.
@@ -228,7 +228,7 @@ A continuación se documenta el comportamiento determinista del Gate Editorial c
 
 ### 4.3 Caso Negativo B: URL Inexistente o Caída del Servidor (HTTP 404 / 52x)
 - **Entrada al Gate**:
-  - URL Objetivo: `https://orbitalframeworks.qzz.io/blog/ruta-no-desplegada/`
+  - URL Objetivo: `https://orbitalframeworks.dev/blog/ruta-no-desplegada/`
 - **Resultados de las Comprobaciones**:
   1. `HTTP Status`: `404 Not Found` (o `521 Web Server Is Down`).
 - **Dictamen del Gate**: **`FAIL (BLOQUEADO_POR_GATE)`**
@@ -240,7 +240,7 @@ A continuación se documenta el comportamiento determinista del Gate Editorial c
 
 ### 4.4 Caso Negativo C: Parámetros UTM Corruptos o con Datos Personales (PII)
 - **Entrada al Gate**:
-  - URL Objetivo: `https://orbitalframeworks.qzz.io/blog/software-a-medida-o-saas-como-decidir/?utm_source=linkedin&email=gerente@empresa.com`
+  - URL Objetivo: `https://orbitalframeworks.dev/blog/software-a-medida-o-saas-como-decidir/?utm_source=linkedin&email=gerente@empresa.com`
 - **Resultados de las Comprobaciones**:
   1. `Sanitización de URL`: Se detecta parámetro sensible `email` en la query string.
 - **Dictamen del Gate**: **`FAIL (RECHAZADO_POR_POLITICA_PII)`**

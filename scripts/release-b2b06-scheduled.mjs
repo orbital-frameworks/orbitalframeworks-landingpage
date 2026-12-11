@@ -13,7 +13,7 @@ const PRIVATE='/srv/orbital/runtimes/private/social-release'
 const RELAY='/srv/orbital/workspaces/orbital-operations/tools/orbital-relay/scripts/relayctl.mjs'
 const ENV='/srv/orbital/secrets/private/orbital-relay.env'
 const SLUG='digitalizacion-asistencia-personal-campo-trazabilidad'
-const CANONICAL='https://orbitalframeworks.qzz.io/blog/'+SLUG+'/'
+const CANONICAL='https://orbitalframeworks.dev/blog/'+SLUG+'/'
 const PDF='docs/social/b2b06-field/v3/orbital-attendance-carousel-v3.pdf'
 const COPY='docs/social/b2b06-field/LINKEDIN_COPY_DRAFT_20261103.txt'
 const ARTICLE='docs/social/b2b06-field/ARTICLE_DRAFT_20261103.md'
@@ -98,8 +98,8 @@ function handleFault(stage,error){
 async function verifyPublic(){
   const ctrl=AbortSignal.timeout(18000)
   const res=await Promise.all([fetch(CANONICAL,{signal:ctrl}),
-    fetch('https://orbitalframeworks.qzz.io/sitemap.xml',{signal:ctrl}),
-    fetch('https://orbitalframeworks.qzz.io/feed.xml',{signal:ctrl})])
+    fetch('https://orbitalframeworks.dev/sitemap.xml',{signal:ctrl}),
+    fetch('https://orbitalframeworks.dev/feed.xml',{signal:ctrl})])
   if(res.some(x=>!x.ok))return false
   const [html,sitemap,feed]=await Promise.all(res.map(x=>x.text()))
   return html.includes('<h1')&&html.includes('Control de asistencia')&&

@@ -72,7 +72,7 @@ El pipeline de AWS Amplify y GitHub Pages ejecuta las pruebas después del build
 
 El dominio público configurado actualmente es:
 
-- `https://orbitalframeworks.qzz.io/`
+- `https://orbitalframeworks.dev/`
 
 La publicación del artefacto no garantiza por sí sola que las capas CDN externas hayan invalidado una versión anterior. Después de cada despliegue debe verificarse el contenido, `last-modified`, `age`, sitemap y assets directamente en el dominio público.
 

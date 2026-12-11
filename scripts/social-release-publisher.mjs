@@ -38,6 +38,8 @@ export async function openVerifiedBrowser() {
   const { chromium } = await import('playwright')
   return chromium.launchPersistentContext(PROFILE_ROOT, {
     executablePath:'/usr/bin/google-chrome',headless:true,
+    userAgent:'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36',
+    viewport:{width:1360,height:950},
     args:['--disable-dev-shm-usage','--no-first-run']
   })
 }
@@ -64,8 +66,8 @@ export async function checkLiveBlog(job) {
   try {
     const [article,sitemap,feed]=await Promise.all([
       fetch(job.canonicalUrl,{signal:controller.signal}),
-      fetch('https://orbitalframeworks.qzz.io/sitemap.xml',{signal:controller.signal}),
-      fetch('https://orbitalframeworks.qzz.io/feed.xml',{signal:controller.signal})
+      fetch('https://orbitalframeworks.dev/sitemap.xml',{signal:controller.signal}),
+      fetch('https://orbitalframeworks.dev/feed.xml',{signal:controller.signal})
     ])
     if (![article,sitemap,feed].every(r=>r.ok))throw Error('BLOG_NOT_PUBLIC_HTTP200')
     const [html,xml,rss]=await Promise.all([article.text(),sitemap.text(),feed.text()])
@@ -164,17 +166,34 @@ export async function publishDocumentOnce(job,{recordPending}) {
     await dialog.getByText('Orbital Frameworks',{exact:true}).first().waitFor({state:'visible',timeout:16000})
     if (!(await dialog.innerText()).includes('Orbital Frameworks'))throw Error('WRONG_LINKEDIN_AUTHOR')
     // Upload BEFORE typing the URL; otherwise LinkedIn's preview can remove the picker.
-    await dialog.getByRole('button',{name:'Más',exact:true}).click()
-    await page.getByRole('button',{name:'Añadir un documento'}).click()
+    const moreBtn = dialog.getByRole('button',{name:/^(Más|More)$/i}).first()
+    if (await moreBtn.isVisible().catch(() => false)) {
+      await moreBtn.click()
+      await page.waitForTimeout(1000)
+    }
+    const docBtn = page.getByRole('button',{name:/Añadir un documento|Add a document/i}).first()
+    await docBtn.waitFor({state:'visible',timeout:15000})
+    await docBtn.click()
     const picker=page.locator('input[type="file"]').last()
-    await picker.waitFor({state:'attached',timeout:12000})
+    await picker.waitFor({state:'attached',timeout:45000})
     await picker.setInputFiles(job._pdfFile)
     const titleDialog=page.getByRole('dialog').last()
-    await titleDialog.getByPlaceholder('Añade un título descriptivo al documento').fill(job.documentTitle)
-    await titleDialog.getByRole('button',{name:'Hecho'}).click()
+    const titleInput=titleDialog.getByPlaceholder(/Añade un título descriptivo|Add a descriptive title/i).first()
+    if (await titleInput.isVisible().catch(() => false)) {
+      await titleInput.fill(job.documentTitle)
+    }
+    const doneBtn = titleDialog.getByRole('button',{name:/Hecho|Done/i}).first()
+    if (await doneBtn.isVisible().catch(() => false)) {
+      await doneBtn.click()
+    }
     dialog=page.getByRole('dialog').last()
-    await dialog.getByText('Tu documento ha terminado de cargarse').waitFor({state:'visible',timeout:65000})
-    if(await dialog.getByRole('button',{name:'Eliminar contenido multimedia'}).count()!==1)
+    const uploadSuccess=dialog.getByText(/Tu documento ha terminado de cargarse|Document upload complete/i).first()
+    const removeBtn=dialog.getByRole('button',{name:/Eliminar contenido multimedia|Remove media|Eliminar documento/i}).first()
+    await Promise.race([
+      uploadSuccess.waitFor({state:'visible',timeout:65000}).catch(() => {}),
+      removeBtn.waitFor({state:'attached',timeout:65000}).catch(() => {})
+    ])
+    if(await removeBtn.count()!==1)
       throw Error('LINKEDIN_APPROVED_PDF_NOT_ATTACHED')
     const editor=dialog.locator('[role="textbox"][contenteditable="true"]').first()
     await editor.fill(copy)

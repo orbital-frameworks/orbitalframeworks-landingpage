@@ -24,12 +24,12 @@ const copySha256 = sha256(copy)
 const approval=readFileSync(join(root,approvalFile),'utf8')
 if (!approval.includes(pdfSha256) || !approval.includes(copySha256) || !/APROBADO/i.test(approval))
   throw Error('EXACT_COPY_AND_PDF_NOT_APPROVED')
-if (!copy.includes('https://orbitalframeworks.qzz.io/consultas/'))throw Error('APPROVED_COPY_SHORTLINK_MISSING')
+if (!copy.includes('https://orbitalframeworks.dev/consultas/'))throw Error('APPROVED_COPY_SHORTLINK_MISSING')
 const job={
   slug,campaign,companyId:'134014070',
-  canonicalUrl:`https://orbitalframeworks.qzz.io/blog/${slug}/`,
-  utmUrl:`https://orbitalframeworks.qzz.io/blog/${slug}/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=${campaign}`,
-  shortUrl:'https://orbitalframeworks.qzz.io/consultas/',
+  canonicalUrl:`https://orbitalframeworks.dev/blog/${slug}/`,
+  utmUrl:`https://orbitalframeworks.dev/blog/${slug}/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=${campaign}`,
+  shortUrl:'https://orbitalframeworks.dev/consultas/',
   pdfPath:pdfRelative,copyPath:copyRelative,pdfSha256,copySha256,pdfPages:5,
   documentTitle:'Tu web recibe visitas, pero nadie pregunta | Orbital',
   _pdfFile:pdfFile,_copyFile:copyFile,

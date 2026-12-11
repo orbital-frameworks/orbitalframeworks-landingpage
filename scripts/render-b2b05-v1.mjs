@@ -11,7 +11,7 @@ const dest = join(root, 'docs/social/b2b05/v1')
 const {chromium} = createRequire('/srv/orbital/workspaces/Content-Factory/package.json')('playwright')
 const digest = async file => createHash('sha256').update(await readFile(join(dest,file))).digest('hex')
 const slug = 'integracion-pedidos-whatsapp-almacen-operaciones'
-const utm = 'https://orbitalframeworks.qzz.io/blog/' + slug + '/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=camp_whatsapp_to_warehouse'
+const utm = 'https://orbitalframeworks.dev/blog/' + slug + '/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=camp_whatsapp_to_warehouse'
 const escapeHtml = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const inline = s => escapeHtml(s).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>')
   .replace(/\*([^*]+)\*/g,'<em>$1</em>')

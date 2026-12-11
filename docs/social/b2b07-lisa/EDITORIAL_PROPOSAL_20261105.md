@@ -8,7 +8,7 @@
 ## Hechos y material comprobado (3/11/2026)
 
 - Producto público: https://www.localisa.pe/ ; identidad pública **LISA**.
-- Ficha del caso ya existente en Orbital: https://orbitalframeworks.qzz.io/casos/localisa/ ; título público **Localisa**.
+- Ficha del caso ya existente en Orbital: https://orbitalframeworks.dev/casos/localisa/ ; título público **Localisa**.
 - El producto expone mapa de plazas SERUMS, filtros, favoritos, simulación de puntaje, datos históricos y aclaraciones sobre fuentes y precisión.
 - La home de LISA declara 14 265 plazas indexadas, 25 regiones, 17 carreras y 4 386 establecimientos para 2026-II. **Cifras declaradas por el producto**, no métricas comprobadas de impacto ni respaldo oficial; reverificar al publicar.
 - La web de LISA acredita un equipo mixto de médicos e ingenieros. La web de Orbital presenta a Angel Reaño y Mathias Javier Murillo como participantes en el trabajo de producto/desarrollo y muestra Localisa como caso de portafolio.
@@ -42,7 +42,7 @@ En **Orbital Frameworks** participamos en este trabajo junto a un equipo de méd
 Este proyecto muestra una idea que aplicamos en otros sectores: **organizar información compleja alrededor de la decisión que una persona necesita tomar**.
 
 Conoce el caso y su enfoque de diseño y desarrollo:
-https://orbitalframeworks.qzz.io/casos/localisa/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=camp_lisa_case_20261105
+https://orbitalframeworks.dev/casos/localisa/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=camp_lisa_case_20261105
 
 Explora el producto: https://www.localisa.pe/
 
@@ -81,6 +81,6 @@ Recuperar logo/mascota originales de LISA y logo oficial Orbital desde sus repos
 
 - Sitio público de LISA: https://www.localisa.pe/
 - Limitaciones declaradas: https://www.localisa.pe/sobre-los-datos
-- Caso en Orbital Frameworks: https://orbitalframeworks.qzz.io/casos/localisa/
+- Caso en Orbital Frameworks: https://orbitalframeworks.dev/casos/localisa/
 - SERUMS: https://www.gob.pe/institucion/minsa/informes-publicaciones/8040039-oferta-de-plazas-remuneradas-y-equivalentes-para-el-proceso-de-adjudicacion-de-plazas-al-serums-2026-i
 - Código propietario: `/srv/orbital/workspaces/Lisa/serums-proyecto`; corporate `/srv/orbital/workspaces/orbitalframeworks-landingpage`.

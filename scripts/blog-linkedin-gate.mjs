@@ -206,7 +206,7 @@ export function validateArticleHtml(html, options = {}) {
   const {
     slug,
     expectedTitle,
-    expectedCanonical = `https://orbitalframeworks.qzz.io/blog/${slug}/`,
+    expectedCanonical = `https://orbitalframeworks.dev/blog/${slug}/`,
     sitemapXml = '',
     httpStatus = 200,
   } = options
@@ -309,11 +309,11 @@ export function validateArticleHtml(html, options = {}) {
   )
 
   // 9. CTA & Official Contact Channel
-  const hasOfficialEmail = html.includes('contact.orbitalframeworks@gmail.com')
-  const hasGmailCompose = html.includes('mail.google.com/mail') || html.includes('mailto:contact.orbitalframeworks@gmail.com')
+  const hasOfficialEmail = html.includes('contact@orbitalframeworks.dev')
+  const hasGmailCompose = html.includes('mail.google.com/mail') || html.includes('mailto:contact@orbitalframeworks.dev')
   addCheck(
     'cta_contact_channel',
-    'Article must expose official contact channel (contact.orbitalframeworks@gmail.com)',
+    'Article must expose official contact channel (contact@orbitalframeworks.dev)',
     hasOfficialEmail && hasGmailCompose,
     hasOfficialEmail ? 'Official Gmail compose / mailto CTA verified' : 'Official contact email missing from CTA',
   )
@@ -521,7 +521,7 @@ ${bodyCopy}
   - \`article_intent\` (\`intent_type: "article_to_service"\`) al hacer clic hacia servicios comerciales.
   - \`article_intent\` (\`intent_type: "article_to_contact"\`) al hacer clic en el CTA de correo.
   - \`contact_intent\` emitido en aperturas de Gmail compose o copia de correo al portapapeles.
-- **Prohibición de Falso Lead:** Cero disparo de \`generate_lead\` en el navegador. La única evidencia de lead calificado es el correo recibido en \`contact.orbitalframeworks@gmail.com\`.
+- **Prohibición de Falso Lead:** Cero disparo de \`generate_lead\` en el navegador. La única evidencia de lead calificado es el correo recibido en \`contact@orbitalframeworks.dev\`.
 `
 }
 
@@ -548,8 +548,11 @@ export async function runGateCheck(options = {}) {
   const backlogTopic = BACKLOG_TOPICS.find((t) => t.slug === slug)
   const codePost = blogPosts[slug]
 
-  const title = codePost?.title || backlogTopic?.title || 'Artículo de Blog'
-  const expectedCanonical = codePost?.canonical || `https://orbitalframeworks.qzz.io/blog/${slug}/`
+  // Scheduled batches may publish a new approved article to an isolated
+  // release checkout before the shared authoring checkout has its source.
+  // The calendar supplies the exact approved title and canonical URL.
+  const title = options.approvedTitle || codePost?.title || backlogTopic?.title || 'Artículo de Blog'
+  const expectedCanonical = options.approvedCanonical || codePost?.canonical || `https://orbitalframeworks.dev/blog/${slug}/`
   const campaign = backlogTopic?.campaign || `camp_${slug.replace(/-/g, '_')}`
 
   const manifestPath = options.manifestPath || resolve(rootPath, 'docs/blog-linkedin-manifest.json')
@@ -786,7 +789,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
       fixturePath,
       customCopy: customCopy?.replaceAll('{{UTM_URL}}',
         generateUtmUrl(
-          blogPosts[slug]?.canonical || `https://orbitalframeworks.qzz.io/blog/${slug}/`,
+          blogPosts[slug]?.canonical || `https://orbitalframeworks.dev/blog/${slug}/`,
           BACKLOG_TOPICS.find(t => t.slug === slug)?.campaign || `camp_${slug.replace(/-/g, '_')}`,
         ),
       ),

@@ -17,7 +17,7 @@
   "article": {
     "slug": "lisa-serums-mapa-datos-automatizacion",
     "route": "/blog/lisa-serums-mapa-datos-automatizacion/",
-    "canonicalUrl": "https://orbitalframeworks.qzz.io/blog/lisa-serums-mapa-datos-automatizacion/",
+    "canonicalUrl": "https://orbitalframeworks.dev/blog/lisa-serums-mapa-datos-automatizacion/",
     "source": "src/blogData.ts",
     "status": "DRAFT_NO_PUBLICABLE",
     "editorialFile": "docs/social/b2b07-lisa/v2/ARTICLE_DRAFT_20261105.md",
@@ -33,7 +33,7 @@
     "pdfPages": 5,
     "copyPath": "docs/social/b2b07-lisa/v2/LINKEDIN_COPY_DRAFT_20261105.txt",
     "copyTrimmedSha256": "407fce7555c01a18b0e796fb06a777af90767eb6050074239dad2ccb89fe6e6b",
-    "urlDestination": "https://orbitalframeworks.qzz.io/casos/localisa/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=camp_lisa_case_20261105",
+    "urlDestination": "https://orbitalframeworks.dev/casos/localisa/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=camp_lisa_case_20261105",
     "companyPostVerified": false,
     "alreadyQueued": false,
     "publicationId": null

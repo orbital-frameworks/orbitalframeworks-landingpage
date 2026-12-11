@@ -114,7 +114,7 @@ Estas reglas no deben confundirse con permisos para enviar mensajes masivos ni c
 
 ## 7. Una referencia pública: Wasy y el límite de lo comprobado
 
-El [caso público de Wasy](https://orbitalframeworks.qzz.io/casos/wasy/) muestra un catálogo web donde el visitante explora productos, organiza un carrito y continúa el pedido por WhatsApp. Ilustra cómo un canal comercial puede recibir información más ordenada antes de la conversación.
+El [caso público de Wasy](https://orbitalframeworks.dev/casos/wasy/) muestra un catálogo web donde el visitante explora productos, organiza un carrito y continúa el pedido por WhatsApp. Ilustra cómo un canal comercial puede recibir información más ordenada antes de la conversación.
 
 Eso **no demuestra** que Wasy tenga sincronización automática de inventario, almacén, preparación, despacho o integración con WhatsApp Business Platform. Esas etapas aparecen en este artículo **únicamente como alternativas conceptuales** que una empresa podría evaluar.
 
@@ -142,7 +142,7 @@ WhatsApp puede seguir siendo una puerta de entrada comercial útil. Lo que debe 
 
 Podemos revisar contigo cómo pasa hoy un pedido de ventas a operaciones, qué información se pierde y qué nivel de solución tiene sentido evaluar.
 
-Conoce nuestro servicio de [automatización de procesos](https://orbitalframeworks.qzz.io/servicios/automatizacion-procesos/) o escríbenos a **contact.orbitalframeworks@gmail.com** con el asunto *Consulta sobre integración de pedidos y operaciones*.
+Conoce nuestro servicio de [automatización de procesos](https://orbitalframeworks.dev/servicios/automatizacion-procesos/) o escríbenos a **contact@orbitalframeworks.dev** con el asunto *Consulta sobre integración de pedidos y operaciones*.
 
 ---
 

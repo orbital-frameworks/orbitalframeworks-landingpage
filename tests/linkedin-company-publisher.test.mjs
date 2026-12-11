@@ -11,7 +11,7 @@ import {
 } from '../scripts/linkedin-company-publisher.mjs'
 
 const slug = HISTORIC_PILOT_SLUG
-const utm = 'https://orbitalframeworks.qzz.io/blog/software-a-medida-o-saas-como-decidir/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=pilot_saas_vs_custom'
+const utm = 'https://orbitalframeworks.dev/blog/software-a-medida-o-saas-como-decidir/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=pilot_saas_vs_custom'
 const copy = 'Antes de elegir un sistema, conviene revisar el proceso y el costo de su mantenimiento.\n\nMira la guía completa: '+utm
 const pack = '# Pack\n\n'+String.fromCharCode(96).repeat(3)+'text\n'+copy+'\n'+String.fromCharCode(96).repeat(3)+'\n'
 const ready = () => ({

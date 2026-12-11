@@ -10,7 +10,7 @@ Digitalizar asistencia no es solamente cambiar una planilla por una aplicación.
 
 Preparamos una guía visual con el recorrido y tres preguntas para evaluar si una empresa necesita mejorar su proceso antes de comprar software.
 
-Artículo completo: https://orbitalframeworks.qzz.io/blog/digitalizacion-asistencia-personal-campo-trazabilidad/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=camp_field_staff_tracking
-Referencia pública del tipo de solución: https://orbitalframeworks.qzz.io/casos/checkio/
+Artículo completo: https://orbitalframeworks.dev/blog/digitalizacion-asistencia-personal-campo-trazabilidad/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=camp_field_staff_tracking
+Referencia pública del tipo de solución: https://orbitalframeworks.dev/casos/checkio/
 
 #OrbitalFrameworks #GestiónDePersonal #Operaciones #TransformaciónDigital
