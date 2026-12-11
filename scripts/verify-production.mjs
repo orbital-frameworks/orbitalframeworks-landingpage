@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises'
 
-const origin = process.env.ORBITAL_PUBLIC_URL ?? 'https://orbitalframeworks.qzz.io'
+const origin = process.env.ORBITAL_PUBLIC_URL ?? 'https://orbitalframeworks.dev'
 
 async function fetchText(path) {
   const response = await fetch(new URL(path, origin), {
@@ -65,7 +65,7 @@ check('Privacy and Terms content differ', privacy !== terms)
 check('OAuth app homepage is published', oauthAppResponse.status === 200 && oauthApp.includes('<h1>Orbital Leads Gmail</h1>') && oauthApp.includes('Aplicación OAuth interna / Orbital Frameworks'), `${oauthAppResponse.status} ${oauthAppResponse.url}`)
 check('OAuth app homepage stays out of search indexing', oauthApp.includes('<meta name="robots" content="noindex, follow" />'))
 check('About page is published and structured', about.includes('Qué es Orbital Frameworks.') && about.includes('Orbital Frameworks es una empresa peruana de desarrollo de software y soluciones digitales.') && about.includes('"@type": "AboutPage"'))
-check('Structured logo uses published asset', html.includes('https://orbitalframeworks.qzz.io/favicon-192.png') && !html.includes('Logo_favicon.png'))
+check('Structured logo uses published asset', html.includes('https://orbitalframeworks.dev/favicon-192.png') && !html.includes('Logo_favicon.png'))
 check('Published sitemap matches repository', sitemap.trim() === expectedSitemap.trim())
 check('HTTPS final URL', pageResponse.url.startsWith('https://'), pageResponse.url)
 

@@ -2,7 +2,7 @@
  * Read-only check of the same hostname used by Is Agentic.
  * Fails until the content-negotiation Worker is active in production.
  */
-const origin = process.env.ORBITAL_PUBLIC_URL ?? 'https://orbitalframeworks.qzz.io'
+const origin = process.env.ORBITAL_PUBLIC_URL ?? 'https://orbitalframeworks.dev'
 const base = new URL(origin)
 const failures = []
 
@@ -61,7 +61,7 @@ try {
   representation('/llms.txt', llms, 200, 'text/plain')
   representation('/sitemap.xml', sitemap, 200, ['application/xml', 'text/xml'])
   check('Agent instructions published', llms.body.toLowerCase().includes('when to use'), `${llms.body.length} characters`)
-  check('Sitemap published', sitemap.body.includes('https://orbitalframeworks.qzz.io/'), `${sitemap.body.length} characters`)
+  check('Sitemap published', sitemap.body.includes('https://orbitalframeworks.dev/'), `${sitemap.body.length} characters`)
 
   const schema = htmlHome.body.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)
   const jsonLd = schema ? JSON.parse(schema[1]) : null

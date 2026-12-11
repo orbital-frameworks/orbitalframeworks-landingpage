@@ -28,7 +28,7 @@ const pages = [
     output: 'dist/empresas/index.html',
     title: 'Software a medida y automatización para empresas | Orbital Frameworks',
     description: 'Desarrollo de software a medida, automatización de procesos operativos e integración de sistemas para empresas en Perú. Cuéntanos qué proceso necesitas ordenar o sistematizar.',
-    canonical: 'https://orbitalframeworks.qzz.io/empresas/',
+    canonical: 'https://orbitalframeworks.dev/empresas/',
     dateModified: '2026-11-08',
   },
   {
@@ -36,7 +36,7 @@ const pages = [
     output: 'dist/crear-producto/index.html',
     title: 'Desarrollo de aplicaciones móviles y plataformas web desde cero | Orbital Frameworks',
     description: 'Transformamos tu idea de aplicación móvil, plataforma web o SaaS en un producto real y verificable. De la definición de alcance y MVP a la arquitectura y lanzamiento.',
-    canonical: 'https://orbitalframeworks.qzz.io/crear-producto/',
+    canonical: 'https://orbitalframeworks.dev/crear-producto/',
     dateModified: '2026-11-08',
   },
   {
@@ -44,7 +44,7 @@ const pages = [
     output: 'dist/index.html',
     title: 'Software a medida y automatización para empresas | Orbital Frameworks',
     description: 'Software a medida, automatización de procesos y soluciones web para empresas en Perú. Cuéntanos qué necesitas digitalizar, integrar o mejorar.',
-    canonical: 'https://orbitalframeworks.qzz.io/',
+    canonical: 'https://orbitalframeworks.dev/',
     dateModified: '2026-10-17',
   },
   {
@@ -53,7 +53,7 @@ const pages = [
     extraOutputs: ['dist/privacy/index.html'],
     title: 'Privacy Policy | Orbital Frameworks',
     description: 'Política de privacidad de Orbital Frameworks para Orbital Leads y su integración autorizada con Google y Gmail.',
-    canonical: 'https://orbitalframeworks.qzz.io/privacy',
+    canonical: 'https://orbitalframeworks.dev/privacy',
     schemaType: 'legal',
     dateModified: '2026-10-16',
   },
@@ -63,7 +63,7 @@ const pages = [
     extraOutputs: ['dist/terms/index.html'],
     title: 'Terms of Use | Orbital Frameworks',
     description: 'Términos de uso de Orbital Leads, herramienta interna de Orbital Frameworks para investigación comercial y gestión de comunicaciones empresariales.',
-    canonical: 'https://orbitalframeworks.qzz.io/terms',
+    canonical: 'https://orbitalframeworks.dev/terms',
     schemaType: 'legal',
     dateModified: '2026-08-28',
   },
@@ -73,7 +73,7 @@ const pages = [
     extraOutputs: ['dist/orbital-leads-gmail/index.html'],
     title: 'Orbital Leads Gmail | Orbital Frameworks',
     description: 'Orbital Leads Gmail es la integración OAuth con Gmail de la herramienta interna Orbital Leads de Orbital Frameworks.',
-    canonical: 'https://orbitalframeworks.qzz.io/orbital-leads-gmail',
+    canonical: 'https://orbitalframeworks.dev/orbital-leads-gmail',
     schemaType: 'app',
     noindex: true,
   },
@@ -82,7 +82,7 @@ const pages = [
     output: 'dist/sobre-orbital-frameworks/index.html',
     title: 'Sobre Orbital Frameworks | Desarrollo de software en Perú',
     description: 'Qué es Orbital Frameworks: empresa peruana de desarrollo de software y soluciones digitales, su equipo, capacidades, método y proyectos públicos.',
-    canonical: 'https://orbitalframeworks.qzz.io/sobre-orbital-frameworks/',
+    canonical: 'https://orbitalframeworks.dev/sobre-orbital-frameworks/',
     schemaType: 'about',
     dateModified: '2026-10-16',
   },
@@ -91,7 +91,7 @@ const pages = [
     output: 'dist/evidencia/index.html',
     title: 'Evidencia de trabajo | Orbital Frameworks',
     description: 'Productos, casos y superficies públicas de Orbital Frameworks que pueden revisarse antes de una conversación comercial.',
-    canonical: 'https://orbitalframeworks.qzz.io/evidencia/',
+    canonical: 'https://orbitalframeworks.dev/evidencia/',
     schemaType: 'proof',
     dateModified: '2026-10-16',
   },
@@ -100,7 +100,7 @@ const pages = [
     output: 'dist/casos/checkio/index.html',
     title: 'Checkio: caso de gestión de personal | Orbital Frameworks',
     description: 'Caso Checkio: plataforma de asistencia y gestión de personal con marcaciones, geolocalización, historial y flujos para RRHH.',
-    canonical: 'https://orbitalframeworks.qzz.io/casos/checkio/',
+    canonical: 'https://orbitalframeworks.dev/casos/checkio/',
     schemaType: 'case',
     dateModified: '2026-08-15',
   },
@@ -109,7 +109,7 @@ const pages = [
     output: 'dist/casos/wasy/index.html',
     title: 'Wasy: caso de mercado digital | Orbital Frameworks',
     description: 'Caso Wasy: catálogo web para explorar productos, usar carrito y continuar pedidos por WhatsApp; la app móvil está en beta privada.',
-    canonical: 'https://orbitalframeworks.qzz.io/casos/wasy/',
+    canonical: 'https://orbitalframeworks.dev/casos/wasy/',
     schemaType: 'case',
     dateModified: '2026-10-16',
   },
@@ -118,7 +118,7 @@ const pages = [
     output: 'dist/casos/localisa/index.html',
     title: 'Localisa: caso de plataforma SERUMS | Orbital Frameworks',
     description: 'Caso Localisa: plataforma pública para explorar plazas SERUMS mediante mapa, filtros, favoritos y herramientas de comparación.',
-    canonical: 'https://orbitalframeworks.qzz.io/casos/localisa/',
+    canonical: 'https://orbitalframeworks.dev/casos/localisa/',
     schemaType: 'case',
     dateModified: '2026-08-30',
   },
@@ -127,7 +127,7 @@ const pages = [
     output: 'dist/casos/perulog-pallets/index.html',
     title: 'PeruLog Pallets: caso de presencia B2B | Orbital Frameworks',
     description: 'Caso PeruLog Pallets: landing B2B para presentar productos, especificaciones, servicios logísticos y solicitudes de cotización.',
-    canonical: 'https://orbitalframeworks.qzz.io/casos/perulog-pallets/',
+    canonical: 'https://orbitalframeworks.dev/casos/perulog-pallets/',
     schemaType: 'case',
     dateModified: '2026-08-30',
   },
@@ -136,7 +136,7 @@ const pages = [
     output: 'dist/servicios/desarrollo-software-medida/index.html',
     title: 'Desarrollo de software a medida en Perú | Orbital Frameworks',
     description: 'Desarrollo de software a medida y sistemas de gestión para empresas en Perú. Procesos trazables, integraciones y soluciones adaptadas a la operación.',
-    canonical: 'https://orbitalframeworks.qzz.io/servicios/desarrollo-software-medida/',
+    canonical: 'https://orbitalframeworks.dev/servicios/desarrollo-software-medida/',
     serviceName: 'Desarrollo de software a medida',
     serviceType: 'Desarrollo de software a medida',
     schemaType: 'service',
@@ -147,7 +147,7 @@ const pages = [
     output: 'dist/servicios/automatizacion-procesos/index.html',
     title: 'Automatización de procesos y WhatsApp para empresas | Orbital Frameworks',
     description: 'Automatización de procesos operativos y flujos de WhatsApp para empresas en Perú. Conecte pedidos, cotizaciones y atención con supervisión humana.',
-    canonical: 'https://orbitalframeworks.qzz.io/servicios/automatizacion-procesos/',
+    canonical: 'https://orbitalframeworks.dev/servicios/automatizacion-procesos/',
     serviceName: 'Automatización de procesos y WhatsApp',
     serviceType: 'Automatización de procesos',
     schemaType: 'service',
@@ -158,7 +158,7 @@ const pages = [
     output: 'dist/servicios/landing-pages-b2b/index.html',
     title: 'Landing pages para empresas B2B en Perú | Orbital Frameworks',
     description: 'Landing pages comerciales de alta velocidad para empresas B2B e industriales en Perú. Explicación técnica de ofertas, SEO estructurado y cotizaciones directas.',
-    canonical: 'https://orbitalframeworks.qzz.io/servicios/landing-pages-b2b/',
+    canonical: 'https://orbitalframeworks.dev/servicios/landing-pages-b2b/',
     serviceName: 'Landing pages comerciales B2B',
     serviceType: 'Landing pages y presencia digital',
     schemaType: 'service',
@@ -169,7 +169,7 @@ const pages = [
     output: 'dist/blog/index.html',
     title: 'Orbital Insights | Criterios técnicos de software en Perú',
     description: 'Artículos técnicos, marcos de decisión y evaluaciones de arquitectura de software y automatización elaborados por Orbital Frameworks.',
-    canonical: 'https://orbitalframeworks.qzz.io/blog/',
+    canonical: 'https://orbitalframeworks.dev/blog/',
     schemaType: 'blog',
     dateModified: '2026-10-29',
   },
@@ -178,7 +178,7 @@ const pages = [
     output: 'dist/blog/software-a-medida-o-saas-como-decidir/index.html',
     title: 'Software a medida o SaaS: cómo decidir según el proceso de tu empresa | Orbital Insights',
     description: 'Criterios técnicos y operativos para evaluar cuándo adoptar un software SaaS comercial y cuándo construir software a medida para la operación de tu empresa.',
-    canonical: 'https://orbitalframeworks.qzz.io/blog/software-a-medida-o-saas-como-decidir/',
+    canonical: 'https://orbitalframeworks.dev/blog/software-a-medida-o-saas-como-decidir/',
     schemaType: 'article',
     articleHeadline: 'Software a medida o SaaS: cómo decidir según el proceso de tu empresa',
     datePublished: '2026-10-17',
@@ -189,7 +189,7 @@ const pages = [
     output: 'dist/blog/automatizacion-procesos-vs-excel-riesgo-operativo/index.html',
     title: 'Automatización vs Excel: cuándo las hojas de cálculo son un riesgo | Orbital Insights',
     description: 'Criterios operativos y técnicos para evaluar cuándo una hoja de cálculo pone en riesgo la operación de tu empresa y qué alternativas graduales existen.',
-    canonical: 'https://orbitalframeworks.qzz.io/blog/automatizacion-procesos-vs-excel-riesgo-operativo/',
+    canonical: 'https://orbitalframeworks.dev/blog/automatizacion-procesos-vs-excel-riesgo-operativo/',
     schemaType: 'article',
     articleHeadline: 'Automatización de procesos vs hojas de cálculo: cuándo Excel se convierte en un riesgo operativo',
     datePublished: '2026-10-20',
@@ -200,7 +200,7 @@ const pages = [
     output: 'dist/blog/landing-page-b2b-tecnica-vs-web-corporativa/index.html',
     title: 'Landing page B2B vs web corporativa: cómo elegir | Orbital Insights',
     description: 'Cuándo conviene una landing enfocada en captar consultas B2B y cuándo necesitas un sitio corporativo completo. Criterios de decisión sin promesas de conversión.',
-    canonical: 'https://orbitalframeworks.qzz.io/blog/landing-page-b2b-tecnica-vs-web-corporativa/',
+    canonical: 'https://orbitalframeworks.dev/blog/landing-page-b2b-tecnica-vs-web-corporativa/',
     schemaType: 'article',
     articleHeadline: 'Landing page B2B o web corporativa: cuál necesita realmente tu empresa',
     datePublished: '2026-10-22',
@@ -212,7 +212,7 @@ const pages = [
     extraOutputs: ['dist/404/index.html'],
     title: '404 - Página no encontrada | Orbital Frameworks',
     description: 'La página solicitada no existe o fue movida.',
-    canonical: 'https://orbitalframeworks.qzz.io/404',
+    canonical: 'https://orbitalframeworks.dev/404',
     schemaType: '404',
     noindex: true,
   },
@@ -319,13 +319,13 @@ function schemaForPage(page) {
             '@type': 'ListItem',
             position: 1,
             name: 'Inicio',
-            item: 'https://orbitalframeworks.qzz.io/',
+            item: 'https://orbitalframeworks.dev/',
           },
           {
             '@type': 'ListItem',
             position: 2,
             name: 'Proyectos',
-            item: 'https://orbitalframeworks.qzz.io/#proyectos',
+            item: 'https://orbitalframeworks.dev/#proyectos',
           },
           {
             '@type': 'ListItem',
@@ -344,13 +344,13 @@ function schemaForPage(page) {
             '@type': 'ListItem',
             position: 1,
             name: 'Inicio',
-            item: 'https://orbitalframeworks.qzz.io/',
+            item: 'https://orbitalframeworks.dev/',
           },
           {
             '@type': 'ListItem',
             position: 2,
             name: 'Servicios',
-            item: 'https://orbitalframeworks.qzz.io/#servicios',
+            item: 'https://orbitalframeworks.dev/#servicios',
           },
           {
             '@type': 'ListItem',
@@ -369,7 +369,7 @@ function schemaForPage(page) {
             '@type': 'ListItem',
             position: 1,
             name: 'Inicio',
-            item: 'https://orbitalframeworks.qzz.io/',
+            item: 'https://orbitalframeworks.dev/',
           },
           {
             '@type': 'ListItem',
@@ -388,13 +388,13 @@ function schemaForPage(page) {
             '@type': 'ListItem',
             position: 1,
             name: 'Inicio',
-            item: 'https://orbitalframeworks.qzz.io/',
+            item: 'https://orbitalframeworks.dev/',
           },
           {
             '@type': 'ListItem',
             position: 2,
             name: 'Blog',
-            item: 'https://orbitalframeworks.qzz.io/blog/',
+            item: 'https://orbitalframeworks.dev/blog/',
           },
           {
             '@type': 'ListItem',
@@ -413,7 +413,7 @@ function schemaForPage(page) {
             '@type': 'ListItem',
             position: 1,
             name: 'Inicio',
-            item: 'https://orbitalframeworks.qzz.io/',
+            item: 'https://orbitalframeworks.dev/',
           },
           {
             '@type': 'ListItem',
@@ -436,7 +436,7 @@ function schemaForPage(page) {
       headline: page.title,
       description: page.description,
       url: page.canonical,
-      creator: { '@id': 'https://orbitalframeworks.qzz.io/#organization' },
+      creator: { '@id': 'https://orbitalframeworks.dev/#organization' },
     }
   }
 
@@ -449,7 +449,7 @@ function schemaForPage(page) {
       serviceType: page.serviceType,
       description: page.description,
       url: page.canonical,
-      provider: { '@id': 'https://orbitalframeworks.qzz.io/#organization' },
+      provider: { '@id': 'https://orbitalframeworks.dev/#organization' },
       areaServed: { '@type': 'Country', name: 'Perú' },
     }
   }
@@ -463,7 +463,7 @@ function schemaForPage(page) {
       headline: 'Orbital Insights / Criterios técnicos de software',
       description: page.description,
       url: page.canonical,
-      publisher: { '@id': 'https://orbitalframeworks.qzz.io/#organization' },
+      publisher: { '@id': 'https://orbitalframeworks.dev/#organization' },
       inLanguage: 'es-PE',
     }
   }
@@ -483,9 +483,9 @@ function schemaForPage(page) {
       author: {
         '@type': 'Organization',
         name: 'Orbital Frameworks',
-        url: 'https://orbitalframeworks.qzz.io/sobre-orbital-frameworks/',
+        url: 'https://orbitalframeworks.dev/sobre-orbital-frameworks/',
       },
-      publisher: { '@id': 'https://orbitalframeworks.qzz.io/#organization' },
+      publisher: { '@id': 'https://orbitalframeworks.dev/#organization' },
       mainEntityOfPage: { '@id': `${page.canonical}#webpage` },
     }
   }
@@ -498,8 +498,8 @@ function schemaForPage(page) {
     name: page.title,
     description: page.description,
     dateModified: page.dateModified || (page.schemaType === 'legal' ? '2026-08-28' : '2026-10-15'),
-    isPartOf: { '@id': 'https://orbitalframeworks.qzz.io/#website' },
-    about: { '@id': 'https://orbitalframeworks.qzz.io/#organization' },
+    isPartOf: { '@id': 'https://orbitalframeworks.dev/#website' },
+    about: { '@id': 'https://orbitalframeworks.dev/#organization' },
     mainEntity: caseEntity
       ? { '@id': `${page.canonical}#project` }
       : serviceEntity
@@ -508,7 +508,7 @@ function schemaForPage(page) {
       ? { '@id': `${page.canonical}#article` }
       : blogEntity
       ? { '@id': `${page.canonical}#blog` }
-      : { '@id': 'https://orbitalframeworks.qzz.io/#organization' },
+      : { '@id': 'https://orbitalframeworks.dev/#organization' },
     ...(breadcrumb ? { breadcrumb: { '@id': `${page.canonical}#breadcrumb` } } : {}),
   }
 
@@ -534,7 +534,7 @@ function withMetadata(html, page) {
   if (!output.includes('application/rss+xml')) {
     output = output.replace(
       '</head>',
-      '    <link rel="alternate" type="application/rss+xml" title="Orbital Insights RSS Feed" href="https://orbitalframeworks.qzz.io/feed.xml" />\n  </head>',
+      '    <link rel="alternate" type="application/rss+xml" title="Orbital Insights RSS Feed" href="https://orbitalframeworks.dev/feed.xml" />\n  </head>',
     )
   }
 
