@@ -132,6 +132,21 @@ export default function BlogPostPage({ slug }: { slug: BlogPostSlug }) {
               </ul>
             </div>
 
+            <aside className="blogFollowLinkedIn" aria-label="Seguimiento en LinkedIn">
+              <div>
+                <span className="blogFollowEyebrow">DISTRIBUCIÓN SEMANAL · LINKEDIN</span>
+                <p>Publicamos diagramas operativos, checklists descargables y arquitecturas reales cada semana.</p>
+              </div>
+              <a
+                className="blogFollowBtn"
+                href="https://www.linkedin.com/company/orbitalframeworks/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Seguir en LinkedIn ↗
+              </a>
+            </aside>
+
             <section className="blogCtaBox" id="contacto">
               <ContactCapturePanel
                 sourcePage={`/blog/${slug}/`}

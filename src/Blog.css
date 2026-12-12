@@ -1232,3 +1232,54 @@
     flex: 1 1 auto;
   }
 }
+
+.blogFollowLinkedIn {
+  margin: 24px 0 32px;
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  background: rgba(0, 210, 211, 0.06);
+  border: 1px solid rgba(0, 210, 211, 0.25);
+  border-radius: 6px;
+}
+
+.blogFollowEyebrow {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--orbital-teal);
+  margin-bottom: 6px;
+}
+
+.blogFollowLinkedIn p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.blogFollowBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  border-radius: 4px;
+  border: 1px solid var(--orbital-teal);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.blogFollowBtn:hover {
+  background: var(--orbital-teal);
+  color: #071018;
+}

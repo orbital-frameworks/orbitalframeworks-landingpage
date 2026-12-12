@@ -50,8 +50,14 @@ test('service and article primary CTAs open Gmail with the existing contact addr
     'servicios/landing-pages-b2b/index.html',
   ]) {
     const page = html(path)
-    assert.match(page, /href="https:\/\/mail\.google\.com\/mail\/\?view=cm&amp;fs=1&amp;to=contact\.orbitalframeworks%40gmail\.com/)
+    assert.match(page, /href="https:\/\/mail\.google\.com\/mail\/\?view=cm&amp;fs=1&amp;to=contact%40orbitalframeworks\.dev/)
     assert.match(page, /Consultar por correo/)
     assert.doesNotMatch(page, /Consultar por correo oficial|Consultar por Gmail|Abrir borrador en Gmail/)
   }
+})
+
+test('blog articles include a discrete LinkedIn company page follow CTA', () => {
+  const page = html('blog/software-a-medida-o-saas-como-decidir/index.html')
+  assert.match(page, /class="blogFollowLinkedIn"/)
+  assert.match(page, /href="https:\/\/www\.linkedin\.com\/company\/orbitalframeworks\/"/)
 })
