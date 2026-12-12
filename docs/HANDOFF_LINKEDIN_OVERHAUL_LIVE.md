@@ -1,16 +1,28 @@
 # HANDOFF VIVO — OVERHAUL LINKEDIN AUTOPILOT & ORBITALFRAMEWORKS.DEV
-**Última actualización:** 2026-12-12 (Lima, PET -05)
-**Estado actual:** **FASE 1 COMPLETADA Y VERIFICADA — ESPERANDO "OK" VISUAL DEL USUARIO EN TELEGRAM PARA REACTIVAR TIMERS**
+**Última actualización:** 2026-12-12 13:45 (Lima, PET -05)
+**Estado actual:** **FASE 1 CERRADA Y ACTIVA EN PRODUCCIÓN (TIMERS REACTIVADOS PARA LUNES 2026-12-14 05:00 AM LIMA) + FASE 2.1 (EXTENSIONES PLAYWRIGHT) CONSTRUIDA Y VERIFICADA**
 **Ubicación canónica en VPS:**
 - `/srv/orbital/workspaces/orbitalframeworks-landingpage/docs/HANDOFF_LINKEDIN_OVERHAUL_LIVE.md`
 - Espejo en worktree: `/srv/orbital/workspaces/orbitalframeworks-landingpage/tests/isolated-release-worktree/docs/HANDOFF_LINKEDIN_OVERHAUL_LIVE.md`
 
 ---
 
-## 1. REGLA CRÍTICA DE CONTINUIDAD (PARA CHATGPT U OTRA CUENTA DE GEMINI)
-- **NO reactivar los 3 timers de autopilot (`produce`, `blog`, `social`) sin confirmación explícita ("OK") del usuario** tras revisar la comparativa visual ya enviada por Telegram (`Orbital Relay`, mensajes `2491–2498`).
-- Si el usuario ya dio el "OK" visual, ejecuta primero la sección **4. Reactivación Limpia** y luego avanza con **5. Fase 2**.
-- Infraestructura propia de LinkedIn: Playwright autenticado en `/srv/orbital/runtimes/private/social-release/bin/linkedin-unified-api.mjs` (sesiones `company` y `personal` verificadas en `SESSION_VERIFIED`). No asumir límites de la API oficial de LinkedIn.
+## 1. ESTADO OPERATIVO ACTUAL Y DIVISIÓN DE TRABAJO (GEMINI VS. CHATGPT)
+- **Autopilot LinkedIn (`origin/main` commit `fba9fce`):**
+  - Logo oscuro `docs/social/_shared/assets/logo-wordmark-dark.png` corregido preservando los símbolos `< >` en rojo oficial de Orbital Frameworks (`480×45`, `13.5 KB`, `382` px rojos) y texto/barra en `#102A43`.
+  - Los **3 timers de systemd están ACTIVOS (`active/enabled`)**:
+    - `orbital-linkedin-autopilot-produce.timer`: Lun `2026-12-14 10:00 UTC` (**05:00 AM Lima**)
+    - `orbital-linkedin-autopilot-blog.timer`: Lun `2026-12-14 13:15 UTC` (**08:15 AM Lima**)
+    - `orbital-linkedin-autopilot-social.timer`: Lun `2026-12-14 14:32 UTC` (**09:32 AM Lima**)
+- **Fase 2.1 (Extensiones Playwright en `/srv/orbital/runtimes/private/social-release/bin/`) — COMPLETADA POR GEMINI:**
+  1. `linkedin-metrics-collector.mjs` — **VERIFICADO EN VIVO**: recolectó `7 seguidores` y métricas reales de los 4 últimos posts (`inventario`: 19 imp / 10 clics / 52.63% CTR; `onboarding`: 10 imp / 0 clics; `compras`: 21 imp / 9 clics / 42.86% CTR; `cobranzas`: 9 imp / 0 clics) en `/srv/orbital/runtimes/private/social-release/state/performance_log.csv` y `performance_metrics.json`.
+  2. `linkedin-invite-followers.mjs` — **VERIFICADO EN VIVO (Paso 1 solo lectura)**: al abrir el modal `Invitar a seguir`, LinkedIn mostró el bloqueo real **"Desbloquea las invitaciones a seguirte"** porque faltan completar 4 campos en la página de empresa (*Sector*, *Tamaño de la empresa*, *Sitio web* -> `https://orbitalframeworks.dev/`, *Resumen*). Una vez completados en LinkedIn Admin (`Editar página`), re-ejecutar `--mode inspect` leerá el saldo real exacto de créditos mensuales y `--mode invite --limit 10` invitará gradualmente priorizando ICP.
+  3. `linkedin-company-comments.mjs` — **VERIFICADO EN `--dry-run`**: descubre posts B2B/operaciones/ERP/PYME Perú-LATAM (`--mode discover --notify-telegram`), bloquea estrictamente cualquier pitch comercial o URL (`pitchBlocked: true`), y publica como empresa (`actorCompanyId=134014070`) únicamente con `--mode comment` tras aprobación humana.
+- **Tareas delegadas específicamente a ChatGPT (ver Secciones 5 y 6):**
+  1. Conectar auto-deploy nativo **GitHub <-> Cloudflare Pages** (usando conectores de ChatGPT / Dashboard).
+  2. Auditar de forma independiente los cambios de Fase 1 (`fba9fce`) y Fase 2.1 (`social-release/bin/`).
+  3. Construir microdiagnóstico `/diagnostico/` + `/r/diagnostico` reutilizando `ContactCapturePanel.tsx`, `src/analytics.ts` y `functions/api/lead-intake.js`.
+  4. Entregar firma HTML limpia para `contact@orbitalframeworks.dev` con enlace discreto a LinkedIn y `/diagnostico/`.
 
 ---
 
