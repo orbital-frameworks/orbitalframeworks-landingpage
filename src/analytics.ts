@@ -15,7 +15,7 @@ const consentKey = 'orbital-analytics-consent'
 export type LaneId = 'b2b_ops' | 'product_idea'
 
 export interface TelemetryPayload {
-  event: 'section_dwell' | 'scroll_depth' | 'lane_selection' | 'contact_intent' | 'page_view'
+  event: 'section_dwell' | 'scroll_depth' | 'lane_selection' | 'contact_intent' | 'page_view' | 'diagnostic_complete' | 'diagnostic_contact_accepted'
   path: string
   timestamp: number
   depth?: number
@@ -120,6 +120,11 @@ export function sendTelemetry(payload: TelemetryPayload | TelemetryPayload[]): b
   }
 
   return false
+}
+
+export function trackDiagnosticEvent(event: 'diagnostic_complete' | 'diagnostic_contact_accepted') {
+  sendTelemetry({ event, path: '/diagnostico/', timestamp: Date.now() })
+  if (measurementId && isConsentGranted()) gtag('event', event, { source_page: '/diagnostico/' })
 }
 
 export function trackLaneSelection(lane: LaneId, meta?: Record<string, unknown>) {

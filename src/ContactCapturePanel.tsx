@@ -2,6 +2,7 @@ import { useState, useId, type FormEvent } from 'react'
 import {
   trackContactIntent,
   trackLaneSelection,
+  trackDiagnosticEvent,
   getSelectedLane,
   type LaneId,
 } from './analytics'
@@ -31,6 +32,7 @@ export interface ContactCapturePanelProps {
   gmailLabel?: string
   customSubject?: string
   customBody?: string
+  diagnosticSummary?: string
   onCopyEmail?: () => Promise<boolean> | boolean
 }
 
@@ -66,6 +68,7 @@ export default function ContactCapturePanel({
   gmailLabel = 'Abrir en Gmail ↗',
   customSubject,
   customBody,
+  diagnosticSummary,
   onCopyEmail,
 }: ContactCapturePanelProps) {
   const [lane, setLane] = useState<LaneId>(() => initialLane || getSelectedLane() || 'b2b_ops')
@@ -92,7 +95,7 @@ export default function ContactCapturePanel({
 
   const info = LANE_INFO[lane]
   const effSubj = customSubject || info.subj
-  const effBody = customBody || (
+  const effBody = diagnosticSummary ? `${diagnosticSummary}\nDetalle: ${message.trim()}\nContacto: ${contact.trim()}` : customBody || (
     message.trim() || contact.trim()
       ? `${info.body}\nDetalle: ${message.trim()}\nContacto: ${contact.trim()}`
       : info.body
@@ -124,7 +127,7 @@ export default function ContactCapturePanel({
 
   const submit = async (isRetry = false) => {
     const c = contact.trim()
-    const m = message.trim()
+    const m = diagnosticSummary ? `${diagnosticSummary}\nDetalle adicional: ${message.trim()}`.slice(0, 1000) : message.trim()
 
     if (!c) {
       setUxState('empty')
@@ -167,10 +170,16 @@ export default function ContactCapturePanel({
       })
       if (res.ok) {
         const d = await res.json().catch(() => ({}))
+        if (diagnosticSummary && (d.ok !== true || d.status !== 'success' || !d.lead_id)) {
+          setUxState('partial_degraded')
+          setStatusMsg('No se pudo confirmar el envío. Datos conservados:')
+          return
+        }
         setUxState('success')
         setLeadId(d.lead_id || '')
         setStatusMsg(d.message || 'Consulta recibida.')
         setLastSub(`${c}:${m}`)
+        if (diagnosticSummary) trackDiagnosticEvent('diagnostic_contact_accepted')
         return
       }
       setUxState(res.status === 400 ? 'invalid_input' : 'partial_degraded')
@@ -299,6 +308,7 @@ export default function ContactCapturePanel({
                 <div><strong>Carril:</strong> {LANE_INFO[lane].title}</div>
                 <div><strong>Contacto:</strong> {contact}</div>
                 {message.trim() && <div><strong>Detalle:</strong> {message}</div>}
+                {diagnosticSummary && <div><strong>Diagnóstico:</strong> incluido en el mensaje de correo.</div>}
               </div>
               <div className="contactFeedbackActions">
                 <a className="btn btnPrimary" href={mailtoUrl} onClick={() => trackContactIntent('email', { source_page: sourcePage, lane })}>

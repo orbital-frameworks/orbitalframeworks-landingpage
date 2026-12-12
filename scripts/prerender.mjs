@@ -24,6 +24,14 @@ const baseStructuredData = JSON.parse(structuredDataMatch[1])
 
 const pages = [
   {
+    pathname: '/diagnostico/',
+    output: 'dist/diagnostico/index.html',
+    title: 'Diagnóstico operativo para empresas | Orbital Frameworks',
+    description: 'Cinco preguntas para identificar un primer paso para mejorar procesos operativos, sin registro obligatorio.',
+    canonical: 'https://orbitalframeworks.dev/diagnostico/',
+    dateModified: '2026-12-12',
+  },
+  {
     pathname: '/empresas/',
     output: 'dist/empresas/index.html',
     title: 'Software a medida y automatización para empresas | Orbital Frameworks',

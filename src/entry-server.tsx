@@ -10,6 +10,7 @@ import NotFoundPage from './NotFoundPage.tsx'
 import ServicePage from './ServicePage.tsx'
 import BlogIndexPage from './BlogIndexPage.tsx'
 import BlogPostPage from './BlogPostPage.tsx'
+import DiagnosticPage from './DiagnosticPage.tsx'
 import { isCaseStudySlug } from './caseStudies'
 import { isServiceSlug } from './servicesData'
 import { isBlogPostSlug } from './blogData'
@@ -22,6 +23,7 @@ function resolvePage(pathname: string) {
   if (p === '/sobre-orbital-frameworks') return <AboutPage />
   if (p === '/evidencia') return <ProofHubPage />
   if (p === '/blog') return <BlogIndexPage />
+  if (p === '/diagnostico' || p === '/diagnostico/index.html') return <DiagnosticPage />
   const blogMatch = p.match(/^\/blog\/([^/]+)$/)
   const blogSlug = blogMatch?.[1]
   if (blogSlug && isBlogPostSlug(blogSlug)) return <BlogPostPage slug={blogSlug} />

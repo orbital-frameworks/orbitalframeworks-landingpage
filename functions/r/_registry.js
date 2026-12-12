@@ -5,6 +5,11 @@
 export const DEFAULT_ORIGIN = 'https://orbitalframeworks.dev'
 
 export const SHORT_LINKS = Object.freeze({
+  diagnostico: {
+    slug: 'diagnostico',
+    pathname: '/diagnostico/',
+    campaign: 'camp_diagnostico_operativo',
+  },
   inventario: {
     slug: 'digitalizacion-inventario-tiempos-reales-pyme',
     campaign: 'camp_inventario_tiempo_real_pyme',
@@ -96,7 +101,7 @@ export function resolveShortLink(rawCode) {
 
 export function buildShortRedirectUrl(entry, { origin = DEFAULT_ORIGIN, searchParams = null } = {}) {
   const cleanOrigin = origin.replace(/\/+$/, '')
-  const target = new URL(`/blog/${entry.slug}/`, `${cleanOrigin}/`)
+  const target = new URL(entry.pathname || `/blog/${entry.slug}/`, `${cleanOrigin}/`)
   target.searchParams.set('utm_source', entry.source || 'linkedin')
   target.searchParams.set('utm_medium', entry.medium || 'organic_social')
   target.searchParams.set('utm_campaign', entry.campaign)

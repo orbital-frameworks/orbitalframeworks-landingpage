@@ -1,0 +1,22 @@
+.diagnosticMain { width: min(100% - 36px, 800px); margin: 0 auto; padding: clamp(32px, 6vw, 72px) 0 32px; }
+.diagnosticIntro { margin-bottom: 32px; }
+.diagnosticKicker { color: var(--orbital-teal); font-size: 14px; font-weight: 600; margin: 0 0 12px; }
+.diagnosticIntro h1, .diagnosticResult h2 { font: 700 clamp(38px, 6vw, 62px)/1.06 var(--font-display); color: var(--orbital-white); margin: 0 0 16px; }
+.diagnosticIntro p, .diagnosticResult p { max-width: 65ch; }
+.diagnosticLink, .diagnosticFooter a { color: var(--orbital-teal); text-decoration: underline; text-underline-offset: 3px; }
+.diagnosticQuiz { display: grid; gap: 22px; }
+.diagnosticProgress { color: var(--orbital-teal); font-size: 14px; margin: 0; }
+.diagnosticQuiz fieldset { min-width: 0; padding: 16px; margin: 0; border: 1px solid #385167; border-radius: 10px; }
+.diagnosticQuiz legend { color: var(--orbital-white); font-weight: 600; padding: 0 6px; }
+.diagnosticOptions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+.diagnosticOption { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 10px 12px; border: 1px solid #385167; border-radius: 6px; cursor: pointer; }
+.diagnosticOption.selected { border-color: var(--orbital-teal); background: rgba(0, 210, 211, .09); }
+.diagnosticOption input { accent-color: var(--orbital-teal); flex: 0 0 auto; }
+.diagnosticOption:focus-within { outline: 2px solid var(--orbital-teal); outline-offset: 2px; }
+.diagnosticQuiz .btn:disabled { opacity: .55; cursor: not-allowed; }
+.diagnosticResult { border-top: 1px solid #385167; padding-top: 24px; }
+.diagnosticResult h3 { color: var(--orbital-white); margin-top: 24px; }
+.diagnosticNote { font-size: 14px; color: #becbd5; }
+.diagnosticResult .contactCapturePanel { margin-top: 28px; }
+.diagnosticFooter { display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid #385167; padding-top: 18px; margin-top: 36px; font-size: 14px; }
+@media (max-width: 520px) { .diagnosticOptions { grid-template-columns: 1fr; } .diagnosticLink { font-size: 13px; text-align: right; } }

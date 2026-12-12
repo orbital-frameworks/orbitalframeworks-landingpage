@@ -17,12 +17,27 @@ test('1. Every SHORT_LINKS entry maps to an existing blog slug in src/blogData.t
   assert.ok(entries.length >= 18, `Expected at least 18 short links, got ${entries.length}`)
   for (const [alias, entry] of entries) {
     assert.match(alias, /^[a-z0-9-]+$/, `Invalid alias: ${alias}`)
+    if (entry.pathname) {
+      assert.equal(entry.pathname, '/diagnostico/')
+      assert.equal(alias, 'diagnostico')
+      continue
+    }
     assert.ok(
       blogData.includes(`'${entry.slug}'`),
       `Alias "${alias}" points to unknown blog slug "${entry.slug}"`,
     )
     assert.ok(entry.campaign && entry.campaign.length > 3, `Missing campaign for ${alias}`)
   }
+})
+
+test('diagnostic alias redirects to the quiz, preserving safe attribution', async () => {
+  const res = await shortLinkOnRequest({ request: new Request(reqUrl('/r/diagnostico?utm_content=post&evil=1')), env: {}, params: { code: 'diagnostico' } })
+  assert.equal(res.status, 302)
+  const loc = new URL(res.headers.get('Location'))
+  assert.equal(loc.pathname, '/diagnostico/')
+  assert.equal(loc.searchParams.get('utm_campaign'), 'camp_diagnostico_operativo')
+  assert.equal(loc.searchParams.get('utm_content'), 'post')
+  assert.equal(loc.searchParams.get('evil'), null)
 })
 
 test('2. /r/<alias> redirects 302 to canonical blog URL with full LinkedIn UTM and noindex header', async () => {

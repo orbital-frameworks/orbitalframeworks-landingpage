@@ -403,7 +403,28 @@ export async function handleLeadIntake(request, env) {
 
   // Dispatch 1: Telegram Relay
   const telegramRelayUrl = env?.TELEGRAM_RELAY_URL || env?.ORBITAL_RELAY_URL
-  if (telegramRelayUrl) {
+  if (sanitized.sourcePage === '/diagnostico/') {
+    let accepted = false
+    if (telegramRelayUrl) {
+      try {
+        const result = await fetch(telegramRelayUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ text: telegramMessage, parse_mode: 'Markdown', lead_id: leadId, opportunity }),
+          signal: AbortSignal.timeout(15000),
+        })
+        accepted = result.ok
+      } catch {
+        console.error('[EDGE_DISPATCH] Diagnostic Telegram relay unavailable')
+      }
+    }
+    if (!accepted) {
+      return new Response(JSON.stringify({ ok: false, status: 'relay_unavailable' }), {
+        status: 503,
+        headers: { ...cors, 'Content-Type': 'application/json; charset=utf-8' },
+      })
+    }
+  } else if (telegramRelayUrl) {
     dispatchPromises.push(
       fetch(telegramRelayUrl, {
         method: 'POST',
