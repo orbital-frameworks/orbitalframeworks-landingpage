@@ -17,6 +17,7 @@ export type BlogPostSlug =
   | 'control-compras-internas-aprobaciones-b2b-trazables'
   | 'onboarding-clientes-b2b-traspaso-ventas-operaciones'
   | 'digitalizacion-inventario-tiempos-reales-pyme'
+  | 'corte-accesos'
 
 
 export type BlogSection = {
@@ -67,6 +68,98 @@ export type BlogPost = {
 }
 
 export const blogPosts: Record<BlogPostSlug, BlogPost> = {
+  'corte-accesos': {
+  "slug": "corte-accesos",
+  "route": "/blog/corte-accesos/",
+  "canonical": "https://orbitalframeworks.dev/blog/corte-accesos/",
+  "title": "Baja de accesos de exempleados: regla operativa de revocación",
+  "metaTitle": "Baja de accesos de exempleados: regla operativa de revocación | Orbital Insights",
+  "metaDescription": "Cómo organizar la baja de accesos de exempleados, asignar responsables y comprobar que las cuentas se deshabilitaron y las credenciales se revocaron.",
+  "eyebrow": "Orbital Insights · Seguridad Operativa",
+  "datePublished": "2026-12-14",
+  "dateModified": "2026-12-14",
+  "readingTime": "5 min de lectura",
+  "status": "PUBLISHED",
+  "statusLabel": "",
+  "statusNotice": "",
+  "prioritizedOwnerQuestion": "¿Quién deshabilita los accesos cuando sale un colaborador y cómo se confirma el cierre?",
+  "author": {
+    "name": "Orbital Frameworks",
+    "type": "Organization",
+    "url": "https://orbitalframeworks.dev/sobre-orbital-frameworks/"
+  },
+  "lead": "Si una cuenta sigue activa después de la salida de un colaborador, conserva una vía de acceso a los sistemas de la empresa. Define quién recibe el aviso de salida, quién deshabilita las cuentas y cómo queda registrada la revocación.",
+  "sections": [
+    {
+      "heading": "1. Por qué la revocación no puede esperar",
+      "content": [
+        "Una cuenta que quedó activa o una credencial compartida que sigue vigente pueden conservar el acceso a información de la empresa después de la salida de un colaborador.",
+        "Como regla operativa propuesta por Orbital, programa la desactivación de cuentas y la revocación de credenciales para el momento efectivo de la salida. Deja acordado quién comunica la salida y quién ejecuta el corte."
+      ]
+    },
+    {
+      "heading": "2. Qué dicen NIST y CISA sobre la baja de accesos",
+      "content": [
+        "El control PS-4 de NIST SP 800-53 Rev. 5 establece que el acceso se deshabilite dentro del período que defina la organización y que los autenticadores y credenciales asociados se terminen o revoquen al concluir el empleo. Su guía señala que la ejecución oportuna es esencial en separaciones por causa y que, en ciertas situaciones, se considere deshabilitar las cuentas antes de notificar a la persona.",
+        "La guía CISA/ISC de 2024 aborda el acceso a instalaciones y sistemas de TI y recomienda medidas antes, durante y después de la salida; también incluye una lista de comprobación de salida basada en el riesgo.",
+        "La revisión posterior sirve para confirmar y registrar el cierre realizado y cualquier cuenta pendiente; no concede tiempo adicional de acceso ni sustituye el corte en el momento efectivo de la salida."
+      ]
+    },
+    {
+      "heading": "3. Regla operativa para la baja de accesos",
+      "content": [
+        "Paso 1. Deja escrito que, para esta regla operativa, el corte se programa al momento efectivo de la salida. PS-4 de NIST deja el plazo de deshabilitación definido por la organización; documenta también quién avisa, qué sistemas se revisan y quién ejecuta cada acción.",
+        "Paso 2. Al hacerse efectiva la salida, deshabilita las cuentas y revoca las credenciales y métodos de autenticación asociados a la persona.",
+        "Paso 3. En separaciones por causa, coordina Personas y TI con antelación. Cuando las circunstancias lo justifiquen, deshabilita las cuentas antes de avisar.",
+        "Paso 4. Confirma el cierre después del corte. Revisa las cuentas de la lista, registra quién completó la baja y cuándo, y asigna responsable a cualquier acceso pendiente. Esta revisión confirma lo realizado; no concede tiempo adicional de acceso."
+      ]
+    },
+    {
+      "heading": "4. Señales de que tu proceso de baja de accesos tiene fallas",
+      "content": [
+        "Accesos de excolaboradores que siguen activos semanas después de la separación.",
+        "Credenciales compartidas entre personas sin registro de quién usa cada cuenta.",
+        "No existe un responsable ni un plazo definido para deshabilitar accesos tras una renuncia o despido.",
+        "Las cuentas se deshabilitan solo cuando alguien lo recuerda, sin seguimiento ni trazabilidad del quién, cuándo y por qué."
+      ]
+    },
+    {
+      "heading": "5. Tecnología al servicio de una separación ordenada",
+      "content": [
+        "Un registro con el sistema, la cuenta, la fecha de baja y el responsable ayuda a detectar accesos pendientes. Si la empresa ya trabaja con tickets, puede usar un ticket por salida y confirmar el cierre de cada sistema en ese mismo registro."
+      ]
+    }
+  ],
+  "decisionMatrix": [],
+  "internalLinks": [
+    {
+      "anchor": "Automatización de procesos operativos",
+      "url": "/servicios/automatizacion-procesos/",
+      "label": "Automatización de flujos de atención, pedidos y datos con supervisión humana."
+    },
+    {
+      "anchor": "Desarrollo de software a medida",
+      "url": "/servicios/desarrollo-software-medida/",
+      "label": "Sistemas de gestión con control de roles y trazabilidad por operación."
+    },
+    {
+      "anchor": "Caso público Checkio",
+      "url": "/casos/checkio/",
+      "label": "Ejemplo de digitalización operativa con registro trazable y panel administrativo."
+    },
+    {
+      "anchor": "Caso público PeruLog Pallets",
+      "url": "/casos/perulog-pallets/",
+      "label": "Estructuración de flujos operativos eficientes con catálogo, especificaciones y cotización."
+    }
+  ],
+  "cta": {
+    "headline": "¿Los accesos de tus excolaboradores siguen activos después de su salida?",
+    "description": "Revisamos tu proceso de baja de accesos para definir plazos internos, responsables y trazas de revocación antes de que un acceso olvidado se convierta en un incidente.",
+    "subject": "Consulta sobre baja de accesos y revocación de credenciales - Orbital Insights",
+    "body": "Hola Orbital Frameworks,\n\nLeí la nota sobre baja de accesos de exempleados y quiero evaluar nuestra operación:\n\n1. Cómo deshabilitan hoy accesos y credenciales tras una separación:\n2. Cantidad aproximada de personas, cuentas y sistemas involucrados:\n3. Principal fricción actual (accesos olvidados, credenciales compartidas, sin plazo definido):\n4. Objetivo operativo que buscan resolver:\n\nEscríbenos a contact@orbitalframeworks.dev.\n"
+  }
+},
   'digitalizacion-inventario-tiempos-reales-pyme': {
   "slug": "digitalizacion-inventario-tiempos-reales-pyme",
   "route": "/blog/digitalizacion-inventario-tiempos-reales-pyme/",

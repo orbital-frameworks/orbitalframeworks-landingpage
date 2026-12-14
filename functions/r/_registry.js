@@ -5,6 +5,10 @@
 export const DEFAULT_ORIGIN = 'https://orbitalframeworks.dev'
 
 export const SHORT_LINKS = Object.freeze({
+  'corte-accesos': {
+    slug: 'corte-accesos',
+    campaign: 'camp_corte_accesos',
+  },
   diagnostico: {
     slug: 'diagnostico',
     pathname: '/diagnostico/',
