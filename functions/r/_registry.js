@@ -5,6 +5,10 @@
 export const DEFAULT_ORIGIN = 'https://orbitalframeworks.dev'
 
 export const SHORT_LINKS = Object.freeze({
+  'enlaces-cortos': {
+    slug: 'enlaces-cortos-propios-atribucion-campanas-b2b',
+    campaign: 'camp_enlaces_cortos_b2b',
+  },
   'corte-accesos': {
     slug: 'corte-accesos',
     campaign: 'camp_corte_accesos',

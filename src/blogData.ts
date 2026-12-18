@@ -18,6 +18,7 @@ export type BlogPostSlug =
   | 'onboarding-clientes-b2b-traspaso-ventas-operaciones'
   | 'digitalizacion-inventario-tiempos-reales-pyme'
   | 'corte-accesos'
+  | 'enlaces-cortos-propios-atribucion-campanas-b2b'
 
 
 export type BlogSection = {
@@ -68,6 +69,89 @@ export type BlogPost = {
 }
 
 export const blogPosts: Record<BlogPostSlug, BlogPost> = {
+  'enlaces-cortos-propios-atribucion-campanas-b2b': {
+  "slug": "enlaces-cortos-propios-atribucion-campanas-b2b",
+  "route": "/blog/enlaces-cortos-propios-atribucion-campanas-b2b/",
+  "canonical": "https://orbitalframeworks.dev/blog/enlaces-cortos-propios-atribucion-campanas-b2b/",
+  "title": "Cómo Orbital usa enlaces cortos para identificar campañas B2B",
+  "metaTitle": "Cómo Orbital usa enlaces cortos para identificar campañas B2B | Orbital Insights",
+  "metaDescription": "Arquitectura de enlaces cortos en dominio propio: cómo Orbital acopla alias, destino y etiquetas UTM en un registro central con redirección 302 verificable.",
+  "eyebrow": "Orbital Insights · Software y Sistemas",
+  "datePublished": "2026-12-18",
+  "dateModified": "2026-12-18",
+  "readingTime": "5 min de lectura",
+  "status": "PUBLISHED",
+  "statusLabel": "",
+  "statusNotice": "",
+  "prioritizedOwnerQuestion": "¿Cómo funciona un enlace corto en dominio propio para llegar al artículo exacto y conservar las etiquetas de campaña sin ensuciar la publicación?",
+  "author": {
+    "name": "Orbital Frameworks",
+    "type": "Organization",
+    "url": "https://orbitalframeworks.dev/sobre-orbital-frameworks/"
+  },
+  "lead": "Antes de publicar un enlace en LinkedIn, el equipo necesita certeza sobre dos cosas: a qué página exacta llega el lector y con qué etiqueta de campaña quedará identificada la visita. Cuando cada persona arma parámetros UTM a mano o usa acortadores externos sin control, es fácil que el enlace abra bien pero registre la campaña equivocada. En Orbital resolvimos esto con un registro central de enlaces cortos bajo nuestro propio dominio.",
+  "sections": [
+    {
+      "heading": "1. El problema operativo de compartir URLs largas con parámetros manuales",
+      "content": [
+        "En publicaciones B2B, pegar una URL extensa con parámetros utm_source, utm_medium y utm_campaign empeora la lectura del comentario y aumenta el riesgo de errores de tipeo al copiarla entre herramientas.",
+        "Si además cada canal o integrante del equipo escribe el nombre de la campaña por separado, aparecen variantes inconsistentes para una misma pieza y se pierde trazabilidad al revisar de dónde vino cada visita."
+      ]
+    },
+    {
+      "heading": "2. La decisión de arquitectura: registrar juntos alias, destino y campaña",
+      "content": [
+        "En lugar de delegar la atribución a parámetros armados manualmente en cada publicación, Orbital mantiene un registro central inmutable en el código del sitio. Cada entrada asocia un alias corto, la ruta o slug de destino y el identificador único de campaña.",
+        "Esta separación permite que el enlace compartido en comentarios o biografías sea breve y legible, mientras la lógica de etiquetado vive versionada junto al proyecto y no depende de memoria humana."
+      ]
+    },
+    {
+      "heading": "3. Recorrido real: qué ocurre al abrir /r/inventario",
+      "content": [
+        "Tomemos un caso publicado y verificable en nuestro repositorio: el alias /r/inventario. Cuando un usuario abre https://orbitalframeworks.dev/r/inventario mediante GET o HEAD, el manejador normaliza el código recibido (recorta espacios, pasa a minúsculas, limpia barras y valida caracteres alfanuméricos con guiones).",
+        "A continuación consulta el registro central y encuentra la entrada inventario, asociada al slug digitalizacion-inventario-tiempos-reales-pyme y a la campaña camp_inventario_tiempo_real_pyme.",
+        "Con esa entrada, el servidor construye la URL final y responde con un código HTTP 302 hacia https://orbitalframeworks.dev/blog/digitalizacion-inventario-tiempos-reales-pyme/ añadiendo utm_source=linkedin, utm_medium=organic_social y utm_campaign=camp_inventario_tiempo_real_pyme.",
+        "La respuesta incluye además cabeceras explícitas de control: X-Robots-Tag en noindex, nofollow para no indexar redirecciones, Referrer-Policy en strict-origin-when-cross-origin y Cache-Control público por 300 segundos. Si el alias no existe en el registro, el manejador devuelve 404; si recibe un método distinto de GET o HEAD, responde 405."
+      ]
+    },
+    {
+      "heading": "4. Alcance de la evidencia y comprobación antes de publicar",
+      "content": [
+        "Conviene delimitar con precisión qué demuestra esta arquitectura: la redirección garantiza en la respuesta HTTP que el alias resuelve al destino correcto con las etiquetas de campaña esperadas. Cualquier análisis posterior de volumen de visitas, leads o conversión requiere cruzar esos parámetros con la herramienta de analítica correspondiente.",
+        "Como comprobación práctica antes de distribuir cualquier publicación, el equipo abre el enlace corto exacto del comentario y verifica dos datos en la barra de destino: que la ruta corresponda al artículo o página prevista y que los parámetros utm_source, utm_medium y utm_campaign coincidan con la campaña planificada."
+      ]
+    }
+  ],
+  "decisionMatrix": [],
+  "internalLinks": [
+    {
+      "anchor": "Control de inventario en tiempo real para PYMEs B2B",
+      "url": "/blog/digitalizacion-inventario-tiempos-reales-pyme/",
+      "label": "Artículo de destino usado en el ejemplo de redirección /r/inventario."
+    },
+    {
+      "anchor": "Desarrollo de software a medida",
+      "url": "/servicios/desarrollo-software-medida/",
+      "label": "Diseño e implementación de sistemas web y flujos operativos a medida."
+    },
+    {
+      "anchor": "Automatización de procesos operativos",
+      "url": "/servicios/automatizacion-procesos/",
+      "label": "Integración de flujos comerciales y operativos con trazabilidad."
+    },
+    {
+      "anchor": "Caso público Checkio",
+      "url": "/casos/checkio/",
+      "label": "Ejemplo de sistema operativo propio con registro trazable y panel administrativo."
+    }
+  ],
+  "cta": {
+    "headline": "¿Tus campañas B2B comparten enlaces sin control centralizado de destino y etiquetas?",
+    "description": "Diseñamos e implementamos flujos web y sistemas a medida con trazabilidad operativa clara desde el primer clic hasta tu operación interna.",
+    "subject": "Consulta sobre arquitectura web y trazabilidad de campañas - Orbital Insights",
+    "body": "Hola Orbital Frameworks,\n\nLeí la nota sobre enlaces cortos propios para campañas B2B y quiero evaluar nuestra operación:\n\n1. Qué canales o campañas comparten hoy enlaces hacia su sitio:\n2. Cómo asignan y verifican hoy destinos y etiquetas UTM:\n3. Principal fricción actual (enlaces rotos, etiquetas inconsistentes, falta de registro central):\n4. Objetivo operativo que buscan resolver:\n\nEscríbenos a contact@orbitalframeworks.dev.\n"
+  }
+},
   'corte-accesos': {
   "slug": "corte-accesos",
   "route": "/blog/corte-accesos/",

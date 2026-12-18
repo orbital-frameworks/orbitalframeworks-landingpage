@@ -8,6 +8,14 @@
     <lastBuildDate>Tue, 10 Nov 2026 16:30:00 GMT</lastBuildDate>
     <atom:link href="https://orbitalframeworks.dev/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Cómo Orbital usa enlaces cortos para identificar campañas B2B</title>
+      <link>https://orbitalframeworks.dev/blog/enlaces-cortos-propios-atribucion-campanas-b2b/</link>
+      <guid isPermaLink="true">https://orbitalframeworks.dev/blog/enlaces-cortos-propios-atribucion-campanas-b2b/</guid>
+      <pubDate>Fri, 18 Dec 2026 13:15:01 GMT</pubDate>
+      <description>Arquitectura de enlaces cortos en dominio propio: cómo Orbital acopla alias, destino y etiquetas UTM en un registro central con redirección 302 verificable.</description>
+      <author>contact@orbitalframeworks.dev (Orbital Frameworks)</author>
+    </item>
+    <item>
       <title>Baja de accesos de exempleados: regla operativa de revocación</title>
       <link>https://orbitalframeworks.dev/blog/corte-accesos/</link>
       <guid isPermaLink="true">https://orbitalframeworks.dev/blog/corte-accesos/</guid>
