@@ -69,6 +69,37 @@ check('Structured logo uses published asset', html.includes('https://orbitalfram
 check('Published sitemap matches repository', sitemap.trim() === expectedSitemap.trim())
 check('HTTPS final URL', pageResponse.url.startsWith('https://'), pageResponse.url)
 
+// A matching XML file alone does not prove its destinations are indexable.
+// Check the actual canonical URLs without following redirects. Keep failures
+// isolated so one bad URL does not prevent diagnosis of the remaining pages.
+const sitemapUrls = Array.from(sitemap.matchAll(/<loc>\s*([^<]+)\s*<\/loc>/g), match => match[1].trim())
+check('Sitemap contains unique URLs', sitemapUrls.length > 0 && new Set(sitemapUrls).size === sitemapUrls.length, `${sitemapUrls.length} URLs`)
+for (let i = 0; i < sitemapUrls.length; i += 5) {
+  const results = await Promise.all(sitemapUrls.slice(i, i + 5).map(async (url) => {
+    try {
+      const canonical = new URL(url)
+      if (canonical.origin !== 'https://orbitalframeworks.dev' || canonical.search || canonical.hash) {
+        return { url, passed: false, detail: 'Non-canonical sitemap URL' }
+      }
+      const response = await fetch(new URL(canonical.pathname, origin), {
+        redirect: 'manual',
+        headers: { 'user-agent': 'OrbitalFrameworks-Deployment-Verification/1.0' },
+        signal: AbortSignal.timeout(12000),
+      })
+      const body = await response.text()
+      const canonicals = Array.from(body.matchAll(/<link\s+rel="canonical"\s+href="([^"]+)"/gi), match => match[1])
+      const noindex = /<meta\s+name="(?:robots|googlebot)"\s+content="[^"]*\bnoindex\b/i.test(body) ||
+        /\bnoindex\b/i.test(response.headers.get('x-robots-tag') ?? '')
+      const passed = response.status === 200 && (response.headers.get('content-type') ?? '').includes('text/html') &&
+        canonicals.length === 1 && canonicals[0] === url && !noindex
+      return { url, passed, detail: `HTTP ${response.status}; canonical=${canonicals.join(', ') || '(missing)'}; noindex=${noindex}` }
+    } catch (error) {
+      return { url, passed: false, detail: `UNREACHABLE: ${error.message}` }
+    }
+  }))
+  for (const result of results) check(`Sitemap destination ${result.url}`, result.passed, result.detail)
+}
+
 const cacheControl = pageResponse.headers.get('cache-control') ?? '(missing)'
 const age = pageResponse.headers.get('age') ?? '(missing)'
 const hsts = pageResponse.headers.get('strict-transport-security') ?? '(missing)'
