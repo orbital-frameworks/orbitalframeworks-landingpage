@@ -36,10 +36,20 @@ Conservar las redirecciones y exclusiones legítimas. No convertir 404 en 200, n
 
 Se amplía el verificador existente `npm run verify:production` con comprobaciones individuales de estado, contenido HTML, canónica y noindex de cada URL del sitemap. No se modifica el despliegue ni el contenido público.
 
-## Pendiente de acceso a Search Console
+## Cierre de auditoría directa en Search Console — 2026-12-23
 
-Windsor.ai solo tiene autorizadas las propiedades antiguas y wasy.store; la propiedad sc-domain:orbitalframeworks.dev devuelve cuenta no disponible. El navegador de herramientas redirige a inicio de sesión. No es posible confirmar el número ni los ejemplos de exclusiones actuales de .dev, la canónica elegida por Google o el estado de cambio de dirección.
+Acceso directo a la propiedad `sc-domain:orbitalframeworks.dev`, sin intermediarios. Informe actualizado el 20 de diciembre: 32 URLs indexadas, 13 excluidas. Se revisaron los ejemplos de las cinco categorías (13/13):
 
-Con acceso a la propiedad nueva: consultar el informe de indexación, revisar URLs 404 y duplicadas del sitemap, comparar la fecha de rastreo y la canónica elegida, y corregir únicamente discrepancias reales. Revisar que el sitemap nuevo esté enviado y que el cambio de dirección desde el dominio anterior esté registrado; no retirar prematuramente los 301.
+| Categoría | URLs | Decisión |
+|---|---|---|
+| Canónica alternativa adecuada (7) | Host `www`: `/`, `/privacy`, `/terms`, `/evidencia/`, `/blog/`, `/blog/corte-accesos/`, `/blog/fuente-unica-de-verdad-datos-operativos-silos-empresariales/` | Conservar, Google reconoce la canónica adecuada. |
+| Redirección (2) | HTTP de apex y www, ambos `/` | Intencional; preservar HTTPS. |
+| 404 (1) | `/cdn-cgi/l/email-protection` | Endpoint de Cloudflare, no contenido comercial. |
+| Rastreada sin indexar (1) | `/feed.xml` | RSS, no página de búsqueda. |
+| Duplicada con otra canónica (2) | Apex `/` y `/privacy` | Google aún seleccionaba las rutas equivalentes de .qzz.io (rastreo 11 dic); ambas declaran .dev, permiten rastreo/indexación y responden correctamente. Se solicitó indexación individual el 23 dic; Google confirmó ambas solicitudes. |
+
+Sitemap nuevo enviado el 10 dic, leído el 22 dic, estado Correcto, 34 páginas descubiertas. Banner de traslado activo en la propiedad nueva. No reenviar sitemap ni repetir el traslado. El verificador ampliado se ejecutó de nuevo en producción el 23 dic con salida 0; 34/34 destinos correctos, canónicas exactas y sin noindex. La selección definitiva de la canónica e indexación depende del nuevo rastreo de Google; no se afirma que ya se hayan indexado las dos páginas.
+
+No se cambió contenido, DNS ni despliegue. El verificador y este informe se mantienen en una rama aislada: GitHub Pages tiene publicación legacy desde main y workflow dinámico activo; no se debe disparar Actions de la organización. Integrar únicamente cuando exista una vía que respete esa restricción.
 
 Referencias: https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes y https://support.google.com/webmasters/answer/7440203.
