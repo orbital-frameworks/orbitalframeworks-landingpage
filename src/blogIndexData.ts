@@ -23,6 +23,7 @@ export const BLOG_CATEGORIES: readonly BlogCategory[] = [
 ]
 
 const SLUG_CATEGORIES: Record<string, BlogCategoryId> = {
+  'qa-visual-piezas-linkedin-pyme': 'software-y-sistemas',
   'enlaces-cortos-propios-atribucion-campanas-b2b': 'software-y-sistemas',
   'corte-accesos': 'automatizacion-y-operaciones',
   'digitalizacion-inventario-tiempos-reales-pyme': 'automatizacion-y-operaciones',

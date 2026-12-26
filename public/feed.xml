@@ -8,6 +8,14 @@
     <lastBuildDate>Tue, 10 Nov 2026 16:30:00 GMT</lastBuildDate>
     <atom:link href="https://orbitalframeworks.dev/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Cómo revisar una imagen de LinkedIn antes de publicarla: el flujo de Orbital</title>
+      <link>https://orbitalframeworks.dev/blog/qa-visual-piezas-linkedin-pyme/</link>
+      <guid isPermaLink="true">https://orbitalframeworks.dev/blog/qa-visual-piezas-linkedin-pyme/</guid>
+      <pubDate>Sat, 26 Dec 2026 19:26:28 GMT</pubDate>
+      <description>Flujo técnico de Orbital para validar imágenes de LinkedIn antes de publicarlas: fuente HTML editable, controles DOM, PNG final 1080x1350 y vista reducida 432x540.</description>
+      <author>contact@orbitalframeworks.dev (Orbital Frameworks)</author>
+    </item>
+    <item>
       <title>Cómo Orbital usa enlaces cortos para identificar campañas B2B</title>
       <link>https://orbitalframeworks.dev/blog/enlaces-cortos-propios-atribucion-campanas-b2b/</link>
       <guid isPermaLink="true">https://orbitalframeworks.dev/blog/enlaces-cortos-propios-atribucion-campanas-b2b/</guid>

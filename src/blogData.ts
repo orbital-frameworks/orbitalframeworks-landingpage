@@ -19,6 +19,7 @@ export type BlogPostSlug =
   | 'digitalizacion-inventario-tiempos-reales-pyme'
   | 'corte-accesos'
   | 'enlaces-cortos-propios-atribucion-campanas-b2b'
+  | 'qa-visual-piezas-linkedin-pyme'
 
 
 export type BlogSection = {
@@ -69,6 +70,88 @@ export type BlogPost = {
 }
 
 export const blogPosts: Record<BlogPostSlug, BlogPost> = {
+  'qa-visual-piezas-linkedin-pyme': {
+  "slug": "qa-visual-piezas-linkedin-pyme",
+  "route": "/blog/qa-visual-piezas-linkedin-pyme/",
+  "canonical": "https://orbitalframeworks.dev/blog/qa-visual-piezas-linkedin-pyme/",
+  "title": "Cómo revisar una imagen de LinkedIn antes de publicarla: el flujo de Orbital",
+  "metaTitle": "Cómo revisar una imagen de LinkedIn antes de publicar | Orbital Insights",
+  "metaDescription": "Flujo técnico de Orbital para validar imágenes de LinkedIn antes de publicarlas: fuente HTML editable, controles DOM, PNG final 1080x1350 y vista reducida 432x540.",
+  "eyebrow": "Orbital Insights · Software y Sistemas",
+  "datePublished": "2026-12-25",
+  "dateModified": "2026-12-25",
+  "readingTime": "5 min de lectura",
+  "status": "PUBLISHED",
+  "statusLabel": "",
+  "statusNotice": "",
+  "prioritizedOwnerQuestion": "¿Cómo comprobar si una imagen para LinkedIn sigue siendo legible al tamaño del feed antes de adjuntarla a la publicación?",
+  "author": {
+    "name": "Orbital Frameworks",
+    "type": "Organization",
+    "url": "https://orbitalframeworks.dev/sobre-orbital-frameworks/"
+  },
+  "lead": "Una imagen puede verse clara al diseñarla en pantalla completa y volverse difícil de leer cuando aparece reducida en el feed de LinkedIn. En equipos pequeños de marketing B2B, detectar un titular recortado o un subtítulo demasiado chico después de publicar obliga a borrar o corregir sobre la marcha. En Orbital resolvimos este problema generando desde una misma fuente editable tanto el PNG final como una vista reducida al tamaño del feed antes de adjuntar el archivo.",
+  "sections": [
+    {
+      "heading": "1. La decisión previa: ¿se entiende el mensaje antes de abrir la imagen?",
+      "content": [
+        "Cuando una persona navega el feed desde el teléfono, la pieza compite por atención en un espacio reducido antes de que alguien decida tocarla para ampliarla. Si la idea principal depende de texto menudo o queda cortada en los bordes, el lector sigue desplazándose sin captar el mensaje.",
+        "Por eso, revisar una pieza únicamente al 100 por ciento de su tamaño nativo deja un punto ciego evidente: valida la nitidez del archivo original, pero no muestra cómo se comporta la jerarquía visual cuando el contenedor se encoge."
+      ]
+    },
+    {
+      "heading": "2. El flujo de Orbital: de fuente HTML editable a PNG final y vista reducida",
+      "content": [
+        "En lugar de exportar gráficos de forma manual sin controles repetibles, Orbital centralizó la generación en el script scripts/render-social-asset.mjs a partir de un archivo source.html editable con tipografías y activos compartidos.",
+        "Antes de guardar cualquier imagen, el renderizador ejecuta comprobaciones automáticas sobre el DOM: exige dimensiones exactas de 1080 por 1350 píxeles, verifica que las fuentes web hayan cargado, impone un piso tipográfico mínimo de 24 píxeles para cuerpo y 16 píxeles para metadatos o etiquetas, y detiene la exportación si detecta desbordes de texto o colisiones.",
+        "Cuando los controles pasan, el modo single exporta el archivo final post-single-v1.png a 1080 por 1350 píxeles y genera automáticamente a partir de ese mismo PNG la vista reducida feed-single-v1.png a 432 por 540 píxeles, dejando registro de pesos, fuentes y verificaciones en render-manifest.json con estado QA_VERIFIED_READY."
+      ]
+    },
+    {
+      "heading": "3. Cómo corregir una línea ilegible o recortada sin rehacer el diseño",
+      "content": [
+        "Como ejemplo demostrativo de uso, supongamos que al revisar una pieza en borrador un subtítulo queda por debajo del umbral de lectura o una tarjeta desborda unos píxeles en el borde inferior. En lugar de retocar un archivo rasterizado en un editor externo, el ajuste se realiza directamente en el HTML y CSS de source.html.",
+        "Al volver a ejecutar el renderizador, las puertas automáticas confirman que no queden desbordes ni textos por debajo del mínimo exigido y regeneran tanto el PNG final como la vista reducida. De este modo, ambos tamaños permanecen sincronizados a partir de una única fuente de verdad."
+      ]
+    },
+    {
+      "heading": "4. Dos comprobaciones finales antes de adjuntar el archivo",
+      "content": [
+        "Tener el archivo exportado no equivale a completar la publicación. Antes de subir la pieza a LinkedIn, conviene separar dos verificaciones concretas: primero, abrir la vista reducida de 432 por 540 píxeles y confirmar que el titular y la idea central se leen sin esfuerzo; segundo, verificar que el PNG efectivamente adjunto en el compositor sea exactamente el mismo archivo post-single-v1.png que pasó la revisión.",
+        "Conviene precisar el alcance de esta práctica: la vista reducida es una simulación local del tamaño en feed que ayuda a prevenir defectos visuales evitables, pero no garantiza por sí sola mayor alcance ni conversión."
+      ]
+    }
+  ],
+  "decisionMatrix": [],
+  "internalLinks": [
+    {
+      "anchor": "Automatización de procesos operativos",
+      "url": "/servicios/automatizacion-procesos/",
+      "label": "Flujos operativos automatizados con validaciones previas y trazabilidad."
+    },
+    {
+      "anchor": "Desarrollo de software a medida",
+      "url": "/servicios/desarrollo-software-medida/",
+      "label": "Construcción de herramientas internas y sistemas web adaptados a cada operación."
+    },
+    {
+      "anchor": "Caso público Checkio",
+      "url": "/casos/checkio/",
+      "label": "Ejemplo de sistema propio de Orbital con flujos trazables y control operativo."
+    },
+    {
+      "anchor": "Control de inventario en tiempo real para PYMEs B2B",
+      "url": "/blog/digitalizacion-inventario-tiempos-reales-pyme/",
+      "label": "Criterios de control operativo y validación en tiempo real antes de ejecutar cambios."
+    }
+  ],
+  "cta": {
+    "headline": "¿Tu equipo publica piezas o entregables operativos sin validación previa automatizada?",
+    "description": "Diseñamos flujos y herramientas internas a medida para que cada entrega pase controles claros antes de salir a producción.",
+    "subject": "Consulta sobre automatización de flujos y QA operativo - Orbital Insights",
+    "body": "Hola Orbital Frameworks,\n\nLeí el artículo sobre revisión visual de piezas antes de publicar y quiero evaluar cómo ordenar un flujo similar en nuestra operación:\n\n1. Qué entregables o piezas revisa hoy tu equipo de forma manual:\n2. Qué errores de formato, lectura o envío ocurren con más frecuencia:\n3. Quién aprueba la versión final antes de distribuirla:\n4. Qué proceso te gustaría validar primero:\n\nEscríbenos a contact@orbitalframeworks.dev.\n"
+  }
+},
   'enlaces-cortos-propios-atribucion-campanas-b2b': {
   "slug": "enlaces-cortos-propios-atribucion-campanas-b2b",
   "route": "/blog/enlaces-cortos-propios-atribucion-campanas-b2b/",
