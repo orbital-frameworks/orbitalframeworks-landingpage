@@ -5,6 +5,10 @@
 export const DEFAULT_ORIGIN = 'https://orbitalframeworks.dev'
 
 export const SHORT_LINKS = Object.freeze({
+  'entrega-confirmada': {
+    slug: 'confirmacion-recepcion-entregas-b2b',
+    campaign: 'camp_confirmacion_recepcion_entregas_b2b',
+  },
   'revision-feed': {
     slug: 'qa-visual-piezas-linkedin-pyme',
     campaign: 'camp_qa_visual_piezas_linkedin',

@@ -20,6 +20,7 @@ export type BlogPostSlug =
   | 'corte-accesos'
   | 'enlaces-cortos-propios-atribucion-campanas-b2b'
   | 'qa-visual-piezas-linkedin-pyme'
+  | 'confirmacion-recepcion-entregas-b2b'
 
 
 export type BlogSection = {
@@ -70,6 +71,77 @@ export type BlogPost = {
 }
 
 export const blogPosts: Record<BlogPostSlug, BlogPost> = {
+  'confirmacion-recepcion-entregas-b2b': {
+  "slug": "confirmacion-recepcion-entregas-b2b",
+  "route": "/blog/confirmacion-recepcion-entregas-b2b/",
+  "canonical": "https://orbitalframeworks.dev/blog/confirmacion-recepcion-entregas-b2b/",
+  "title": "Cómo registrar una entrega parcial sin cerrar el pedido B2B",
+  "metaTitle": "Entregas parciales B2B: cuándo cerrar un pedido | Orbital Insights",
+  "metaDescription": "Regla operativa para registrar recepciones parciales en pymes B2B, mantener el saldo abierto con responsable y fecha, y cerrar el pedido sin perder seguimiento.",
+  "eyebrow": "Orbital Insights · Operaciones y Automatización",
+  "datePublished": "2026-12-28",
+  "dateModified": "2026-12-28",
+  "readingTime": "3 min de lectura",
+  "status": "PUBLISHED",
+  "statusLabel": "",
+  "statusNotice": "",
+  "prioritizedOwnerQuestion": "¿Qué debe registrar el equipo cuando un cliente confirma una entrega parcial antes de cerrar el pedido?",
+  "author": {
+    "name": "Orbital Frameworks",
+    "type": "Organization",
+    "url": "https://orbitalframeworks.dev/sobre-orbital-frameworks/"
+  },
+  "lead": "Imagina un despacho de 10 cajas donde el cliente confirma haber recibido 8. Si el equipo marca el pedido como entregado al ver que la guía salió del almacén, las 2 cajas pendientes desaparecen del seguimiento diario y recién reaparecen cuando el cliente reclama.",
+  "sections": [
+    {
+      "heading": "1. Distingue cantidad despachada de cantidad confirmada",
+      "content": [
+        "Despachar un pedido no equivale a completar la entrega. La salida de almacén indica cuántas unidades salieron hacia el cliente, mientras que la confirmación de recepción refleja cuántas unidades llegaron efectivamente y fueron aceptadas en destino.",
+        "Cuando ambos datos se mezclan en un solo estado de «entregado», cualquier diferencia por faltantes, bultos rezagados o rechazo parcial queda oculta. Separar lo despachado de lo confirmado permite detectar el saldo pendiente en el mismo momento en que ocurre."
+      ]
+    },
+    {
+      "heading": "2. Vincula al pedido la confirmación, la fecha y lo recibido",
+      "content": [
+        "Cada vez que un cliente reporta una recepción parcial, registra el dato directamente en el pedido original: la cantidad confirmada como recibida, la fecha de la confirmación y la referencia del comprobante o mensaje de respaldo.",
+        "Si esa información queda solo en un chat individual o en la nota del transportista, atención al cliente y despacho trabajan con versiones distintas sobre qué falta entregar. Vincular el registro al pedido evita relecturas y discusiones internas."
+      ]
+    },
+    {
+      "heading": "3. Deja el saldo abierto con responsable, fecha y resolución",
+      "content": [
+        "Mientras exista una diferencia, el pedido permanece abierto con el saldo explícito. En el ejemplo de las 10 cajas donde llegaron 8, el registro debe mostrar 2 cajas pendientes, quién se encargará de gestionarlas y en qué fecha se realizará el siguiente contacto o reenvío.",
+        "El pedido solo se cierra en dos escenarios: cuando el cliente confirma la recepción completa de las unidades restantes, o cuando ambas partes acuerdan una resolución alternativa sobre el saldo, como una nota de crédito o cancelación parcial, y esa decisión queda registrada."
+      ]
+    },
+    {
+      "heading": "4. Prueba la regla con tus pedidos cerrados recientemente",
+      "content": [
+        "Revisa los pedidos cerrados en los últimos días que tuvieron alguna observación de entrega y verifica si puedes responder tres preguntas sin buscar en chats: cuántas unidades recibió el cliente, cuántas quedaron pendientes y quién quedó a cargo del saldo.",
+        "Si falta alguno de esos datos en tu planilla o sistema actual, agrega esos campos antes de automatizar avisos o reportes. Una regla clara en el registro reduce los reclamos repetidos y ordena el traspaso entre despacho y atención al cliente."
+      ]
+    }
+  ],
+  "decisionMatrix": [],
+  "internalLinks": [
+    {
+      "anchor": "Integración de pedidos entre WhatsApp, almacén y operaciones",
+      "url": "/blog/integracion-pedidos-whatsapp-almacen-operaciones/",
+      "label": "Cómo evitar que las confirmaciones y cambios de pedido queden atrapados en chats."
+    },
+    {
+      "anchor": "Automatización de procesos",
+      "url": "/servicios/automatizacion-procesos/",
+      "label": "Servicio de Orbital Frameworks para evaluar y ordenar flujos operativos."
+    }
+  ],
+  "cta": {
+    "headline": "¿Cómo controla tu equipo las entregas parciales hoy?",
+    "description": "Escríbenos a contact@orbitalframeworks.dev con un ejemplo reciente de entrega incompleta y cuéntanos dónde se registra hoy la confirmación del cliente y el seguimiento del saldo.",
+    "subject": "Consulta sobre seguimiento de entregas parciales B2B",
+    "body": "Hola Orbital Frameworks,\n\nQuiero revisar cómo registramos las entregas parciales en nuestra operación. Les cuento dónde anotamos hoy lo despachado, cómo confirma el cliente y en qué punto se pierde el seguimiento del saldo.\n"
+  }
+},
   'qa-visual-piezas-linkedin-pyme': {
   "slug": "qa-visual-piezas-linkedin-pyme",
   "route": "/blog/qa-visual-piezas-linkedin-pyme/",
