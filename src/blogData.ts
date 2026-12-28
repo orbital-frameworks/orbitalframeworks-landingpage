@@ -133,6 +133,11 @@ export const blogPosts: Record<BlogPostSlug, BlogPost> = {
       "anchor": "Automatización de procesos",
       "url": "/servicios/automatizacion-procesos/",
       "label": "Servicio de Orbital Frameworks para evaluar y ordenar flujos operativos."
+    },
+    {
+      "anchor": "Caso público PeruLog Pallets",
+      "url": "/casos/perulog-pallets/",
+      "label": "Trazabilidad operativa, control de despachos y seguimiento de entregas B2B."
     }
   ],
   "cta": {
