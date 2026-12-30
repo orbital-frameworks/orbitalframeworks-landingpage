@@ -21,6 +21,7 @@ export type BlogPostSlug =
   | 'enlaces-cortos-propios-atribucion-campanas-b2b'
   | 'qa-visual-piezas-linkedin-pyme'
   | 'confirmacion-recepcion-entregas-b2b'
+  | 'cambios-alcance-servicios-b2b'
 
 
 export type BlogSection = {
@@ -71,6 +72,82 @@ export type BlogPost = {
 }
 
 export const blogPosts: Record<BlogPostSlug, BlogPost> = {
+  'cambios-alcance-servicios-b2b': {
+  "slug": "cambios-alcance-servicios-b2b",
+  "route": "/blog/cambios-alcance-servicios-b2b/",
+  "canonical": "https://orbitalframeworks.dev/blog/cambios-alcance-servicios-b2b/",
+  "title": "Cómo aprobar cambios de alcance en un servicio B2B en marcha",
+  "metaTitle": "Cambios de alcance en servicios B2B | Orbital Insights",
+  "metaDescription": "Árbol de decisión operativo para distinguir un pedido cubierto por la orden vigente de un trabajo adicional que requiere aprobación antes de ejecutarse.",
+  "eyebrow": "Orbital Insights · Operaciones y Automatización",
+  "datePublished": "2026-12-30",
+  "dateModified": "2026-12-30",
+  "readingTime": "4 min de lectura",
+  "status": "PUBLISHED",
+  "statusLabel": "",
+  "statusNotice": "",
+  "prioritizedOwnerQuestion": "¿Cómo distinguir durante una visita o servicio B2B en marcha si un pedido adicional está cubierto por la orden vigente o requiere aprobación previa?",
+  "author": {
+    "name": "Orbital Frameworks",
+    "type": "Organization",
+    "url": "https://orbitalframeworks.dev/sobre-orbital-frameworks/"
+  },
+  "lead": "En una visita técnica programada para revisar un equipo, es habitual escuchar: «Ya que están acá, ¿pueden revisar también el tablero del segundo piso?». Si el equipo resuelve el pedido sobre la marcha para no frenar la relación, ese adicional altera el costo, mueve la agenda del día y abre discusiones al facturar. Esta guía ordena un flujo simple para aprobar cambios de alcance antes de incorporarlos al plan.",
+  "sections": [
+    {
+      "heading": "1. Registra el pedido tal como llegó y coteja la orden vigente",
+      "content": [
+        "Durante un servicio en terreno, la orden vigente cubre un trabajo concreto y el cliente pide sumar una revisión adicional aprovechando que el equipo ya está en sitio. El primer error frecuente ocurre cuando ese pedido queda solo en una conversación verbal o en un mensaje aislado de WhatsApp sin contrastarse con lo autorizado.",
+        "Antes de intervenir, registra el nuevo pedido tal como llegó y compáralo con la orden vigente. Separar en dos bloques claros qué figura en la orden vigente y qué pide el nuevo requerimiento evita mezclar compromisos aprobados con tareas fuera de alcance."
+      ]
+    },
+    {
+      "heading": "2. Aplica el árbol de decisión antes de comprometer el trabajo",
+      "content": [
+        "Con la orden vigente y el pedido nuevo frente a frente, el responsable de operación o cuenta debe ubicar la solicitud en una de tres ramas antes de autorizar la ejecución.",
+        "Si el pedido está cubierto por la orden vigente, ejecútalo según los términos y tiempos ya acordados. Si no está cubierto, detén la ejecución de esa tarea adicional y estima el cambio en costo y plazo. Si hay duda sobre el alcance, aclara primero qué cubre exactamente la orden antes de comprometer el trabajo adicional."
+      ]
+    },
+    {
+      "heading": "3. Envía una ficha breve con impacto, fecha y aprobador",
+      "content": [
+        "Cuando el pedido requiere aprobación, pedir un «sí» informal por chat suele generar desacuerdos al momento de facturar o reprogramar. Quien aprueba por parte del cliente necesita ver la decisión resumida en tres datos concretos.",
+        "Incluye el detalle exacto del trabajo que se añade o sustituye, su efecto en costo y fecha de entrega, y el nombre o rol de quien debe aprobarlo en la empresa cliente. Si el cambio afecta la visita o etapa en curso, especifica qué parte del plan vigente sigue en pie."
+      ]
+    },
+    {
+      "heading": "4. Decide si ajustas esta visita o agendas una nueva",
+      "content": [
+        "Una vez que la aprobación queda registrada por un canal trazable, actualiza la orden de trabajo y avisa al equipo en ejecución qué cambió en tiempos, materiales o prioridades.",
+        "Si la aprobación sigue pendiente, conserva el plan vigente sin ejecutar trabajo adicional por cuenta propia y deja programado el seguimiento aparte para apenas llegue la confirmación escrita."
+      ]
+    }
+  ],
+  "decisionMatrix": [],
+  "internalLinks": [
+    {
+      "anchor": "Control de compras internas y aprobaciones B2B trazables",
+      "url": "/blog/control-compras-internas-aprobaciones-b2b-trazables/",
+      "label": "Cómo estructurar aprobaciones operativas con responsable, monto y respaldo antes de ejecutar."
+    },
+    {
+      "anchor": "Automatización de procesos operativos",
+      "url": "/servicios/automatizacion-procesos/",
+      "label": "Ordenamiento y automatización de órdenes de trabajo, aprobaciones y avisos entre áreas."
+    },
+    {
+      "anchor": "Caso público Checkio",
+      "url": "/casos/checkio/",
+      "label": "Ejemplo de sistema operativo propio con registro trazable en terreno y panel administrativo."
+    }
+  ],
+  "cta": {
+    "headline": "¿Tu equipo ejecuta pedidos adicionales en marcha sin una aprobación trazable?",
+    "description": "Escríbenos a contact@orbitalframeworks.dev con un ejemplo reciente de cambio de alcance y revisamos cómo ordenar el registro de órdenes, aprobaciones y avisos entre cuentas y operaciones.",
+    "subject": "Consulta sobre control de cambios de alcance B2B - Orbital Insights",
+    "body": "Hola Orbital Frameworks,\n\nLeí la guía sobre aprobación de cambios de alcance en servicios B2B y quiero revisar cómo lo manejamos hoy:\n\n1. Cómo recibe tu equipo los pedidos adicionales durante una visita o servicio en marcha:\n2. Quién decide si el pedido entra en la orden vigente o se cotiza aparte:\n3. Dónde queda registrada la aprobación del cliente antes de ejecutar:\n4. Qué impacto tiene hoy en costos, plazos o reprogramaciones:\n"
+  }
+},
   'confirmacion-recepcion-entregas-b2b': {
   "slug": "confirmacion-recepcion-entregas-b2b",
   "route": "/blog/confirmacion-recepcion-entregas-b2b/",
