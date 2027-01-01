@@ -8,6 +8,14 @@
     <lastBuildDate>Tue, 10 Nov 2026 16:30:00 GMT</lastBuildDate>
     <atom:link href="https://orbitalframeworks.dev/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Cómo evitar que un cambio de lista altere el precio de un pedido confirmado</title>
+      <link>https://orbitalframeworks.dev/blog/precio-pactado-pedidos-b2b/</link>
+      <guid isPermaLink="true">https://orbitalframeworks.dev/blog/precio-pactado-pedidos-b2b/</guid>
+      <pubDate>Fri, 01 Jan 2027 13:15:01 GMT</pubDate>
+      <description>Regla técnica para guardar precio, descuento y moneda al confirmar un pedido B2B y evitar que una nueva lista altere órdenes pendientes.</description>
+      <author>contact@orbitalframeworks.dev (Orbital Frameworks)</author>
+    </item>
+    <item>
       <title>Cómo aprobar cambios de alcance en un servicio B2B en marcha</title>
       <link>https://orbitalframeworks.dev/blog/cambios-alcance-servicios-b2b/</link>
       <guid isPermaLink="true">https://orbitalframeworks.dev/blog/cambios-alcance-servicios-b2b/</guid>

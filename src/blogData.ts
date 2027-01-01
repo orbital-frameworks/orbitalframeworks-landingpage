@@ -22,6 +22,7 @@ export type BlogPostSlug =
   | 'qa-visual-piezas-linkedin-pyme'
   | 'confirmacion-recepcion-entregas-b2b'
   | 'cambios-alcance-servicios-b2b'
+  | 'precio-pactado-pedidos-b2b'
 
 
 export type BlogSection = {
@@ -72,6 +73,87 @@ export type BlogPost = {
 }
 
 export const blogPosts: Record<BlogPostSlug, BlogPost> = {
+  'precio-pactado-pedidos-b2b': {
+  "slug": "precio-pactado-pedidos-b2b",
+  "route": "/blog/precio-pactado-pedidos-b2b/",
+  "canonical": "https://orbitalframeworks.dev/blog/precio-pactado-pedidos-b2b/",
+  "title": "Cómo evitar que un cambio de lista altere el precio de un pedido confirmado",
+  "metaTitle": "Precio pactado en pedidos B2B | Orbital Insights",
+  "metaDescription": "Regla técnica para guardar precio, descuento y moneda al confirmar un pedido B2B y evitar que una nueva lista altere órdenes pendientes.",
+  "eyebrow": "Orbital Insights · Software y Sistemas",
+  "datePublished": "2027-01-01",
+  "dateModified": "2027-01-01",
+  "readingTime": "4 min de lectura",
+  "status": "PUBLISHED",
+  "statusLabel": "",
+  "statusNotice": "",
+  "prioritizedOwnerQuestion": "¿Cómo evitar que actualizar la lista de precios cambie los importes de un pedido B2B ya confirmado?",
+  "author": {
+    "name": "Orbital Frameworks",
+    "type": "Organization",
+    "url": "https://orbitalframeworks.dev/sobre-orbital-frameworks/"
+  },
+  "lead": "En una distribuidora B2B, un pedido se cierra el martes con el precio acordado con el cliente y queda programado para despacho el jueves. El miércoles por la mañana el área comercial actualiza la lista por subida de proveedor o tipo de cambio, y cuando almacén o facturación vuelve a abrir ese pedido, el sistema muestra los importes nuevos en lugar de lo pactado. Ese desajuste nace de consultar la lista vigente en cada lectura en vez de congelar el acuerdo al confirmar.",
+  "sections": [
+    {
+      "heading": "1. Qué pasa cuando el pedido lee la lista vigente al reabrirse",
+      "content": [
+        "Cuando un sistema guarda solo el código del producto y la cantidad en las líneas del pedido, cada pantalla que calcula totales vuelve a consultar la tabla de precios actual. Mientras la lista no cambia, todo parece funcionar bien.",
+        "Apenas entra una actualización de precios, los pedidos confirmados que todavía esperan despacho o factura cambian de monto solos. El resultado son reclamos en entrega, notas de crédito de último momento y tiempo perdido revisando correos o chats para recordar qué tarifa se cerró."
+      ]
+    },
+    {
+      "heading": "2. Qué datos guardar al confirmar y de dónde debe leer el sistema",
+      "content": [
+        "La regla práctica es sencilla: al pasar un pedido a estado confirmado, cada línea debe guardar una copia propia del precio unitario, el descuento aplicado y la moneda acordada. El pedido deja de depender de la lista maestra para su cálculo.",
+        "A partir de ese momento, cuando despacho, cobranzas o el cliente vuelvan a abrir el pedido, el sistema debe leer esos valores guardados en la línea y no el catálogo actual. La nueva lista de precios queda reservada únicamente para cotizaciones abiertas o pedidos creados después del cambio."
+      ]
+    },
+    {
+      "heading": "3. Cómo registrar una corrección acordada sin borrar el historial",
+      "content": [
+        "En la operación diaria puede ocurrir que ambas partes acuerden ajustar el precio de un pedido ya confirmado, por ejemplo por cambio de presentación o un descuento comercial posterior. En ese caso, sobrescribir el número en silencio rompe la confianza entre áreas.",
+        "Lo correcto es registrar la corrección como un evento explícito con fecha, usuario responsable y motivo, conservando el valor anterior visible en el historial del pedido. Así administración entiende por qué cambió el total sin frenar el despacho."
+      ]
+    },
+    {
+      "heading": "4. Prueba de aceptación antes de dar por cerrado el cambio",
+      "content": [
+        "Antes de pasar esta regla a producción, conviene validar el comportamiento completo con una prueba corta de cuatro pasos sobre pedidos reales.",
+        "Primero, confirma un pedido con un precio y descuento conocidos. Segundo, actualiza el precio de ese mismo producto en la lista maestra. Tercero, vuelve a abrir el pedido confirmado y comprueba que mantiene intactos su precio unitario, descuento, moneda y total original. Cuarto, crea un pedido nuevo con el mismo producto y verifica que toma automáticamente el precio de la lista vigente."
+      ]
+    }
+  ],
+  "decisionMatrix": [],
+  "internalLinks": [
+    {
+      "anchor": "Cotizaciones sin seguimiento y control comercial B2B",
+      "url": "/blog/cotizaciones-sin-seguimiento-control-comercial-b2b/",
+      "label": "Cómo ordenar estados y responsabilidades desde la cotización hasta el cierre del pedido."
+    },
+    {
+      "anchor": "Desarrollo de software a medida",
+      "url": "/servicios/desarrollo-software-medida/",
+      "label": "Diseño de reglas de precios, pedidos y facturación adaptadas a tu operación."
+    },
+    {
+      "anchor": "Automatización de procesos operativos",
+      "url": "/servicios/automatizacion-procesos/",
+      "label": "Flujos trazables entre ventas, almacén y administración sin retrabajo manual."
+    },
+    {
+      "anchor": "Caso público PeruLog Pallets",
+      "url": "/casos/perulog-pallets/",
+      "label": "Trazabilidad operativa, control de despachos y gestión logística B2B."
+    }
+  ],
+  "cta": {
+    "headline": "¿Tu sistema recalcula pedidos confirmados cuando cambias la lista de precios?",
+    "description": "Escríbenos a contact@orbitalframeworks.dev con un caso reciente de tu operación y revisamos cómo blindar precios, descuentos e historial en tus pedidos B2B.",
+    "subject": "Consulta sobre control de precios en pedidos B2B - Orbital Insights",
+    "body": "Hola Orbital Frameworks,\n\nLeí la guía sobre cómo conservar el precio pactado en pedidos B2B y quiero revisar cómo lo manejamos hoy:\n\n1. Cómo actualiza tu equipo las listas de precios actualmente:\n2. Qué pasa hoy con los pedidos confirmados pendientes de despacho cuando cambia la lista:\n3. Cómo manejan los descuentos por cliente o correcciones acordadas:\n4. Qué áreas participan entre la confirmación del pedido y la facturación:\n"
+  }
+},
   'cambios-alcance-servicios-b2b': {
   "slug": "cambios-alcance-servicios-b2b",
   "route": "/blog/cambios-alcance-servicios-b2b/",
